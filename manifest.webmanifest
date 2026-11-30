@@ -1,0 +1,16 @@
+{
+  "name": "Lantern Quest 燈籠歷險",
+  "short_name": "Lantern Quest",
+  "description": "A storybook RPG for learning traditional Chinese characters in Mandarin and Cantonese.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c8102e",
+  "theme_color": "#c8102e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
