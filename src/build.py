@@ -30,7 +30,9 @@ assert 'raccoon' in sprites
 css=open('extra.css').read()
 body=open('body.html').read()
 g1=open('game.js').read(); g2=open('game2.js').read()
-html=head+css+'</style>\n</head>\n'+body+'<script>\n{\nconst RAW='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n'+g1+'\n'+sprites+'\n'+open('items.js').read()+'\n'+speech+'\n'+g2+'\n}\n</script>\n</body>\n</html>\n'
+from pymap import build as pybuild
+_pm,_ch=pybuild([g1,g2,open('items.js').read(),open('chars.py').read(),body],[(w[0],w[1]) for ch in data for st in ch for w in st[1]])
+html=head+css+'</style>\n</head>\n'+body+'<script>\n{\nconst RAW='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\nconst PYMAP='+json.dumps(_pm,ensure_ascii=False,separators=(',',':'))+',CHPY='+json.dumps(_ch,ensure_ascii=False,separators=(',',':'))+';\n'+g1+'\n'+sprites+'\n'+open('items.js').read()+'\n'+speech+'\n'+g2+'\n}\n</script>\n</body>\n</html>\n'
 # web app (home screen) extras
 pwa='''<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

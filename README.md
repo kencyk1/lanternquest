@@ -24,12 +24,14 @@ On iPad you can add better voices in **Settings → Accessibility → Spoken Con
 - Hero and pet skill trees, zodiac and wild pets
 - Gear: weapons, helmets, armor, boots, accessories, battle items, a shop and boss loot
 - Chinese subtitles under the story and battle text
+- **中文 Chinese-first mode** (button at the top): pinyin over every Chinese character, English hidden behind small EN tags you tap to review
 
 ## Editing
 
 `index.html` is built from the files in `src/`. To rebuild after changing them:
 
 ```
+pip install pypinyin
 python3 src/build.py
 ```
 
@@ -39,4 +41,5 @@ python3 src/build.py
 - `src/art.js`, `src/sprites2.js`: character, pet and weapon art
 - `src/items.js`: gear, shop and items
 - `src/extra.css`, `src/body.html`: styles and page markup
+- `src/pymap.py`: builds the pinyin table for Chinese-first mode
 - `src/base.html`: the base page the build starts from

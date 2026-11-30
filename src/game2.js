@@ -1,13 +1,36 @@
 /* ---------- speech helpers ---------- */
 const sayText=(t,l)=>{l=l||S.mode;if(l==='both'){say(t,'cmn');say(t,'yue',true)}else say(t,l)};
 const sayWord=(w,l)=>sayText(w.c,l);
+/* ---------- Chinese-first mode: pinyin over characters, English hidden until tapped ---------- */
+const HAN=/[\u3400-\u9fff]/,HANR=/[\u3400-\u9fff]+/g;
+function pyOfRun(r){const m=PYMAP[r];if(m){const a=m.split(' ');if(a.length===r.length)return a}return [...r].map(c=>CHPY[c]||'')}
+const STZH={'First Stones':'起步石','Big Numbers':'大數字','Big and Small':'大和小','Which Way?':'往哪走','Bridge Words':'橋上的字','My Family':'我的家人','Me and You':'我和你','People':'人們','Village Folks':'村裡的人','Village Homes':'村裡的家','The Sky':'天空','The Land':'大地','Trees and Flowers':'樹和花','Seasons':'四季','Forest Paths':'森林小路','My Face':'我的臉','My Body':'我的身體','My Senses':'我的感覺','Moving':'動一動','Doing Things':'做事情','Farm Friends':'農場朋友','Wild Animals':'野生動物','Sky and Sea':'天空和大海','Tiny Creatures':'小小動物','Mountain Trail':'山路','Colors':'顏色','Yummy Food':'好吃的食物','Kitchen':'廚房','Things':'東西','Shopping':'買東西','Kind Words':'好話','Feelings':'心情','School':'學校','Talking':'說話','Good Hearts':'好心腸','Days':'日子','The Clock':'時鐘','When?':'什麼時候','Holidays':'節日','Tick Tock':'滴答滴答',"Let's Ride":'出發囉','Places':'地方','Directions':'方向','Town Helpers':'小鎮幫手','Busy Busy':'忙忙碌碌','Is and Has':'是和有','Want and Can':'要和會','Question Words':'問問題','Linking Words':'連接字','Final Words':'最後的字','Tone Temple':'聲調廟'};
+const BTNZH=[['Continue','繼續'],['Next','下一個'],['Back','返回'],['Map','地圖'],['To the Quest Map','回地圖'],['Change stats','改屬性'],['Change skills','改技能'],['Change name','改名字'],['Reset skills','重設技能'],['Yay!','耶！'],['Try to capture','捕捉牠'],['Try again','再試一次'],['Start over','重新開始'],['See my pets','看寵物'],['Practice the characters','練習生字'],['Magic Hint','魔法提示'],['I’m ready! Battle!','準備好了！開戰！'],['Hear its name','聽名字'],['Hatch an egg','孵蛋'],['Fight!','開戰！'],['Buy an egg','買蛋'],['Feed a dumpling','餵餃子'],['Ready! Chase the Ink Blobs','準備好了！去追墨團'],['Got it! Next','懂了！下一個'],['Sniff','嗅一嗅'],['Shop opens it','還沒開放']];
+const btnZh=t=>{t=t.replace(/\s+/g,' ').trim();const m=BTNZH.filter(([e])=>t.startsWith(e)).sort((a,b)=>b[0].length-a[0].length)[0];return m?m[1]:/stat points?/.test(t)?'屬性點':/skill points?/.test(t)?'技能點':''};
+const ZSKIP='svg,ruby,rt,script,style,textarea,input,select,#toast,.enw,.lvchip',PYSKIP='.tiles,.opt,.tilebtn,.wchip,.nopy',ENSKIP='.say,.pyo,.r,span.t0,span.t1,span.t2,span.t3,span.t4,span.t5,.wchip,.opt,.keepen,.pn';
+function rubyFrag(t){const f=document.createDocumentFragment();let last=0;t.replace(HANR,(run,i)=>{if(i>last)f.appendChild(document.createTextNode(t.slice(last,i)));const ps=pyOfRun(run);[...run].forEach((c,k)=>{const r=document.createElement('ruby');r.textContent=c;const rt=document.createElement('rt');rt.textContent=ps[k]||'';r.appendChild(rt);f.appendChild(r)});last=i+run.length;return run});if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));return f}
+function hideQuiet(tn){const t=tn.nodeValue,rem=t.replace(/[A-Za-z][A-Za-z’'\-]*[!?.,:]?/g,'').replace(/\s{2,}/g,' '),sp=document.createElement('span');sp.className='enw';sp.textContent=t;tn.parentNode.insertBefore(sp,tn);tn.nodeValue=/\d/.test(rem)?rem:(/\s$/.test(t)?' ':'')}
+function enNode(tn,p){const clk=p.closest('button,a,label,summary');
+ if(clk){if(!HAN.test(clk.textContent)&&!clk.dataset.zhd){const z=btnZh(clk.textContent);if(z){clk.dataset.zhd=1;const sp=document.createElement('span');sp.className='zhl';sp.lang='zh-Hant';sp.textContent=z;clk.insertBefore(sp,clk.firstChild);sp.replaceChild(rubyFrag(z),sp.firstChild)}}
+  if(HAN.test(clk.textContent))hideQuiet(tn);return}
+ const blk=p.closest('p,li,h1,h2,h3,h4,h5,td,div,.tag');if(!blk)return;
+ if(HAN.test(blk.textContent)){hideQuiet(tn);return}
+ if(!blk.querySelector('button,a,input,select,textarea'))blk.classList.add('enb')}
+function zhNode(tn){const p=tn.parentElement,t=tn.nodeValue;if(!p||!t||!t.trim()||p.closest(ZSKIP))return;
+ if(HAN.test(t)&&/[A-Za-z]/.test(t)){const parts=t.split(/([\u3400-\u9fff]+)/).filter(Boolean),nodes=parts.map(x=>document.createTextNode(x));nodes.forEach(n=>p.insertBefore(n,tn));tn.remove();nodes.forEach(zhNode);return}
+ if(/[A-Za-z]{2,}/.test(t)&&!p.closest(ENSKIP)&&t.trim()!==S.name){enNode(tn,p);return}
+ if(HAN.test(t)&&!p.closest(PYSKIP))tn.parentNode.replaceChild(rubyFrag(t),tn)}
+function zhRun(root){if(!S.zhf||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];let n;while((n=w.nextNode()))list.push(n);list.forEach(zhNode)}
+function zhStart(){document.documentElement.classList.toggle('zhf',!!S.zhf);if(!S.zhf)return;zhRun(document.body);
+ new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(nd=>{if(nd.nodeType===3)zhNode(nd);else if(nd.nodeType===1&&!nd.closest('ruby,.enw'))zhRun(nd)})}).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener('click',e=>{if(!S.zhf)return;const b=e.target.closest('.enb');if(b&&!e.target.closest('button,a')){b.classList.toggle('show');e.stopPropagation();e.preventDefault()}},true);
 
 /* ---------- shared blocks ---------- */
 let KN=new Set();
 const chip=c=>{const w=LOOK[c];return w?`<button class="wchip" data-sayw="${c}" aria-label="Hear ${esc(w.en)}"><span class="zi" lang="zh-Hant">${c}</span>${S.mode!=='yue'?`<small>${py(w.p)}</small>`:''}</button>`:c};
 const fmt=t=>esc(t).replace(/@/g,esc(S.name)).replace(/\{([^}]+)\}/g,(m,c)=>chip(c));
 const zhText=z=>z.replace(/@/g,S.name);
-const subHTML=z=>`<span class="sub" lang="zh-Hant">${[...zhText(z)].map(ch=>/[一-鿿]/.test(ch)?(KN.has(ch)?`<b class="kn">${ch}</b>`:`<span class="uk">${ch}</span>`):esc(ch)).join('')}</span>`;
+const subHTML=z=>{const t=zhText(z),ps={};if(S.zhf)t.replace(/[\u3400-\u9fff]+/g,(run,i)=>{pyOfRun(run).forEach((p,k)=>{ps[i+k]=p});return run});let off=0;return `<span class="sub" lang="zh-Hant">${[...t].map(ch=>{const i=off;off+=ch.length;const r=S.zhf&&ps[i]!=null?`<ruby>${ch}<rt>${ps[i]}</rt></ruby>`:ch;return /[一-鿿]/.test(ch)?(KN.has(ch)?`<b class="kn">${r}</b>`:`<span class="uk">${r}</span>`):esc(ch)}).join('')}</span>`};
 const subLine=z=>S.sub&&z?`<div class="subrow">${subHTML(z)}<button class="spk sm" data-sayw="${esc(zhText(z))}" aria-label="Read the Chinese aloud">${SPK}</button></div>`:'';
 function setFb(en,zh){const fb=$('fb');if(fb)fb.innerHTML=esc(en)+(S.sub&&zh?`<span class="fbz">${subHTML(zh)}</span>`:'')}
 const romRow=(w,l)=>l==='cmn'?`<div class="rom"><div><small>國語 Mandarin · pinyin</small><div class="say">${py(w.p)}</div></div><button class="spk" data-sayw="${w.c}" data-l="cmn" aria-label="Hear it in Mandarin">${SPK}</button></div>`
@@ -33,7 +56,7 @@ function drawHud(){if(!B)return;const f=B.foes[B.fi],h=$('heroHud'),m=$('foeHud'
 const CHEER=[['Great job!','做得好！'],['Nice one!','好棒！'],['You got it!','答對了！'],['Super!','太好了！']];
 const elemRows=()=>`<div class="frame"><h3>屬性 Element <span class="ptsl">${10-elemTotal()} left</span></h3>
  ${['e','w','f','a'].map(x=>{const v=elemPts(x);return `<div class="arow"><button type="button" class="stl" data-sayw="${ELEM[x].zh}屬性"><span class="zi" lang="zh-Hant">${ELEM[x].zh}屬性</span><small>${ELEM[x].en}</small></button><div class="ecells">${Array.from({length:10},(_,i)=>`<i style="${i<v?'background:'+ELEM[x].c:''}"></i>`).join('')}</div><b class="stv">${v}</b><button type="button" class="ar" data-el="${x}" data-d="-1" ${v>0?'':'disabled'} aria-label="Less ${ELEM[x].en}">‹</button><button type="button" class="ar" data-el="${x}" data-d="1" ${canAddEl(x)?'':'disabled'} aria-label="More ${ELEM[x].en}">›</button></div>`}).join('')}
- <p class="tag" style="margin:6px 0 0">Share 10 points. Up to two elements, and they must be neighbors: 地水 · 水火 · 火風 · 風地. ${['e','w','f','a'].map(x=>`${ELEM[x].zh}剋${ELEM[BEATS[x]].zh}`).join(' · ')}</p></div>`;
+ <p class="tag" style="margin:6px 0 0">${S.zhf?'一共十點，最多選兩種相鄰的屬性：':'Share 10 points. Up to two elements, and they must be neighbors: '}地水 · 水火 · 火風 · 風地. ${['e','w','f','a'].map(x=>`${ELEM[x].zh}剋${ELEM[BEATS[x]].zh}`).join(' · ')}</p></div>`;
 const statRows=()=>{const G=gearFx().st,any=Object.values(G).some(x=>x);return `<div class="frame"><h3>基本資料 Stats <span class="ptsl">${statLeft()} left</span></h3>${STATS.map(s=>{const b=svBase(s.id),g=G[s.id]||0,v=b+g;return `<div class="arow"><button type="button" class="stl" data-sayw="${s.zh}"><span class="zi" lang="zh-Hant">${s.zh}</span><small>${s.en}</small></button><div class="stbar"><i style="width:${Math.min(100,b/20*100)}%"></i>${g?`<i class="gear" style="width:${Math.max(0,Math.min(100-b/20*100,g/20*100))}%"></i>`:''}</div><b class="stv ${g?'gb':''}" ${g?`aria-label="${v}, ${g} from gear"`:''}>${v}</b><button type="button" class="ar" data-stat="${s.id}" data-d="-1" ${b>0?'':'disabled'} aria-label="Less ${s.en}">‹</button><button type="button" class="ar" data-stat="${s.id}" data-d="1" ${statLeft()>0?'':'disabled'} aria-label="More ${s.en}">›</button><small class="std">${s.d}</small></div>`}).join('')}<p class="tag" style="margin:6px 0 0">You get 2 stat points every level. Move them around any time.${any?' <b class="gtag">Green</b> is extra from your gear <span class="zi" lang="zh-Hant">裝備</span>.':''}</p></div>`};
 const faceRows=()=>{const r=(k,zh,en,val)=>`<div class="frow"><span class="stl"><span class="zi" lang="zh-Hant">${zh}</span><small>${en}</small></span><button type="button" class="ar" data-face="${k}" data-d="-1" aria-label="Previous ${en}">‹</button><b>${val}</b><button type="button" class="ar" data-face="${k}" data-d="1" aria-label="Next ${en}">›</button></div>`;
  const hs=hsOf(),hci=hcOf();return r('hs','髮型','Hair',`<span class="zi" lang="zh-Hant">${HSTY[hs].zh}</span> ${HSTY[hs].en}`)+r('hcol','髮色','Hair color',`<i class="dot" style="background:${HAIRC[hci]}"></i> <span class="zi" lang="zh-Hant">${HCN[hci][0]}</span> ${HCN[hci][2]}`)+r('es','眼睛','Eyes',EYES[esOf()])+r('ms','嘴巴','Mouth',MOUTHS[msOf()])+r('race','種族','Race',`<span class="zi" lang="zh-Hant">${(RACES[S.look.race]||RACES[0]).zh}</span> ${(RACES[S.look.race]||RACES[0]).en}`)+r('skin','膚色','Skin',`<i class="dot" style="background:${SKIN[S.look.skin]}"></i>`)+r('eye','眼色','Eye color',`<i class="dot" style="background:${EYEC[S.look.eye]}"></i>`)};
@@ -50,12 +73,12 @@ function renderMap(){const li=lvInfo(),l=li.l,lit=CH.filter(ch=>S.cleared[`c${ch
   <div class="xpbar" aria-label="${li.into} of ${li.need} experience points"><i style="width:${li.into/li.need*100}%"></i></div>
   <div class="stats"><span>${li.into} / ${li.need} XP to level ${l+1}</span><span>${S.dump} dumplings</span><span>${learned().size} / ${ALL.length} characters</span><span>${lit} / 10 big lanterns</span></div>
   ${todo?`<div class="row" style="margin-top:8px;gap:6px">${todo}</div>`:''}</div></div>
- <div class="chapters" role="group" aria-label="Lands">${CH.map(ch=>`<button class="pill ${ch.c===c?'on':''}" data-ch="${ch.c}" ${chOpen(ch.c)?'':'disabled'}>${ch.c+1}. ${ch.name}${S.cleared[`c${ch.c}b`]?' ★':chOpen(ch.c)?'':' · locked'}</button>`).join('')}</div>
+ <div class="chapters" role="group" aria-label="Lands">${CH.map(ch=>`<button class="pill ${ch.c===c?'on':''}" data-ch="${ch.c}" ${chOpen(ch.c)?'':'disabled'}>${ch.c+1}. ${S.zhf&&ch.zh?`<span class="zi" lang="zh-Hant">${ch.zh}</span> `:''}${ch.name}${S.cleared[`c${ch.c}b`]?' ★':chOpen(ch.c)?'':' · locked'}</button>`).join('')}</div>
  <div class="night">${lit===10?'<div class="banner">You relit every big lantern and saved the Night Market! Replay any stage to earn more stars, XP and dumplings.</div>':''}
   <h2>Land ${c+1}: ${CH[c].name} <span class="zi" lang="zh-Hant">${CH[c].zh}</span> ${elemBadge(CH[c].el)}</h2><p class="lead">Learn 10 characters in each lantern stage and chase off the Ink Blobs. Wild pets may appear! Then face the boss of this land.</p>
   <div class="mapgrid" id="mapgrid"><svg aria-hidden="true"></svg>${ns.map((n,k)=>{const open=nodeOpen(c,k),st=S.cleared[n.id]||0,boss=n.type==='boss';
    return `<button class="node ${k===curK?'cur':''} ${boss?'bossn':''}" style="grid-column:${pat[k]};grid-row:${k+1}" data-node="${k}" ${open?'':'disabled'} aria-label="${esc(n.name)}${open?'':' (locked)'}">
-   ${boss?`<span class="lan bossi">${MON(CH[c].boss,st?'happy':'mean')}</span>`:lanternSVG(st?'lit':open?'open':'locked')}<span class="nn">${boss?'Boss: ':''}${esc(n.name)}</span><span class="nz">${boss?`<span lang="zh-Hant">${CH[c].boss.zh}</span> · Recommended level ${REC[c]}`:n.type==='tone'?'Pinyin tones':'10 new characters'}</span>
+   ${boss?`<span class="lan bossi">${MON(CH[c].boss,st?'happy':'mean')}</span>`:lanternSVG(st?'lit':open?'open':'locked')}<span class="nn">${!boss&&S.zhf&&STZH[n.name]?`<span class="zi" lang="zh-Hant">${STZH[n.name]}</span> `:''}${boss?'Boss: ':''}${esc(n.name)}</span><span class="nz">${boss?`<span lang="zh-Hant">${CH[c].boss.zh}</span> · Recommended level ${REC[c]}`:n.type==='tone'?'Pinyin tones':'10 new characters'}</span>
    <span class="st">${st?'★'.repeat(st)+'☆'.repeat(3-st):k===curK?'<span class="go">Start here</span>':''}</span></button>`}).join('')}</div></div>
  <div class="settings"><label class="sw"><input type="checkbox" id="hint" ${S.hint?'checked':''}>Show pinyin hints in battles</label><label class="sw"><input type="checkbox" id="subt" ${S.sub?'checked':''}>中文字幕 Chinese subtitles</label>
   <button class="btn alt" data-act="rename">Change name</button><button class="btn alt" data-act="reset" id="resetBtn">Start over</button></div>`;
@@ -123,7 +146,7 @@ function renderBook(){const have=learned();if(!S.bookSel||!have.has(S.bookSel))S
  ${sel?`<div class="bookcard">${card(sel)}</div>`:'<div class="bookcard"><p class="lead" style="margin:0">No characters yet. Clear your first lantern stage on the Quest Map!</p></div>'}
  ${CH.map(ch=>{const ws=ch.stages.flatMap(s=>s.w),n=ws.filter(w=>have.has(w.c)).length;
   return `<p class="grp">Land ${ch.c+1}: ${ch.name} <span class="zi" lang="zh-Hant">${ch.zh}</span><small>${n} / ${ws.length}</small></p>${n?`<div class="shelf">${ws.map(w=>have.has(w.c)?`<button data-book="${w.c}" aria-current="${w.c===S.bookSel}" lang="zh-Hant" aria-label="${esc(w.en)}">${w.c}</button>`:`<button class="lock" disabled aria-label="Not learned yet">?</button>`).join('')}</div>`:`<p class="lead">Not discovered yet.</p>`}`}).join('')}`}
-const toneCards=()=>MT.map((t,i)=>`<button class="tone t${i+1}" data-say="${t.c}" data-sl="cmn">${contour(t.k)}<span class="bg"><span class="zi" lang="zh-Hant">${t.c}</span><b>${t.p}</b></span><span style="color:var(--ink)">${t.e}</span><small>${t.d}</small></button>`).join('');
+const toneCards=()=>MT.map((t,i)=>`<button class="tone t${i+1}" data-say="${t.c}" data-sl="cmn">${contour(t.k)}<span class="bg"><span class="zi" lang="zh-Hant">${t.c}</span><b class="keepen">${t.p}</b></span>${S.zhf?`<small class="zi" lang="zh-Hant">${['一聲：高高平平','二聲：往上揚','三聲：先降再升','四聲：很快往下','輕聲：短短輕輕'][i]}</small>`:`<span style="color:var(--ink)">${t.e}</span><small>${t.d}</small>`}</button>`).join('');
 function renderSounds(){
  $('v-sounds').innerHTML=`<div class="blk"><h2>Mandarin has 4 tones, plus a light one</h2>
  <p class="lead">Pinyin is the ABCs of Mandarin. The little mark over the vowel tells your voice where to go. Same sound, different tone, different word. Tap each card to hear it.</p>
@@ -153,7 +176,7 @@ function renderCreate(){const st=SC.step,M=MODELS[S.look.model];
 function renderScene(){const v=$('v-scene');
  if(SC.kind==='create'){renderCreate();return}
  if(SC.kind==='story'){const[who,text,zh]=SC.lines[SC.i],last=SC.i===SC.lines.length-1,sc=SC.sc,foe=sc.foe;
-  const name=who==='bao'?'Bao 包包':who==='hero'?esc(S.name):who==='mon'?`${foe.n} <span class="zi" lang="zh-Hant">${foe.zh||''}</span>`:'Story';
+  const name=who==='bao'?'Bao 包包':who==='hero'?esc(S.name):who==='mon'?`${foe.n} <span class="zi" lang="zh-Hant">${foe.zh||''}</span>`:'故事 Story';
   const por=who==='bao'?BAO():who==='hero'?HEROFACE():who==='mon'?MON(foe,SC.mood):NAR();
   v.innerHTML=`<div class="scene">${arena({sky:sc.sky,place:sc.place,foe,mood:SC.mood,minion:foe&&foe.t==='blob',el:sc.el})}
   <div class="panel"><div class="dlg"><div class="portrait">${por}</div><div><div class="who">${name}</div><p class="line">${fmt(text)}</p>${subLine(zh)}</div></div>
@@ -223,9 +246,9 @@ function newQ(){if(!B)return;stopTimer();B.lock=false;B.used=false;B.itemUsed=fa
  else{let w;
   if(ctx.kind==='minion'&&B.rev.length&&Math.random()<.2)w=pick(B.rev);
   else{if(!B.queue.length)B.queue=shuf(ctx.kind==='boss'?B.words.flatMap(x=>Array(1+Math.min(2,S.miss[x.c]||0)).fill(x)):B.words);w=B.queue.shift()}
-  const types=['mean','char','lis','py'];const type=pick(types),src=B.words.length>=6?B.words:ALL;let opts,ans;
+  const src=B.words.length>=6?B.words:ALL,emo=[...new Map([...src,...ALL].filter(x=>x.e&&x.e!==w.e&&x.c!==w.c&&x.en!==w.en).map(x=>[x.e,x])).values()];let types=['mean','char','lis','py'];if(S.zhf){if(!w.e)types=['lis','py','lis','py'];else if(emo.length<3)types=['char','lis','py']}const type=pick(types);let opts,ans;
   if(type==='py'){const set=new Set([w.p]);shuf(toneVariants(w.p)).slice(0,2).forEach(x=>set.add(x));for(const o of shuf(src)){if(set.size>=4)break;set.add(o.p)}opts=shuf([...set].slice(0,4));ans=opts.indexOf(w.p)}
-  else{const others=shuf(src.filter(x=>x.c!==w.c&&x.en!==w.en)).slice(0,3);opts=shuf([w,...others]);ans=opts.indexOf(w)}
+  else{const pool=S.zhf&&type==='mean'?shuf(emo).sort((a,b)=>(src.includes(b)?1:0)-(src.includes(a)?1:0)):shuf(src.filter(x=>x.c!==w.c&&x.en!==w.en));const others=pool.slice(0,3);opts=shuf([w,...others]);ans=opts.indexOf(w)}
   B.q={type,w,opts,ans,lang:'cmn'}}
  render();if(B.tlim)startTimer();setTimeout(()=>{if(B&&!B.lock)hear()},350)}
 function hear(){if(!B||!B.q)return;const q=B.q;if(q.type==='tone')say(q.w.c,'cmn');else if(q.type==='lis')sayText(q.w.c,q.lang)}
@@ -233,7 +256,7 @@ const optsChars=(q,hint)=>`<div class="opts">${q.opts.map((o,i)=>`<button class=
 function renderBattle(){const q=B.q,w=q.w,f=B.foes[B.fi],ctx=B.ctx,sc=sceneOf(ctx),hint=S.hint&&!B.ink&&S.mode!=='yue',cap=ctx.kind==='capture';let body='';
  const P=(en,t)=>`<p>${en}</p>${subLine(PROMPTZH[t])}`;
  if(q.type==='mean')body=`<div class="prompt"><button class="tilebtn" data-sayw="${w.c}" data-l="cmn" style="width:min(100%,130px)" aria-label="Hear it in Mandarin">${tiles(w.c)}</button>${hint?`<div class="say">${py(w.p)}</div>`:''}${P('What does it mean?','mean')}</div>
-  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}">${o.e?`<span class="e" aria-hidden="true">${o.e}</span>`:''}${esc(o.en)}</button>`).join('')}</div>`;
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}" aria-label="${esc(o.en)}">${o.e?`<span class="e" aria-hidden="true">${o.e}</span>`:''}<span class="oen">${esc(o.en)}</span></button>`).join('')}</div>`;
  else if(q.type==='char')body=`<div class="prompt">${w.e?`<span class="big" aria-hidden="true">${w.e}</span>`:''}${P(`Find the character for “${esc(w.en)}”`,'char')}</div>${optsChars(q,hint)}`;
  else if(q.type==='lis')body=`<div class="prompt"><button class="play" data-act="hear" aria-label="Play it again">${SPK}</button><span class="tag">${q.lang==='yue'?'粵語 Cantonese':'國語 Mandarin'}</span>${P('Tap the character you hear.','lis')}</div>${optsChars(q,hint)}`;
  else if(q.type==='py')body=`<div class="prompt"><div style="width:min(100%,130px)">${tiles(w.c)}</div>${P('How do you say it in Mandarin?','py')}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}"><span class="pyo">${py(o)}</span></button>`).join('')}</div>`;
@@ -325,7 +348,7 @@ function gearSum(){const G=gearFx(),o=[];STATS.forEach(s=>{if(G.st[s.id])o.push(
  Object.entries(G.charm).forEach(([e,n])=>o.push(`<span class="zi" lang="zh-Hant">${ELEM[e].zh}</span> +${n}`));
  return o.length?o.map(x=>`<span class="gs">${x}</span>`).join(''):'<span class="tag">No gear bonus yet. Put something on!</span>'}
 const tileOf=(id,shop)=>{const it=itemOf(id),n=icnt(id),e=nEq(id),lock=shop&&!chOpen(it.land);
- return `<button type="button" class="itile r${it.tier} ${BAGSEL===id?'on':''} ${lock?'lock':''}" data-item="${id}" aria-label="${esc(it.en)}${shop?(lock?', locked':`, costs ${it.cost} dumplings`):n>1?', '+n:''}">${ICON(id)}<span class="zi" lang="zh-Hant">${it.c}</span>${shop?(lock?`<small class="lk">Land ${it.land+1}</small>`:`<small class="price">${DUMP}${it.cost}</small>`):''}${!shop&&n>1?`<b class="cnt">×${n}</b>`:''}${!shop&&e?'<i class="eqb">E</i>':''}</button>`};
+ return `<button type="button" class="itile r${it.tier} ${BAGSEL===id?'on':''} ${lock?'lock':''}" data-item="${id}" aria-label="${esc(it.en)}${shop?(lock?', locked':`, costs ${it.cost} dumplings`):n>1?', '+n:''}">${ICON(id)}<span class="zi" lang="zh-Hant">${it.c}</span>${shop?(lock?`<small class="lk">${S.zhf?`第${it.land+1}關`:`Land ${it.land+1}`}</small>`:`<small class="price">${DUMP}${it.cost}</small>`):''}${!shop&&n>1?`<b class="cnt">×${n}</b>`:''}${!shop&&e?'<i class="eqb">E</i>':''}</button>`};
 function itemSheet(){const it=itemOf(BAGSEL);if(!it)return '';const id=it.id,n=icnt(id),e=nEq(id),a=avail(id),gear=it.slot!=='use',ss=slotsFor(id),shop=!!it.cost,open=shop&&chOpen(it.land);
  const cur=gear&&it.slot!=='acc'&&S.equip[ss[0]]&&S.equip[ss[0]]!==id?itemOf(S.equip[ss[0]]):null;let btns='';
  if(gear&&a>0){if(it.slot==='acc'&&S.equip.acc1&&S.equip.acc2)btns+=['acc1','acc2'].map(k=>`<button class="btn go" data-equip="${id}" data-to="${k}">Swap for <span class="zi" lang="zh-Hant">${itemOf(S.equip[k]).c}</span></button>`).join('');
@@ -367,7 +390,7 @@ function useItem(id){if(!B||B.lock||B.itemUsed||icnt(id)<1)return;const it=ITEMS
 const VIEWS=['map','hero','pets','bag','book','sounds'];
 function lvChip(){const p=points()+statLeft();$('lvchip').innerHTML=`Lv ${level()} · ${DUMP}${S.dump}${p?` <span class="pts" style="padding:0 8px">+${p}</span>`:''}`}
 function render(){if(!(SC&&SC.kind==='battle'))stopTimer();KN=learned();$('toast').classList.remove('top');
- document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));document.querySelectorAll('.zhfb').forEach(b=>b.setAttribute('aria-pressed',!!S.zhf));
  document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===S.view&&!SC?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('v-scene').hidden=!SC;if(!SC)$('v-scene').innerHTML='';VIEWS.forEach(v=>$('v-'+v).hidden=!!SC||v!==S.view);lvChip();
  if(SC)renderScene();else({map:renderMap,hero:renderHero,pets:renderPets,bag:renderBag,book:renderBook,sounds:renderSounds})[S.view]()}
@@ -428,6 +451,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
   case'status':go('hero','status');break;
   case'topets':go('pets');break;
   case'bag':go('bag');break;
+  case'zhf':S.zhf=!S.zhf;save();location.reload();break;
   case'togglehead':S.look.hideHead=!S.look.hideHead;save();rerenderHere();break;
   case'closeitem':BAGSEL='';sellArmed='';rerenderHere();break;
   case'retry':startBattle(SC.ctx);break;
@@ -457,4 +481,5 @@ document.addEventListener('submit',e=>{if(e.target.id!=='nameform')return;e.prev
 document.addEventListener('change',e=>{if(e.target.id==='hint'){S.hint=e.target.checked;save()}if(e.target.id==='subt'){S.sub=e.target.checked;save()}});
 document.addEventListener('keydown',e=>{if(!SC||e.target.closest('input'))return;if(SC.kind==='train'){if(e.key==='ArrowRight'&&SC.i<SC.ctx.words.length-1){SC.i++;render();sayWord(SC.ctx.words[SC.i])}if(e.key==='ArrowLeft'&&SC.i>0){SC.i--;render()}}});
 window.addEventListener('hashchange',route);
+zhStart();
 begin();

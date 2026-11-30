@@ -178,3 +178,24 @@
 .frow b .dot{vertical-align:-3px}
 @media(max-width:600px){.sthead.facebox{grid-template-columns:1fr!important;display:grid;justify-items:center;gap:6px}.sthead.facebox>div:last-child{width:100%}.facebox .pbig{width:130px}
  .frow{grid-template-columns:64px 44px minmax(0,1fr) 44px;gap:4px}.frow b{font-size:15px}}
+/* ---------- Chinese-first mode ---------- */
+.zhfb{display:grid;justify-items:center;padding:4px 12px;border-radius:99px;min-height:44px;font-weight:700;color:#fff;background:var(--redd);font-size:15px;line-height:1.15;border:2px solid transparent;cursor:pointer}
+.zhfb span{font-size:12px;font-weight:400}
+.zhfb[aria-pressed=true]{background:#fff;color:#c8102e;border-color:#f6b800}
+.zhf .enw{display:none}
+.zhf .enb:not(.show){font-size:0!important;cursor:pointer;min-height:0;min-width:54px;flex:none}
+.zhf .enb:not(.show)>*{display:none!important}
+.zhf .enb:not(.show)::before{content:'EN';display:inline-block;font:700 12px/1 Andika,sans-serif;letter-spacing:.06em;color:#8a6a50;background:#fff4df;border:2px dashed #e8c48a;border-radius:99px;padding:5px 10px;margin:3px 0}
+.zhf .enb.show{outline:2px dashed #e8c48a;outline-offset:3px;border-radius:6px;cursor:pointer}
+.zhf ruby{ruby-position:over;ruby-align:center}
+.zhf rt{font-size:max(10px,.42em);font-family:Andika,sans-serif;font-weight:400;font-style:normal;color:#8a6a50;letter-spacing:0;line-height:1.1}
+.zhf .kn rt{color:#b0485a}
+header .hrow rt,nav.tabs a rt,.zhfb rt{color:#ffe2a8}
+nav.tabs a[aria-current=page] rt,nav.tabs a.on rt{color:#8a6a50}
+.zhf .opt .oen{display:none}.zhf .opt .e{font-size:52px;line-height:1.1}
+.zhf .subrow .sub{font-size:26px;line-height:1.9}.zhf .fbz .sub{font-size:22px;line-height:1.9}
+.zhf .zhl{margin-right:4px}
+.zhf .cg-title rt{-webkit-text-stroke:0;text-shadow:none;color:#8a5a2b;font-size:14px}
+@media(max-width:600px){.zhfb{padding:4px 8px;font-size:14px}.zhfb span{display:none}}
+.zhfb[aria-pressed=true] rt,.seg button[aria-pressed=true] rt{color:#b0485a}
+.zhf .uk{color:var(--ink);opacity:1}
