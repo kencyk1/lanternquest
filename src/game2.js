@@ -14,7 +14,7 @@ const romRow=(w,l)=>l==='cmn'?`<div class="rom"><div><small>國語 Mandarin · p
  :`<div class="rom"><div><small>粵語 Cantonese</small><div class="tag">Tap to listen</div></div><button class="spk" data-sayw="${w.c}" data-l="yue" aria-label="Hear it in Cantonese">${SPK}</button></div>`;
 const exLine=ex=>{const sp=ex.indexOf(' '),word=ex.slice(0,sp),mean=ex.slice(sp+1);return `<div class="note">Example: <button class="wchip" data-sayw="${word}" aria-label="Hear the example"><span class="zi" lang="zh-Hant">${word}</span></button> ${esc(mean)}</div>`};
 const card=w=>`<div class="card"><button class="tilebtn" data-sayw="${w.c}" aria-label="Hear it">${tiles(w.c)}</button>
- <div>${w.e?`<div class="pic" aria-hidden="true">${w.e}</div>`:''}<div class="en">${esc(w.en)}</div>${S.mode!=='yue'?romRow(w,'cmn'):''}${S.mode!=='cmn'?romRow(w,'yue'):''}${w.ex?exLine(w.ex):''}</div></div>`;
+ <div>${w.e?`<div class="pic" aria-hidden="true">${w.e}</div>`:''}<div class="en">${esc(w.en)}</div>${romRow(w,'cmn')}${S.mode!=='cmn'?romRow(w,'yue'):''}${w.ex?exLine(w.ex):''}</div></div>`;
 const placeOf=c=>`${CH[c].name} <span class="zi" lang="zh-Hant">${CH[c].zh}</span>`;
 const blobOf=c=>({n:'Ink Blob',zh:'墨點',t:'blob',c:CH[c].blob});
 const sceneOf=ctx=>ctx.kind==='tone'?{sky:TONE.sky,place:`${TONE.name} <span class="zi" lang="zh-Hant">${TONE.zh}</span>`}:{sky:CH[ctx.c].sky,place:placeOf(ctx.c)};
@@ -223,16 +223,16 @@ function newQ(){if(!B)return;stopTimer();B.lock=false;B.used=false;B.itemUsed=fa
  else{let w;
   if(ctx.kind==='minion'&&B.rev.length&&Math.random()<.2)w=pick(B.rev);
   else{if(!B.queue.length)B.queue=shuf(ctx.kind==='boss'?B.words.flatMap(x=>Array(1+Math.min(2,S.miss[x.c]||0)).fill(x)):B.words);w=B.queue.shift()}
-  const types=['mean','char','lis'];if(S.mode!=='yue')types.push('py');const type=pick(types),src=B.words.length>=6?B.words:ALL;let opts,ans;
+  const types=['mean','char','lis','py'];const type=pick(types),src=B.words.length>=6?B.words:ALL;let opts,ans;
   if(type==='py'){const set=new Set([w.p]);shuf(toneVariants(w.p)).slice(0,2).forEach(x=>set.add(x));for(const o of shuf(src)){if(set.size>=4)break;set.add(o.p)}opts=shuf([...set].slice(0,4));ans=opts.indexOf(w.p)}
   else{const others=shuf(src.filter(x=>x.c!==w.c&&x.en!==w.en)).slice(0,3);opts=shuf([w,...others]);ans=opts.indexOf(w)}
-  B.q={type,w,opts,ans,lang:S.mode==='both'?(B.alt++%2?'yue':'cmn'):S.mode}}
+  B.q={type,w,opts,ans,lang:'cmn'}}
  render();if(B.tlim)startTimer();setTimeout(()=>{if(B&&!B.lock)hear()},350)}
 function hear(){if(!B||!B.q)return;const q=B.q;if(q.type==='tone')say(q.w.c,'cmn');else if(q.type==='lis')sayText(q.w.c,q.lang)}
 const optsChars=(q,hint)=>`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}"><span class="zi" lang="zh-Hant" style="font-size:56px">${o.c}</span>${hint?`<span class="r">${py(o.p)}</span>`:''}</button>`).join('')}</div>`;
 function renderBattle(){const q=B.q,w=q.w,f=B.foes[B.fi],ctx=B.ctx,sc=sceneOf(ctx),hint=S.hint&&!B.ink&&S.mode!=='yue',cap=ctx.kind==='capture';let body='';
  const P=(en,t)=>`<p>${en}</p>${subLine(PROMPTZH[t])}`;
- if(q.type==='mean')body=`<div class="prompt"><button class="tilebtn" data-sayw="${w.c}" style="width:min(100%,130px)" aria-label="Hear it">${tiles(w.c)}</button>${hint?`<div class="say">${py(w.p)}</div>`:''}${P('What does it mean?','mean')}</div>
+ if(q.type==='mean')body=`<div class="prompt"><button class="tilebtn" data-sayw="${w.c}" data-l="cmn" style="width:min(100%,130px)" aria-label="Hear it in Mandarin">${tiles(w.c)}</button>${hint?`<div class="say">${py(w.p)}</div>`:''}${P('What does it mean?','mean')}</div>
   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}">${o.e?`<span class="e" aria-hidden="true">${o.e}</span>`:''}${esc(o.en)}</button>`).join('')}</div>`;
  else if(q.type==='char')body=`<div class="prompt">${w.e?`<span class="big" aria-hidden="true">${w.e}</span>`:''}${P(`Find the character for “${esc(w.en)}”`,'char')}</div>${optsChars(q,hint)}`;
  else if(q.type==='lis')body=`<div class="prompt"><button class="play" data-act="hear" aria-label="Play it again">${SPK}</button><span class="tag">${q.lang==='yue'?'粵語 Cantonese':'國語 Mandarin'}</span>${P('Tap the character you hear.','lis')}</div>${optsChars(q,hint)}`;
@@ -246,7 +246,7 @@ function renderBattle(){const q=B.q,w=q.w,f=B.foes[B.fi],ctx=B.ctx,sc=sceneOf(ct
  $('v-scene').innerHTML=`<div class="scene">${arena({...sc,foe:f.m,minion:f.minion,petFoe:f.pet,foeName:f.minion?`Ink Blob ${B.fi+1} of ${B.foes.length}`:cap?`Wild ${f.m.n} ${f.m.zh}`:f.m.n,hp:f.hp,maxhp:f.max,armor:B.armor,net:cap,hearts:cap?null:B.hearts,maxHearts:B.maxHearts,combo:B.combo,fa:B.flashAt,exit:1,el:B.foeEl})}
  <div class="panel">${st.length?`<div class="status">${st.map(s=>`<span class="chip ${s[1]?'hot':''}">${s[0]}</span>`).join('')}</div>`:''}${B.tlim?'<div class="timer"><i id="tbar" style="width:100%"></i></div>':''}${body}${helps}${useBar()}<div class="fb" id="fb" aria-live="polite"></div></div></div>`}
 const label=q=>q.type==='tone'?`${q.w.c} ${q.w.p} (${q.w.en})`:`${q.w.c}${S.mode!=='yue'?' '+q.w.p:''} = ${q.w.en}`;
-function speakQ(q){if(q.type==='tone')say(q.w.c,'cmn');else if(q.type==='lis')sayText(q.w.c,q.lang);else sayWord(q.w)}
+function speakQ(q){say(q.w.c,'cmn')}
 function removeWrong(){const q=B.q;shuf([0,1,2,3].filter(k=>k!==q.ans)).slice(0,2).forEach(k=>{const el=document.querySelector(`[data-opt="${k}"]`);if(el){el.classList.add('gone');el.disabled=true}})}
 function hitFoe(dmg,flash,src){const f=B.foes[B.fi];let txt;
  if(B.armor>0){if(flash){B.armor=0;txt='Armor broken!'}else if(src==='pet'){B.armor--;txt='Pet attack! −1 armor'}else if(rk('L3')){B.armor=Math.max(0,B.armor-rk('L3'));txt=`Armor −${rk('L3')}`}else txt='Clang! Armor!';
