@@ -18,6 +18,12 @@ On iPad you can add better voices in **Settings → Accessibility → Spoken Con
 
 ## What's inside
 
+- **Storybook look**: a painted world map of the 燈籠王國 kingdom and watercolor scenes for every land
+- **Walk around each land**: tap to walk (or ◀ ▶ / arrow keys), visit lantern posts, chat with villagers who teach words and ask quizzes, find 3 hidden word scrolls, and catch wild pets
+- **Write the characters**: animated stroke order and a tracing mode for every character, in lessons and in the Word Book
+- **Practice games**: memory match and lantern catch before each fight
+- **Animated battles**: slashes, pet attacks, combos, Lantern Flash and boss attacks on painted backdrops
+
 - 500 characters across 10 lands × 5 stages, plus a Tone Temple for the four Mandarin tones
 - Learn → practice on minions → boss fights that need more skills as you go
 - 魔力寶貝-style character creation: 12 jobs × boy/girl, hairstyles, hair color, face, race, elements, stats
@@ -40,6 +46,17 @@ python3 src/build.py
 - `src/game2.js`: screens, battles and controls
 - `src/art.js`, `src/sprites2.js`: character, pet and weapon art
 - `src/items.js`: gear, shop and items
-- `src/extra.css`, `src/body.html`: styles and page markup
+- `src/paint.js`: painted scenes, world map art and battle backdrops
+- `src/world.js`: world map and walkable lands (villagers, scrolls, wild pets)
+- `src/learn.js`: lessons, stroke order and tracing, practice games
+- `src/bfx.js`: battle stage and effects
+- `src/ui.js`: settings panel
+- `src/extra.css`, `src/story.css`, `src/body.html`: styles and page markup
+- `src/vendor/`: Hanzi Writer (MIT) and stroke data for the 500 characters
 - `src/pymap.py`: builds the pinyin table for Chinese-first mode
 - `src/base.html`: the base page the build starts from
+
+## Credits
+
+- Stroke order animation: [Hanzi Writer](https://hanziwriter.org) by David Chanin (MIT License, `src/vendor/LICENSE-hanzi-writer`)
+- Stroke data: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) via hanzi-writer-data, based on Arphic fonts (Arphic Public License, `src/vendor/ARPHICPL.TXT`). Some characters follow mainland stroke order, which can differ slightly from Taiwan/Hong Kong teaching.
