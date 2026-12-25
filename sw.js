@@ -1,6 +1,6 @@
 // Lantern Quest offline cache.
 // The game page is fetched fresh when online (so updates show up), and served from cache when offline.
-const CACHE = 'lanternquest-v2';
+const CACHE = 'lanternquest-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

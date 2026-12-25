@@ -44,7 +44,10 @@ python3 src/build.py
 - `src/chars.py`: the 500 characters, pinyin, meanings and examples
 - `src/game.js`: game data and state
 - `src/game2.js`: screens, battles and controls
-- `src/art.js`, `src/sprites2.js`: character, pet and weapon art
+- `src/art.js`: heroes (jointed 3/4-view figures, hair, gear, weapons)
+- `src/beasts.js`: pets, monsters and Bao
+- `src/sprites2.js`: item weapon icons and shared color helpers
+- Figure animation (idle, walk, attack, hurt, win) lives under "figure rig" in `src/story.css`
 - `src/items.js`: gear, shop and items
 - `src/paint.js`: painted scenes, world map art and battle backdrops
 - `src/world.js`: world map and walkable lands (villagers, scrolls, wild pets)
