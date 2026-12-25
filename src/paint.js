@@ -159,5 +159,21 @@ function paintLand(c,W){const T=c==='tone'?TONE_THEME:THEMES[c],seed=(c==='tone'
 const SKYDEFS=()=>[...THEMES.map((T,i)=>[i,T]),['tone',TONE_THEME]].map(([i,T])=>`<linearGradient id="sky${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.sky[0]}"/><stop offset=".75" stop-color="${T.sky[1]}"/></linearGradient>`).join('');
 /* painted backdrop for a battle or story stage (a 1000-wide slice) */
 const BACKDROP_CACHE={};
-function backdrop(c){c=c==null?0:c;if(BACKDROP_CACHE[c])return BACKDROP_CACHE[c];const L=paintLand(c,1000);
- return BACKDROP_CACHE[c]=`<svg class="backdrop" viewBox="0 150 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${L.far}<g filter="url(#wc)">${L.mid}</g><g filter="url(#wc)">${L.near}</g><rect x="0" y="150" width="1000" height="420" fill="url(#vign)"/></svg>`}
+/* The watercolor filters are slow to redraw, so every scene is painted once into a bitmap and reused. */
+function bake(inner,x,y,w,h,scale){return new Promise((ok,no)=>{const W=Math.round(w*scale),H=Math.round(h*scale),defs=[...document.querySelectorAll('svg defs')].map(d=>d.innerHTML).join(''),
+  src=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"><defs>${defs}</defs>${inner}</svg>`;
+  const doc=new DOMParser().parseFromString(src,'text/html').querySelector('svg'),xml=new XMLSerializer().serializeToString(doc),im=new Image();
+  im.onload=()=>{try{const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);const t=document.createElement('canvas');t.width=t.height=12;const g=t.getContext('2d');g.drawImage(c,0,0,12,12);if(!g.getImageData(0,0,12,12).data.some((v,i)=>i%4===3&&v>8))throw new Error('blank');ok(c)}catch(e){no(e)}};im.onerror=()=>no(new Error('bake'));
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)})}
+const BAKED={};
+function backdropInner(c){const L=paintLand(c,1000);return `${L.far}<g filter="url(#wc)">${L.mid}</g><g filter="url(#wc)">${L.near}</g><rect x="0" y="150" width="1000" height="420" fill="url(#vign)"/>`}
+function backdrop(c){c=c==null?0:c;if(BAKED[c])return `<img class="backdrop" src="${BAKED[c]}" alt="">`;
+ const inner=BACKDROP_CACHE[c]||(BACKDROP_CACHE[c]=backdropInner(c));
+ if(!BAKED['_'+c]){BAKED['_'+c]=1;setTimeout(()=>bake(inner,0,150,1000,420,2).then(k=>{BAKED[c]=k.toDataURL('image/jpeg',.9);document.querySelectorAll(`svg.backdrop[data-bd="${c}"]`).forEach(e=>{const im=new Image();im.className='backdrop';im.alt='';im.src=BAKED[c];const go=()=>{if(e.isConnected)e.replaceWith(im)};im.decode?im.decode().then(go,go):(im.onload=go)})}).catch(()=>{}),60)}
+ return `<svg class="backdrop raw" data-bd="${c}" viewBox="0 150 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${inner}</svg>`}
+/* swap a land's live layers for painted bitmaps */
+const LANDBAKE={};
+function bakeLand(c,W,p){const el=$('land');if(!el)return;const parts={lfar:p.far,lmain:`<g filter="url(#wc)">${p.mid}</g><g filter="url(#wc)">${p.near}</g>`,lfg:p.fg};
+ const put=(k,cv)=>{const e=el.isConnected&&el.querySelector('.'+k);if(e){e.innerHTML='';cv.className='lbake';e.appendChild(cv)}};
+ const have=LANDBAKE[c]||(Object.keys(LANDBAKE).forEach(k=>delete LANDBAKE[k]),LANDBAKE[c]={});
+ (async()=>{for(const k of ['lmain','lfar','lfg']){try{if(!have[k]){const s=Math.min((LAND&&LAND.k||1.4)*Math.min(devicePixelRatio||1,2),Math.sqrt((k==='lmain'?9e6:4.5e6)/(W*600)),8000/W);have[k]=await bake(parts[k],0,0,W,600,s)}put(k,have[k])}catch(e){}}})()}

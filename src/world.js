@@ -46,7 +46,7 @@ function renderWorldMap(){const li=lvInfo(),l=li.l,lit=CH.filter(ch=>S.cleared[`
   <g opacity=".5" stroke="#9cc1c9" stroke-width="2" fill="none">${[...Array(14)].map((_,i)=>`<path d="M${30+i*70} ${30+(i%3)*10}q10 -6 20 0t20 0"/>`).join('')}${[...Array(6)].map((_,i)=>`<path d="M${950+(i%2)*14} ${200+i*80}q10 -6 20 0t20 0"/>`).join('')}</g>
   <path d="${road}" stroke="#a8744f" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
   ${lands}
-  <g class="whero" transform="translate(${hx-60} ${hy-92})"><circle cx="22" cy="24" r="30" fill="url(#lglow)"/><circle cx="22" cy="24" r="22" fill="#fff6e2" stroke="#6b4a30" stroke-width="2.5"/>${HEROFACE().replace('<svg ','<svg x="0" y="2" width="44" height="44" ')}</g>
+  <g transform="translate(${hx-60} ${hy-92})"><g class="whero"><circle cx="22" cy="24" r="30" fill="url(#lglow)"/><circle cx="22" cy="24" r="22" fill="#fff6e2" stroke="#6b4a30" stroke-width="2.5"/>${HEROFACE().replace('<svg ','<svg x="0" y="2" width="44" height="44" ')}</g></g>
   <g transform="translate(905 615)" opacity=".8"><circle r="34" fill="#f8efd8" stroke="#6b4a30" stroke-width="2"/><path d="M0 -30L7 0L0 30L-7 0Z" fill="#c8302a"/><path d="M-30 0L0 -6L30 0L0 6Z" fill="#6b4a30"/><text y="-38" text-anchor="middle" class="wlt" style="font-size:18px">北</text></g>
   <g transform="translate(24 22)"><path d="M0 0h230l-14 22l14 22h-230l14 -22z" fill="#c8302a"/><text x="115" y="31" text-anchor="middle" class="wtitle">燈籠王國</text></g>
  </svg></div>
@@ -93,7 +93,7 @@ function renderLand(){const c=SC.c,L=landLayout(c),w=W0(c),paint=paintLand(c,L.W
   acts+=`<button class="poi poi-${p.t} ${st}" data-poi="${i}" style="--x:${p.x}" aria-label="${esc(poiLabel(c,p))}">${inner}${lab}</button>`});
  if(SC.wild){const d=petDef(SC.wild.id);acts+=`<button class="poi poi-wild" data-poi="wild" style="--x:${SC.wild.x}" aria-label="A wild ${esc(d.en)}! Tap to try to catch it."><div class="wpet">${PET(d)}</div><span class="ptag npc"><b class="zi" lang="zh-Hant">野生${d.c}</b><small>Wild pet!</small></span></button>`}
  const lit=CH[c].stages.filter(s=>S.cleared[s.id]).length;
- $('v-scene').innerHTML=`<div class="land" id="land" style="--W:${L.W};background:linear-gradient(${(c==='tone'?TONE_THEME:THEMES[c]).sky[0]},${(c==='tone'?TONE_THEME:THEMES[c]).sky[0]} 40%,#e9dcc0)">
+ $('v-scene').innerHTML=`<div class="land raw" id="land" style="--W:${L.W};background:linear-gradient(${(c==='tone'?TONE_THEME:THEMES[c]).sky[0]},${(c==='tone'?TONE_THEME:THEMES[c]).sky[0]} 40%,#e9dcc0)">
   <div class="lv lfar"><svg viewBox="0 0 ${L.W} 600" preserveAspectRatio="none" aria-hidden="true">${paint.far}</svg></div>
   <div class="lv lmain"><svg viewBox="0 0 ${L.W} 600" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#wc)">${paint.mid}</g><g filter="url(#wc)">${paint.near}</g></svg></div>
   <div class="lv lact" id="lact">${acts}<div class="actor hero" id="lhero"><div class="hin">${HERO()}</div><span class="shadow"></span></div>${ap?`<div class="actor pet" id="lpet"><div class="hin">${PET(ap.def)}</div><span class="shadow"></span></div>`:''}<div class="actor bao" id="lbao"><div class="hin">${BAO()}</div></div></div>
@@ -106,7 +106,7 @@ function renderLand(){const c=SC.c,L=landLayout(c),w=W0(c),paint=paintLand(c,L.W
   <div class="lact-bubble" id="lbub" hidden></div>
   <div class="lwalk"><button class="wbtn" id="wl" aria-label="Walk left">◀</button><button class="wbtn" id="wr" aria-label="Walk right">▶</button></div>
   <div class="ldlg" id="ldlg" hidden></div></div>`;
- startLand(c,L,hx)}
+ startLand(c,L,hx);bakeLand(c,L.W,paint)}
 function poiLabel(c,p){if(p.t==='post')return `Lantern: ${p.n.name}`;if(p.t==='tone')return 'Tone Temple';if(p.t==='boss')return `Boss gate: ${CH[c].boss.n}`;if(p.t==='npc')return `Talk to ${NPCN[p.id][2]}`;if(p.t==='scroll')return 'Something is hidden here';return CH[c].name}
 function startLand(c,L,hx){stopLand();const el=$('land');if(!el)return;
  LAND={c,L,x:hx,tx:hx,px:hx-90,face:1,el,k:1,cam:0,keys:{},raf:0,last:0,busy:false,near:-1,parts:[],t:0,walkT:0,wild:SC.wild};
@@ -137,9 +137,8 @@ function landTick(t){if(!LAND||!document.body.contains(LAND.el)){if(LAND){cancel
  const vis=Ld.vw/Ld.k;Ld.cam=Math.max(0,Math.min(Ld.L.W-vis,Ld.x-vis*.42));
  const k=Ld.k,q=s=>`translate3d(${(-Ld.cam*s*k).toFixed(1)}px,0,0)`;
  Ld.el.querySelector('.lfar').style.transform=q(.35);Ld.el.querySelector('.lmain').style.transform=q(1);Ld.el.querySelector('.lact').style.transform=q(1);Ld.el.querySelector('.lfg').style.transform=q(1.25);
- const bob=moving?Math.abs(Math.sin(Ld.walkT*11))*-7:Math.sin(Ld.t*2)*-1.2;
- const H=$('lhero');if(H){H.style.transform=`translate3d(${(Ld.x*k).toFixed(1)}px,0,0)`;H.firstElementChild.style.transform=`translateY(${bob.toFixed(1)}px) scaleX(${Ld.face}) rotate(${moving?(Math.sin(Ld.walkT*11)*2.5).toFixed(1):0}deg)`}
- const Pe=$('lpet');if(Pe){const pm=Math.abs(ptx-Ld.px)>4;Pe.style.transform=`translate3d(${(Ld.px*k).toFixed(1)}px,0,0)`;Pe.firstElementChild.style.transform=`translateY(${(pm?Math.abs(Math.sin(Ld.t*13))*-10:0).toFixed(1)}px) scaleX(${Ld.face})`}
+ const H=$('lhero');if(H){H.style.transform=`translate3d(${(Ld.x*k).toFixed(1)}px,0,0)`;H.firstElementChild.style.transform=`scaleX(${Ld.face})`;H.classList.toggle('walk',moving)}
+ const Pe=$('lpet');if(Pe){const pm=Math.abs(ptx-Ld.px)>4;Pe.style.transform=`translate3d(${(Ld.px*k).toFixed(1)}px,0,0)`;Pe.classList.toggle('walk',pm);Pe.firstElementChild.style.transform=`translateY(${(pm?Math.abs(Math.sin(Ld.t*13))*-7:0).toFixed(1)}px) scaleX(${Ld.face})`}
  const Bo=$('lbao');if(Bo){Bo.style.transform=`translate3d(${(Ld.bx*k).toFixed(1)}px,0,0)`;Bo.firstElementChild.style.transform=`translateY(${(Math.sin(Ld.t*2.4)*-8-60).toFixed(1)}px)`}
  if(Ld.wild){const w=document.querySelector('.poi-wild');if(w){const wx=Ld.wild.x+Math.sin(Ld.t*.8)*60;w.style.setProperty('--x',wx.toFixed(0));w.firstElementChild.style.transform=`translateY(${(Math.abs(Math.sin(Ld.t*5))*-14).toFixed(1)}px) scaleX(${Math.cos(Ld.t*.8)>0?1:-1})`;Ld.wild.cx=wx}}
  /* nearest point of interest */

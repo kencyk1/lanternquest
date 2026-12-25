@@ -126,7 +126,7 @@ function renderPets(){const ap=activePet(),ownedZ=PETS.filter(x=>S.pets[x.id]),c
  <p class="grp" style="margin-top:22px">Wild pets <span class="zi" lang="zh-Hant">野生寵物</span><small>${WILD.flatMap(w=>[w.id,w.id+'_g']).filter(id=>S.pets[id]).length} / 8 · capture them after lantern stages</small></p><div class="petgrid">${WILD.flatMap(w=>[w.id,w.id+'_g']).map(slot).join('')}</div>`}
 const petEvery=a=>Math.max(2,6-Math.floor(pstat(a,'agi')/3));
 function petFx(){const f=$('petfx');if(f){for(let i=0;i<3;i++)f.insertAdjacentHTML('beforeend',`<span class="heartfx" style="--x:${30+Math.random()*40}%;animation-delay:${i*.15}s">♥</span>`);setTimeout(()=>{if(f)f.innerHTML=''},1500)}
- const p=$('petbig');if(p){p.classList.remove('happy');void p.offsetWidth;p.classList.add('happy')}}
+ const p=$('petbig');if(p){p.classList.remove('happy');void p.offsetWidth;p.classList.add('happy')}BFX.act('#petbig svg','a-joy',1300);}
 function confirmBuy(key,cost){if(S.dump<cost){toast(`You need ${cost} dumplings. Win battles to earn more!`);return false}
  if(buyArmed!==key){buyArmed=key;toast(`Tap again to buy it for ${cost} dumplings.`);setTimeout(()=>{if(buyArmed===key)buyArmed=''},4000);return false}
  buyArmed='';S.dump-=cost;return true}
@@ -277,7 +277,7 @@ async function tryWind(){if(B.wind&&!B.windUsed){B.windUsed=1;B.hearts=2;drawHud
 async function bossAttack(){const f=B.foes[B.fi];BFX.foeAttack();await sleep(560);
  if(B.shieldAtk>0){B.shieldAtk--;BFX.block();setFb(`${f.m.n} throws ink! Your Ink Shield blocks it.`,`${f.m.zh}丟墨水了！墨水盾擋住了！`)}
  else if(Math.random()<B.block){BFX.block();setFb(`${f.m.n} throws ink! Your Toughness blocks it.`,`${f.m.zh}丟墨水了！你擋住了！`)}
- else{B.hearts--;{const h=$('heroSp');if(h){h.classList.remove('hurt');void h.offsetWidth;h.classList.add('hurt')}BFX.text('−1 ♥','left');BFX.shake(6)}setFb(`${f.m.n} throws ink! −1 heart.`,`${f.m.zh}丟墨水了！`)}
+ else{B.hearts--;{BFX.ouch();BFX.text('−1 ♥','left');BFX.shake(6)}setFb(`${f.m.n} throws ink! −1 heart.`,`${f.m.zh}丟墨水了！`)}
  drawHud();await sleep(1400)}
 async function answer(i,btn){if(!B||B.lock)return;B.lock=true;stopTimer();const id=B.id,q=B.q,ok=i===q.ans,f=B.foes[B.fi],cap=B.ctx.kind==='capture';
  const alive=()=>B&&B.id===id&&SC&&SC.kind==='battle',right=document.querySelector(`[data-opt="${q.ans}"]`),wc=q.w.c;

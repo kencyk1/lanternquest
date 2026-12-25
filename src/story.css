@@ -98,7 +98,7 @@ main{padding-top:18px}
 @keyframes dmgup{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}30%{transform:scale(1)}100%{transform:translateY(-54px);opacity:0}}
 .hit svg{animation:none!important}.hit{animation:hit2 .5s}
 @keyframes hit2{10%{transform:translateX(18px) scale(.94,1.06);filter:brightness(2.2) saturate(.4)}40%{transform:translateX(-8px)}70%{transform:translateX(4px)}}
-.hurt{animation:hurt2 .55s}@keyframes hurt2{15%{transform:translateX(-16px) rotate(-4deg);filter:sepia(1) saturate(4) hue-rotate(-30deg)}50%{transform:translateX(6px)}}
+.hurt{animation:hurt2 .55s}@keyframes hurt2{14%{transform:translateX(-18px) rotate(-3deg);filter:brightness(1.7) saturate(.6)}26%{filter:none}50%{transform:translateX(7px)}75%{transform:translateX(-3px)}}
 .pop{animation:pop2 .7s forwards}@keyframes pop2{30%{transform:scale(1.25,.7)}100%{transform:scale(0) translateY(40px);opacity:0}}
 .mon.enter{animation:enter .6s cubic-bezier(.3,1.5,.6,1)}@keyframes enter{0%{transform:translateY(-140%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 .mon.rage svg{filter:drop-shadow(0 0 10px #ff4a2a) drop-shadow(0 0 22px rgba(255,74,42,.6));animation:bob 1s ease-in-out infinite}
@@ -154,7 +154,7 @@ main{padding-top:18px}
 .poi-tone svg{width:calc(var(--k) * 170px)}
 .poi-sign{pointer-events:none}.poi-sign svg{width:calc(var(--k) * 110px)}
 .poi-scroll{top:calc(var(--k) * 500px)}.poi-scroll svg{width:calc(var(--k) * 110px)}
-.poi-npc .npc{width:calc(var(--k) * 118px)}.poi-npc .npc svg{display:block;width:100%}
+.poi-npc .npc:not(.ptag){width:calc(var(--k) * 118px)}.poi-npc .npc svg{display:block;width:100%}
 .poi-wild{top:calc(var(--k) * 540px);z-index:3}.poi-wild .wpet{width:calc(var(--k) * 96px)}.poi-wild .wpet svg{width:100%;display:block}
 .poi-boss .bgate{position:relative;width:calc(var(--k) * 250px)}.poi-boss .bgate>svg{width:100%;display:block}
 .poi-boss .bmon{position:absolute;left:50%;bottom:4%;width:56%;transform:translateX(-50%);z-index:-1}.poi-boss .bmon svg{width:100%;display:block;animation:bob 2.6s ease-in-out infinite}
@@ -310,5 +310,114 @@ dialog#settings::backdrop{background:rgba(61,38,24,.45)}
 .petstage .backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .petstage>*:not(.backdrop){position:relative;z-index:1}
 .petstage .hintp{background:#fff6e2;border:2px solid var(--edge);border-radius:99px;padding:0 10px;color:var(--ink)!important}
-.poi-npc .npc{transition:transform .25s}
-.poi-npc.lookl .npc{transform:scaleX(-1)}
+.poi-npc .npc:not(.ptag){transition:transform .25s}
+.poi-npc.lookl .npc:not(.ptag){transform:scaleX(-1)}
+
+/* ================= figure rig: joints, idle, walk, battle poses ================= */
+.e-hurt,.e-joy{display:none}
+svg.hr,svg.bs{overflow:visible}svg.por{overflow:hidden}
+.hero svg.hr,.mon svg.bs,.bao svg.bs{animation:none!important}
+.actor svg .h-shadow{display:none}
+.h-up{transform-origin:102px 198px}.h-head{transform-origin:102px 134px}.h-torso{transform-origin:102px 198px}
+.h-armF{transform-origin:80px 150px}.h-foreF{transform-origin:69px 170px}.h-armB{transform-origin:124px 149px}.h-foreB{transform-origin:138px 165px}
+.h-legF{transform-origin:91px 196px}.h-shinF{transform-origin:91px 219px}.h-legB{transform-origin:113px 196px}.h-shinB{transform-origin:113px 219px}
+.h-skirt{transform-origin:102px 176px}.h-cape{transform-origin:86px 142px}.h-lan{transform-origin:67px 197px}.h-tail1{transform-origin:62px 62px}.h-tail2{transform-origin:148px 74px}
+.h-rib{transform-origin:52px 88px}.h-sash{transform-origin:88px 178px}.h-ctail{transform-origin:84px 196px}.h-all{transform-origin:102px 258px}.h-gem,.h-tas,.h-spk{transform-box:fill-box;transform-origin:50% 50%}
+.p-all,.p-body{transform-origin:104px 186px}.p-head{transform-origin:106px 128px}.p-tail{transform-origin:60px 160px}.p-ear{transform-origin:108px 48px}
+.p-legA{transform-origin:112px 158px}.p-legB{transform-origin:122px 156px}.p-legC{transform-origin:88px 158px}.p-legD{transform-origin:70px 156px}
+.p-wing{transform-origin:80px 116px}.p-wing2{transform-origin:130px 112px}.b-rooster .p-wing{transform-origin:70px 136px}.b-owl .p-wing{transform-origin:54px 100px}.b-owl .p-wing2{transform-origin:156px 100px}
+.p-armA{transform-origin:54px 126px}.p-armB{transform-origin:158px 126px}.b-imp .p-armB{transform-origin:154px 138px}.p-brush{transform-origin:122px 172px}
+.p-tongue{transform-origin:132px 110px}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-up{animation:hUp 2.8s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-head{animation:hHead 5.6s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-tail1,:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-tail2{animation:hTail 2.8s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-cape{animation:hCape 3.4s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-rib,:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-sash{animation:hRib 2.2s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-ctail{animation:hCt 2.4s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-lan{animation:hLan 2.6s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-armB{animation:hArmB 2.8s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-armF{animation:hArmF 2.8s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-gem{animation:hGem 2s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-tas{animation:hRib 1.8s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .h-spk{animation:twk 1.4s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-body{animation:pBody 2.4s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-head{animation:pHead 2.4s ease-in-out infinite -.3s}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-body.p-head{animation:pSq 2.2s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-tail{animation:pTail 1.5s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-ear{animation:pEar 3.6s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-wing{animation:pWing 1.6s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-wing2{animation:pWing2 1.6s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-flame{animation:pFlame .5s ease-in-out infinite alternate}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-tongue{animation:pTongue 2.6s infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-armA{animation:pArmA 2s ease-in-out infinite}
+:is(.bstage,.actor,.poi,.petstage,.cg-sprite,.eqhero,.hatch,.wild,.dport,.hs) :is(.hr,.bs) .p-armB{animation:pArmB 2s ease-in-out infinite -.4s}
+:is(.b-moth,.b-bat) .p-all{animation:pFly 1.8s ease-in-out infinite}
+.bstage .b-moth .p-wing,.bstage .b-bat .p-wing{animation:flapA .42s ease-in-out infinite alternate!important}.bstage .b-moth .p-wing2,.bstage .b-bat .p-wing2{animation:flapB .42s ease-in-out infinite alternate!important}
+@keyframes hUp{50%{transform:translateY(1.8px) scale(1.006,.99)}}
+@keyframes hHead{0%,100%{transform:rotate(-1.2deg)}50%{transform:translateY(.8px) rotate(1.4deg)}}
+@keyframes hTail{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4.5deg)}}
+@keyframes hCape{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(4deg) skewY(2deg)}}
+@keyframes hRib{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes hCt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}
+@keyframes hLan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes hArmB{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}@keyframes hArmF{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.4deg)}}
+@keyframes hGem{50%{transform:scale(1.07)}}
+@keyframes pBody{50%{transform:scale(1.02,.97)}}@keyframes pHead{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(3px) rotate(1.6deg)}}
+@keyframes pSq{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.955)}}
+@keyframes pTail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}@keyframes pEar{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-7deg)}95%{transform:rotate(4deg)}}
+@keyframes pWing{50%{transform:rotate(7deg)}}@keyframes pWing2{50%{transform:rotate(-7deg)}}@keyframes pFlame{from{transform:scale(1,.94) skewX(3deg)}to{transform:scale(.97,1.07) skewX(-4deg)}}
+@keyframes pTongue{0%,60%,100%{transform:scaleY(1)}70%{transform:scaleY(.1)}80%{transform:scaleY(1.2)}}
+@keyframes pArmA{50%{transform:rotate(6deg)}}@keyframes pArmB{50%{transform:rotate(-6deg)}}@keyframes pFly{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-20px)}}
+@keyframes flapA{from{transform:rotate(9deg) scaleX(1)}to{transform:rotate(-12deg) scaleX(.78)}}@keyframes flapB{from{transform:rotate(-9deg) scaleX(1)}to{transform:rotate(12deg) scaleX(.78)}}
+/* walking */
+.walk .hr .h-all{animation:wBob .3s ease-in-out infinite alternate}.walk .hr .h-up{animation:wLean .6s ease-in-out infinite!important}
+.walk .hr .h-legF{animation:wLeg .6s linear infinite}.walk .hr .h-legB{animation:wLeg .6s linear infinite -.3s}.walk .hr .h-shinF{animation:wShin .6s linear infinite}.walk .hr .h-shinB{animation:wShin .6s linear infinite -.3s}
+.walk .hr .h-armF{animation:wArmF .6s ease-in-out infinite!important}.walk .hr .h-foreF{transform:rotate(-16deg)}.walk .hr .h-armB{animation:wArmB .6s ease-in-out infinite!important}
+.walk .hr .h-skirt{animation:wSkirt .6s ease-in-out infinite}.walk .hr :is(.h-tail1,.h-cape){animation:wTail .6s ease-in-out infinite!important}.walk .hr .h-lan{animation:wLan .6s ease-in-out infinite!important}
+.walk .hr .h-rib{animation:wRib .3s ease-in-out infinite alternate!important}
+@keyframes wBob{from{transform:translateY(1px)}to{transform:translateY(-6px)}}@keyframes wLean{0%,100%{transform:rotate(3deg)}50%{transform:rotate(5deg)}}
+@keyframes wLeg{0%{transform:rotate(-30deg)}50%{transform:rotate(30deg)}75%{transform:rotate(4deg)}100%{transform:rotate(-30deg)}}
+@keyframes wShin{0%{transform:rotate(2deg)}30%{transform:rotate(6deg)}50%{transform:rotate(26deg)}74%{transform:rotate(58deg)}100%{transform:rotate(2deg)}}
+@keyframes wArmF{0%,100%{transform:rotate(30deg)}50%{transform:rotate(-34deg)}}@keyframes wArmB{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@keyframes wSkirt{0%,100%{transform:skewX(4deg)}50%{transform:skewX(-3deg)}}@keyframes wTail{0%,100%{transform:rotate(10deg)}50%{transform:rotate(19deg)}}@keyframes wLan{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(26deg)}}@keyframes wRib{from{transform:rotate(-2deg)}to{transform:rotate(16deg)}}
+.walk .bs :is(.p-legA,.p-legD){animation:pStep .26s ease-in-out infinite alternate!important}.walk .bs :is(.p-legB,.p-legC){animation:pStep .26s ease-in-out infinite alternate-reverse!important}
+.walk .bs .p-tail{animation:pTail .4s ease-in-out infinite!important}.walk .bs .p-ear{animation:wTail .5s ease-in-out infinite!important}
+@keyframes pStep{from{transform:rotate(-20deg)}to{transform:rotate(20deg) translateY(-4px)}}
+/* battle poses */
+.bsp .hero,.bsp .pet{position:relative}
+:is(.a-hurt,.hurt .hero,.hit) .e-open,.hurt .pet .e-open{display:none}:is(.a-hurt,.hurt .hero,.hit) .e-hurt,.hurt .pet .e-hurt{display:block}
+:is(.a-win,.a-joy) .e-open{display:none}:is(.a-win,.a-joy) .e-joy{display:block}
+.hurt .hr .h-up{animation:xHurt .6s ease-out!important}.hurt .hr :is(.h-armF){animation:xFlF .6s ease-out!important}.hurt .hr .h-armB{animation:xFlB .6s ease-out!important}
+@keyframes xHurt{25%{transform:rotate(-17deg) translateX(-6px)}60%{transform:rotate(-8deg)}}@keyframes xFlF{30%{transform:rotate(58deg)}}@keyframes xFlB{30%{transform:rotate(-62deg)}}
+.hr.a-atk .h-up{animation:xUp .76s ease-out!important}.hr.a-atk .h-armB{animation:xSwing .76s ease-out!important}.hr.a-atk .h-foreB{animation:xFore .76s ease-out}.hr.a-atk .h-armF{animation:xBal .76s ease-out!important}
+.hr:is(.a-atk,.a-stab) .h-legF{animation:xLegF .76s ease-out}.hr:is(.a-atk,.a-stab) .h-legB{animation:xLegB .76s ease-out}.hr:is(.a-atk,.a-stab) .h-shinF{animation:xShin .76s ease-out}.hr:is(.a-atk,.a-stab) :is(.h-tail1,.h-cape,.h-rib){animation:xTrail .76s ease-out!important}
+@keyframes xUp{20%{transform:rotate(-15deg)}42%{transform:rotate(21deg) translateX(6px)}62%{transform:rotate(17deg)}}
+@keyframes xSwing{18%{transform:rotate(-96deg)}32%{transform:rotate(-128deg)}43%{transform:rotate(38deg)}62%{transform:rotate(46deg)}}@keyframes xFore{18%{transform:rotate(-46deg)}32%{transform:rotate(-52deg)}43%{transform:rotate(26deg)}62%{transform:rotate(18deg)}}
+@keyframes xBal{20%{transform:rotate(-28deg)}43%{transform:rotate(56deg)}62%{transform:rotate(44deg)}}
+@keyframes xLegF{30%{transform:rotate(30deg)}44%{transform:rotate(38deg)}62%{transform:rotate(34deg)}80%{transform:rotate(-14deg)}}@keyframes xLegB{30%{transform:rotate(-40deg)}44%{transform:rotate(-34deg)}62%{transform:rotate(-30deg)}80%{transform:rotate(16deg)}}@keyframes xShin{30%{transform:rotate(46deg)}44%{transform:rotate(10deg)}80%{transform:rotate(30deg)}}
+@keyframes xTrail{42%{transform:rotate(34deg)}62%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}}
+.hr.a-stab .h-up{animation:xUp .76s ease-out!important}.hr.a-stab .h-armB{animation:xStab .76s ease-out!important}.hr.a-stab .h-foreB>g:first-child{animation:xStabW .76s ease-out;transform-origin:157px 171px;transform-box:view-box}
+@keyframes xStab{22%{transform:translateX(-26px)}42%{transform:translateX(16px)}62%{transform:translateX(14px)}}@keyframes xStabW{20%,64%{rotate:62deg}}
+.hr:is(.a-cast,.a-shoot) .h-up{animation:xCast .82s ease-out!important}.hr.a-cast .h-armB{animation:xCastA .82s ease-out!important}.hr.a-cast .h-armF{animation:xCastF .82s ease-out!important}.hr.a-cast .h-gem{animation:xGem .82s ease-out!important}.hr.a-shoot .h-armB{animation:xSh .82s ease-out!important}.hr.a-shoot .h-armF{animation:xDraw .82s ease-out!important}.hr:is(.a-cast,.a-shoot) :is(.h-tail1,.h-cape){animation:xTrail .82s ease-out!important}
+@keyframes xCast{25%{transform:rotate(-10deg) translateY(-3px)}42%{transform:rotate(12deg)}65%{transform:rotate(8deg)}}@keyframes xCastA{25%{transform:rotate(-66deg)}42%{transform:rotate(-6deg)}65%{transform:rotate(-2deg)}}@keyframes xCastF{25%{transform:rotate(-46deg)}42%{transform:rotate(28deg)}}
+@keyframes xGem{25%{transform:scale(1.5);filter:brightness(1.6)}42%{transform:scale(1.25);filter:brightness(1.4)}}@keyframes xSh{20%,60%{transform:rotate(-14deg)}}@keyframes xDraw{16%{transform:rotate(-84deg)}34%{transform:rotate(-50deg)}40%{transform:rotate(-30deg)}}
+.hr.a-guard .h-armB{animation:xGrd .8s ease-out!important}@keyframes xGrd{20%,70%{transform:rotate(-34deg) translateX(-14px)}}
+.hr.a-win .h-all{animation:xJump .62s ease-out infinite alternate}.hr.a-win .h-armB{animation:xCheer .62s ease-out infinite alternate!important}.hr.a-win .h-armF{animation:xCheerF .62s ease-out infinite alternate!important}.hr.a-win .h-legF{animation:xKick .62s ease-out infinite alternate}
+@keyframes xJump{from{transform:translateY(0) scale(1.03,.96)}to{transform:translateY(-26px)}}@keyframes xCheer{from{transform:rotate(-60deg)}to{transform:rotate(-96deg)}}@keyframes xCheerF{from{transform:rotate(20deg)}to{transform:rotate(66deg)}}@keyframes xKick{to{transform:rotate(26deg)}}
+.bs.a-joy .p-all{animation:xHop .4s ease-out infinite alternate!important}@keyframes xHop{from{transform:translateY(0) scale(1.06,.92)}to{transform:translateY(-34px) scale(.98,1.04)}}
+.bs.a-atk .p-head{animation:xBite .62s ease-out!important}.bs.a-atk .p-legA{animation:xPaw .62s ease-out!important}.bs.a-atk .p-armB{animation:xClawB .62s ease-out!important}.bs.a-atk .p-armA{animation:xClawA .62s ease-out!important}.bs.a-atk .p-body.p-head{animation:xSq .62s ease-out!important}.bs.a-atk .p-brush{animation:xBrush .62s ease-out}
+@keyframes xBite{22%{transform:translate(-14px,-4px) rotate(-12deg)}46%{transform:translate(22px,4px) rotate(12deg)}62%{transform:translate(18px,2px) rotate(8deg)}}@keyframes xPaw{22%{transform:rotate(-70deg)}46%{transform:rotate(-20deg)}}
+@keyframes xClawB{22%{transform:rotate(-44deg)}46%{transform:rotate(46deg)}62%{transform:rotate(38deg)}}@keyframes xClawA{22%{transform:rotate(30deg)}46%{transform:rotate(-34deg)}}@keyframes xSq{22%{transform:scale(1.1,.86)}46%{transform:scale(.94,1.08) rotate(9deg)}}@keyframes xBrush{22%{transform:rotate(-50deg)}46%{transform:rotate(60deg)}}
+.hit{animation:hit2 .5s}@keyframes hit2{8%{transform:translateX(0) scale(1);filter:brightness(2.6) saturate(.2)}16%{transform:translateX(30px) rotate(9deg) scale(.9,1.08);filter:brightness(2) saturate(.5)}40%{transform:translateX(16px) rotate(5deg);filter:none}72%{transform:translateX(-5px) scale(1.03,.97)}}
+.shot{position:absolute;left:0;top:0;z-index:6;pointer-events:none}.shot svg{display:block}
+.slash2{position:absolute;width:190px;height:190px;margin:-95px 0 0 -95px;z-index:6;pointer-events:none;overflow:visible;animation:sl2 .36s ease-out forwards;filter:drop-shadow(0 0 8px rgba(255,255,220,.8))}.slash2.big{width:260px;height:260px;margin:-130px 0 0 -130px}
+@keyframes sl2{0%{clip-path:inset(0 0 100% 0);transform:rotate(-24deg) scale(.8);opacity:1}40%{clip-path:inset(0);transform:rotate(0) scale(1)}100%{clip-path:inset(40% 0 0 0);transform:rotate(12deg) scale(1.1);opacity:0}}
+/* bigger actors on the stage */
+.bstage .hero svg{width:clamp(104px,14.5vw,168px)}.bstage .pet svg{width:clamp(66px,9vw,106px)}.bstage .bao svg{width:clamp(54px,7vw,84px)}.bstage .mon svg{width:clamp(130px,19vw,214px)}.bstage .mon.minion svg{width:clamp(104px,14vw,160px)}
+.bstage .bsp .pet{margin-left:-12px}
+@media (max-width:760px){.bstage .hero svg{width:clamp(80px,25vw,120px)}.bstage .pet svg{width:clamp(48px,14vw,72px)}.bstage .bao{display:none}.bstage .mon svg{width:clamp(110px,33vw,160px)}.bstage .mon.minion svg{width:clamp(92px,27vw,130px)}}
+/* painted-once scenery */
+.raw .lfar [filter],.raw .lmain [filter],.raw .lfg [filter],svg.backdrop.raw [filter]{filter:none}
+.lbake{display:block;width:100%;height:100%}
+img.backdrop{object-fit:cover;object-position:50% 100%}
+.lv,.actor{will-change:transform}.bstage .bsp>*{will-change:transform}
