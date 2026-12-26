@@ -78,7 +78,7 @@ const WILD=[{id:'stone',c:'石寶',p:'shí bǎo',en:'Stone Baby',el:'e',col:'#a3
 const ZBS={hint:{atk:2,def:2,agi:2,mag:4},shield:{atk:2,def:4,agi:2,mag:2},flash:{atk:4,def:2,agi:3,mag:1},heart:{atk:2,def:3,agi:3,mag:2}};
 const ZEL={rat:'w',ox:'e',tiger:'a',rabbit:'e',dragon:'w',snake:'f',horse:'f',goat:'e',monkey:'a',rooster:'a',dog:'e',pig:'w'};
 const PROMPTZH={mean:'這個字是什麼意思？',char:'哪一個字是這個意思？',lis:'你聽到哪一個字？',py:'這個字怎麼念？',tone:'你聽到第幾聲？'};
-const BOSSCFG=[{hp:8},{hp:10,t:16},{hp:12,t:15,atk:5},{hp:14,t:14,atk:5,ink:1},{hp:16,t:13,atk:4,ink:1,heal:1},{hp:18,t:12,atk:4,ink:1,heal:1,rage:1},{hp:20,t:12,atk:4,ink:1,heal:1,rage:1,armor:3},{hp:22,t:11,atk:3,ink:1,heal:1,rage:1,armor:3},{hp:24,t:10,atk:3,ink:1,heal:1,rage:1,armor:4},{hp:28,t:10,atk:3,ink:1,heal:1,rage:1,armor:5}];
+const BOSSCFG=[{hp:20},{hp:10,t:16},{hp:12,t:15,atk:5},{hp:14,t:14,atk:5,ink:1},{hp:16,t:13,atk:4,ink:1,heal:1},{hp:18,t:12,atk:4,ink:1,heal:1,rage:1},{hp:20,t:12,atk:4,ink:1,heal:1,rage:1,armor:3},{hp:22,t:11,atk:3,ink:1,heal:1,rage:1,armor:3},{hp:24,t:10,atk:3,ink:1,heal:1,rage:1,armor:4},{hp:28,t:10,atk:3,ink:1,heal:1,rage:1,armor:5}];
 const REC=[2,4,6,8,10,11,13,14,16,18];
 const CH=META.map((m,c)=>({...m,c,stages:RAW[c].map((s,i)=>({id:`c${c}s${i}`,c,i,name:s[0],w:s[1].map(a=>({c:a[0],p:a[1],en:a[2],e:a[3]||'',ex:a[4]||''}))}))}));
 const ALL=CH.flatMap(ch=>ch.stages.flatMap(s=>s.w));

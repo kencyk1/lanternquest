@@ -179,6 +179,7 @@ function renderScene(){const v=$('v-scene');
  if(SC.kind==='tonetrain'){v.innerHTML=`<div class="scene">${arena({...sc,foe:TONE.boss,el:TONE.el})}<div class="panel"><div class="who">Bao’s Word Scroll</div><p class="line" style="margin-bottom:6px">Tap each bell to hear its tone. Listen for the shape your voice makes.</p>${subLine('點一點每個鐘，聽聽它的聲調。')}<div class="tones" style="margin-top:10px">${toneCards()}</div>
    <div class="navr"><button class="btn alt" data-act="map">Map</button><button class="btn go" data-act="fight">I’m ready! Battle!</button></div></div></div>`;return}
  if(SC.kind==='brief'){const c=ctx.c,cf=BOSSCFG[c],m=CH[c].boss,el=CH[c].el,bt=beaterOf(el),pow=[[`Energy ${cf.hp}`,'Each right answer hits it. A Lantern Flash hits harder.']];
+  if(usesCards(ctx)){pow[0][1]='Play character cards to hit it. Combos and bigger numbers hit harder.';pow.push(['Uses every trick on the bridge','Numbers, sizes, directions and actions, all mixed up. You get 3 Peeks.']);pow.push(['Shouts words at you','Tap the word you hear to block it. A quick block hits back.']);pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.'])}
   if(cf.t)pow.push([`Timer: ${cf.t+3*rk('S1')+Math.floor(sv('spd')/2)} seconds per question`,'Answer before the bar runs out. Counter: Calm Mind, 速度 Speed.']);
   if(cf.atk)pow.push([`Ink attack every ${cf.atk} turns`,'Throws ink for −1 heart. Counter: Ink Shield, Tough Heart, 體力 Vitality, 強度 Toughness.']);
   if(cf.ink)pow.push(['Ink Splash','Hides your pinyin hints. Counter: Clear Eyes.']);
@@ -214,17 +215,18 @@ function play(c,k){const node=nodes(c)[k];
  if(node.type==='tone'){const ctx={kind:'tone',c:0,node,words:[]};story(TONE.intro,{...sceneOf(ctx),foe:TONE.boss,el:TONE.el},'mean',()=>{SC={kind:'tonetrain',ctx};render()});return}
  const ctx={kind:'boss',c,node,words:CH[c].stages.flatMap(s=>s.w)},brief=()=>{SC={kind:'brief',ctx};render()};
  if(!S.seen['b'+c]){S.seen['b'+c]=1;save();story(CH[c].bossIntro,{...sceneOf(ctx),foe:CH[c].boss,el:CH[c].el},'mean',brief)}else brief()}
-function startBattle(ctx){const ap=activePet(),cfg=ctx.kind==='boss'?BOSSCFG[ctx.c]:{},GF=gearFx(),mh=5+rk('G1')+Math.floor(sv('vit')/3)+GF.heart;
+function startBattle(ctx){if(usesCards(ctx)&&!S.seen.cards){S.seen.cards=1;save();story(CARDTUT,{...sceneOf(ctx),foe:ctx.kind==='boss'?CH[ctx.c].boss:blobOf(ctx.c),el:CH[ctx.c].el},'mean',()=>startBattle(ctx));return}
+ const ap=activePet(),cfg=ctx.kind==='boss'?BOSSCFG[ctx.c]:{},GF=gearFx(),mh=5+rk('G1')+Math.floor(sv('vit')/3)+GF.heart;
  let foes,foeEl;
  if(ctx.kind==='capture'){const d=petDef(ctx.wild);foes=[{m:{n:d.en,zh:d.c},pet:d,hp:3,max:3}];foeEl=d.el}
- else if(ctx.kind==='minion'){foes=[0,1,2].map(()=>({m:blobOf(ctx.c),hp:3,max:3,minion:1}));foeEl=CH[ctx.c].el}
+ else if(ctx.kind==='minion'){{const h=usesCards(ctx)?5:3;foes=[0,1,2].map(()=>({m:blobOf(ctx.c),hp:h,max:h,minion:1}))};foeEl=CH[ctx.c].el}
  else if(ctx.kind==='tone'){foes=[{m:TONE.boss,hp:6,max:6}];foeEl=TONE.el}
  else{foes=[{m:CH[ctx.c].boss,hp:cfg.hp,max:cfg.hp}];foeEl=CH[ctx.c].el}
  const inStage=new Set(ctx.words.map(w=>w.c)),rev=[...learned()].filter(c=>!inStage.has(c)).map(c=>LOOK[c]),cap=ctx.kind==='capture';
  B={id:Math.random(),ctx,cfg,foes,fi:0,foeEl,words:ctx.words,rev,hearts:mh,maxHearts:mh,combo:0,lost:0,xp:0,dump:0,correct:0,turn:0,queue:[],alt:0,pet:cap?null:ap,
   flashAt:rk('L1')?3:4,flashDmg:2+rk('L2')+GF.flash,owl:rk('S3')+Math.floor(sv('mag')/4),crit:Math.min(.5,sv('str')*.05),block:Math.min(.5,sv('tgh')*.05),elB:(elemPts(beaterOf(foeEl))+(GF.charm[beaterOf(foeEl)]||0))*.06,oil:0,itemUsed:false,
   sniff:ap&&!cap?Math.floor(pstat(ap,'mag')/4):0,guard:ap&&!cap?Math.floor(pstat(ap,'def')/4):0,petN:ap&&!cap?petEvery(ap):0,petCrit:ap?Math.min(.6,pstat(ap,'atk')*.05):0,petEl:ap&&BEATS[ap.def.el]===foeEl,
-  shieldAtk:rk('G3'),wind:rk('G4')>0,fs:rk('L4')>0,
+  cards:usesCards(ctx),peek:3,shieldAtk:rk('G3'),wind:rk('G4')>0,fs:rk('L4')>0,
   tlim:cfg.t?cfg.t+3*rk('S1')+Math.floor(sv('spd')/2):0,atk:cfg.atk||0,armor:0,raged:false,armored:false,ink:!!cfg.ink&&!rk('S2'),heal:!!cfg.heal&&!rk('S4')};
  SC={kind:'battle',ctx};newQ();const v=$('v-scene');if(v)v.scrollIntoView({block:'start'})}
 const curLimit=()=>Math.max(5,B.tlim-(B.raged&&!rk('S4')?3:0));
@@ -232,7 +234,7 @@ function stopTimer(){if(tick){clearInterval(tick);tick=null}}
 function startTimer(){stopTimer();const id=B.id;B.t0=Date.now();B.tl=curLimit();
  tick=setInterval(()=>{if(!B||B.id!==id||B.lock||!SC||SC.kind!=='battle'){stopTimer();return}const left=B.tl*1000-(Date.now()-B.t0),el=$('tbar');
   if(el){el.style.width=Math.max(0,left/(B.tl*1000)*100)+'%';el.parentNode.classList.toggle('low',left<3000)}if(left<=0){stopTimer();answer(-1,null)}},100)}
-function newQ(){if(!B)return;stopTimer();B.lock=false;B.used=false;B.itemUsed=false;const ctx=B.ctx;
+function newQ(){if(!B)return;stopTimer();B.lock=false;B.used=false;B.itemUsed=false;const ctx=B.ctx;if(B.cards){newCards();return}
  if(ctx.kind==='tone'){const set=pick(TS),ti=Math.random()*4|0;B.q={type:'tone',w:{c:set[ti][0],p:set[ti][1],en:set[ti][2]},ans:ti,lang:'cmn'}}
  else{let w;
   if(ctx.kind==='minion'&&B.rev.length&&Math.random()<.2)w=pick(B.rev);
@@ -244,26 +246,27 @@ function newQ(){if(!B)return;stopTimer();B.lock=false;B.used=false;B.itemUsed=fa
  render();if(B.tlim)startTimer();setTimeout(()=>{if(B&&!B.lock)hear()},350)}
 function hear(){if(!B||!B.q)return;const q=B.q;if(q.type==='tone')say(q.w.c,'cmn');else if(q.type==='lis')sayText(q.w.c,q.lang)}
 const optsChars=(q,hint)=>`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}"><span class="zi" lang="zh-Hant" style="font-size:56px">${o.c}</span>${hint?`<span class="r">${py(o.p)}</span>`:''}</button>`).join('')}</div>`;
-function renderBattle(){const q=B.q,w=q.w,f=B.foes[B.fi],ctx=B.ctx,sc=sceneOf(ctx),hint=S.hint&&!B.ink&&S.mode!=='yue',cap=ctx.kind==='capture';let body='';
+function renderBattle(){const q=B.q||{w:{}},w=q.w,f=B.foes[B.fi],ctx=B.ctx,sc=sceneOf(ctx),hint=S.hint&&!B.ink&&S.mode!=='yue',cap=ctx.kind==='capture';let body='';
  const P=(en,t)=>`<p>${en}</p>${subLine(PROMPTZH[t])}`;
- if(q.type==='mean')body=`<div class="prompt"><button class="tilebtn" data-sayw="${w.c}" data-l="cmn" style="width:min(100%,130px)" aria-label="Hear it in Mandarin">${tiles(w.c)}</button>${hint?`<div class="say">${py(w.p)}</div>`:''}${P('What does it mean?','mean')}</div>
+ if(B.cards)body=cardBody();
+ else if(q.type==='mean')body=`<div class="prompt"><button class="tilebtn" data-sayw="${w.c}" data-l="cmn" style="width:min(100%,130px)" aria-label="Hear it in Mandarin">${tiles(w.c)}</button>${hint?`<div class="say">${py(w.p)}</div>`:''}${P('What does it mean?','mean')}</div>
   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}" aria-label="${esc(o.en)}">${o.e?`<span class="e" aria-hidden="true">${o.e}</span>`:''}<span class="oen">${esc(o.en)}</span></button>`).join('')}</div>`;
  else if(q.type==='char')body=`<div class="prompt">${w.e?`<span class="big" aria-hidden="true">${w.e}</span>`:''}${P(`Find the character for “${esc(w.en)}”`,'char')}</div>${optsChars(q,hint)}`;
  else if(q.type==='lis')body=`<div class="prompt"><button class="play" data-act="hear" aria-label="Play it again">${SPK}</button><span class="tag">${q.lang==='yue'?'粵語 Cantonese':'國語 Mandarin'}</span>${P('Tap the character you hear.','lis')}</div>${optsChars(q,hint)}`;
  else if(q.type==='py')body=`<div class="prompt"><div style="width:min(100%,130px)">${tiles(w.c)}</div>${P('How do you say it in Mandarin?','py')}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}"><span class="pyo">${py(o)}</span></button>`).join('')}</div>`;
  else body=`<div class="prompt"><button class="play" data-act="hear" aria-label="Play the sound again">${SPK}</button><span class="tag">國語 Mandarin</span>${P('Which tone did you hear?','tone')}</div>
   <div class="opts">${['1st','2nd','3rd','4th'].map((n,i)=>`<button class="opt t${i+1}" data-opt="${i}">${contour(MT[i].k)}<span>${n} tone · ${['ā','á','ǎ','à'][i]}</span></button>`).join('')}</div>`;
- const helps=(B.owl>0||B.sniff>0)&&!cap?`<div class="row" style="justify-content:center;margin-top:12px">${B.owl>0?`<button class="btn alt" data-act="owl">Magic Hint · ${B.owl} left</button>`:''}${B.sniff>0&&B.pet?`<button class="btn alt petbtn" data-act="sniff">${PET(B.pet.def)}Sniff · ${B.sniff} left</button>`:''}</div>`:'';
+ const helps=(B.owl>0||B.sniff>0)&&!cap&&B.phase!=='dodge'?`<div class="row" style="justify-content:center;margin-top:12px">${B.owl>0?`<button class="btn alt" data-act="owl">Magic Hint · ${B.owl} left</button>`:''}${B.sniff>0&&B.pet?`<button class="btn alt petbtn" data-act="sniff">${PET(B.pet.def)}Sniff · ${B.sniff} left</button>`:''}</div>`:'';
  const st=[];if(cap)st.push([`Capture: ${f.max-f.hp} of 3 · ${6-B.turn} tries left`,1]);
  if(ctx.kind==='boss'){const cf=B.cfg;if(B.tlim)st.push([`Timer ${curLimit()}s`]);if(B.atk)st.push([`Ink attack every ${B.atk} turns`]);if(cf.ink)st.push([B.ink?'Hints hidden':'Clear Eyes: hints on']);if(cf.heal)st.push([B.heal?'Heals on misses':'Healing sealed']);if(B.raged)st.push(['Angry!',1]);if(B.armor)st.push([`Ink Armor ${B.armor}`,1]);if(B.atk&&B.shieldAtk)st.push([`Ink Shield ${B.shieldAtk}`])}
  if(B.oil)st.push(['Lantern Oil ready',1]);if(B.guard)st.push([`Pet Guard ${B.guard}`]);if(B.elB&&!cap)st.push([`${ELEM[beaterOf(B.foeEl)].zh} beats ${ELEM[B.foeEl].zh}: ${Math.round(B.elB*100)}%`]);
- const bid=B.id+'-'+B.fi,panel=`${st.length?`<div class="status">${st.map(s=>`<span class="chip ${s[1]?'hot':''}">${s[0]}</span>`).join('')}</div>`:''}${B.tlim?'<div class="timer"><i id="tbar" style="width:100%"></i></div>':''}${body}${helps}${useBar()}<div class="fb" id="fb" aria-live="polite"></div>`,old=$('bstage');
- if(old&&old.dataset.bid===bid&&$('bpanel')){const bp=$('bpanel');bp.innerHTML=panel;bp.classList.toggle('inked',!!B.ink&&!!B.cfg.ink);bp.classList.remove('fresh');void bp.offsetWidth;bp.classList.add('fresh');drawHud();return}
- $('v-scene').innerHTML=`<div class="scene battle">${arena({...sc,bid,enter:B.fi>0,foe:f.m,minion:f.minion,petFoe:f.pet,foeName:f.minion?`Ink Blob ${B.fi+1} of ${B.foes.length}`:cap?`Wild ${f.m.n} ${f.m.zh}`:f.m.n,hp:f.hp,maxhp:f.max,armor:B.armor,net:cap,hearts:cap?null:B.hearts,maxHearts:B.maxHearts,combo:B.combo,fa:B.flashAt,exit:1,el:B.foeEl})}
- <div class="panel paper ${B.ink&&B.cfg.ink?'inked':''}" id="bpanel">${panel}</div></div>`;drawHud()}
+ const bid=B.id+'-'+B.fi,panel=`${st.length?`<div class="status">${st.map(s=>`<span class="chip ${s[1]?'hot':''}">${s[0]}</span>`).join('')}</div>`:''}${B.tlim?'<div class="timer"><i id="tbar" style="width:100%"></i></div>':''}${body}${helps}${B.phase==='dodge'?'':useBar()}${B.cards?'':'<div class="fb" id="fb" aria-live="polite"></div>'}`,old=$('bstage');
+ if(old&&old.dataset.bid===bid&&$('bpanel')){const bp=$('bpanel');bp.innerHTML=panel;bp.classList.toggle('inked',!!B.ink&&!!B.cfg.ink);bp.classList.remove('fresh');void bp.offsetWidth;bp.classList.add('fresh');drawHud();if(B.cards&&B.phase==='card')cardPaint();return}
+ $('v-scene').innerHTML=`<div class="scene battle ${B.cards?'cardb':''}">${arena({...sc,bid,enter:B.fi>0,foe:f.m,minion:f.minion,petFoe:f.pet,foeName:f.minion?`Ink Blob ${B.fi+1}/${B.foes.length}`:cap?`Wild ${f.m.n} ${f.m.zh}`:f.m.n,hp:f.hp,maxhp:f.max,armor:B.armor,net:cap,hearts:cap?null:B.hearts,maxHearts:B.maxHearts,combo:B.combo,fa:B.flashAt,exit:1,el:B.foeEl})}
+ <div class="panel paper ${B.ink&&B.cfg.ink?'inked':''}" id="bpanel">${panel}</div></div>`;drawHud();if(B.cards&&B.phase==='card')cardPaint()}
 const label=q=>q.type==='tone'?`${q.w.c} ${q.w.p} (${q.w.en})`:`${q.w.c}${S.mode!=='yue'?' '+q.w.p:''} = ${q.w.en}`;
 function speakQ(q){say(q.w.c,'cmn')}
-function removeWrong(){const q=B.q;shuf([0,1,2,3].filter(k=>k!==q.ans)).slice(0,2).forEach(k=>{const el=document.querySelector(`[data-opt="${k}"]`);if(el){el.classList.add('gone');el.disabled=true}})}
+function removeWrong(){if(B.cards){cardHint();return}const q=B.q;shuf([0,1,2,3].filter(k=>k!==q.ans)).slice(0,2).forEach(k=>{const el=document.querySelector(`[data-opt="${k}"]`);if(el){el.classList.add('gone');el.disabled=true}})}
 function hitFoe(dmg,flash,src){const f=B.foes[B.fi];let txt;
  if(B.armor>0){if(flash){B.armor=0;txt='Armor broken!'}else if(src==='pet'){B.armor--;txt='Pet attack! −1 armor'}else if(rk('L3')){B.armor=Math.max(0,B.armor-rk('L3'));txt=`Armor −${rk('L3')}`}else txt='Clang! Armor!';
   fx(`${flash?'<div class="flash"></div>':''}<div class="dmg">${txt}</div>`,'hit','monSp');drawHud();return}
@@ -434,6 +437,8 @@ document.addEventListener('click',e=>{const lg=e.target.closest('g[data-land]');
  if(d.ch!==undefined){S.mapCh=+d.ch;save();renderMap();return}
  if(d.node!==undefined){play(S.mapCh,+d.node);window.scrollTo(0,0);return}
  if(d.book){S.bookSel=d.book;renderBook();sayWord(LOOK[d.book]);window.scrollTo({top:0,behavior:'smooth'});return}
+ if(d.card!==undefined){cardTap(+d.card);return}
+ if(d.block!==undefined){dodgePick(+d.block);return}
  if(d.opt!==undefined){answer(+d.opt,t);return}
  switch(d.act){
   case'snext':if(SC.i<SC.lines.length-1){SC.i++;render()}else SC.then();break;
@@ -444,6 +449,9 @@ document.addEventListener('click',e=>{const lg=e.target.closest('g[data-land]');
   case'tback':SC.i--;render();break;
   case'fight':startBattle(SC.ctx);break;
   case'hear':hear();break;
+  case'cgo':cardGo();break;
+  case'peek':cardPeek();break;
+  case'dghear':if(B&&B.dg)say(B.dg.w.c,'cmn');break;
   case'map':backToLand();break;
   case'settings':openSettings();break;
   case'closesettings':$('settings').close();break;

@@ -53,6 +53,7 @@ python3 src/build.py
 - `src/world.js`: world map and walkable lands (villagers, scrolls, wild pets)
 - `src/learn.js`: lessons, stroke order and tracing, practice games
 - `src/bfx.js`: battle stage and effects
+- `src/cards.js`: command-card battles for Number Bridge (other lands use the quiz battles in `game2.js`; see `usesCards`)
 - `src/ui.js`: settings panel
 - `src/extra.css`, `src/story.css`, `src/body.html`: styles and page markup
 - `src/vendor/`: Hanzi Writer (MIT) and stroke data for the 500 characters
