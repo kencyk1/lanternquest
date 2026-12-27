@@ -38,7 +38,7 @@ function renderWorldMap(){const li=lvInfo(),l=li.l,lit=CH.filter(ch=>S.cleared[`
   <g transform="translate(${x+78} ${y-52})"><circle r="17" fill="${done?'url(#lglow)':'none'}"/>${lanternMini(done?'lit':open?'open':'locked')}</g>
   ${open?`<text x="${x}" y="${y+80}" text-anchor="middle" class="wst">${'●'.repeat(st)}${'○'.repeat(5-st)}</text>`:''}</g>`}
  const[hx,hy]=WPOS[cur];
- $('v-map').innerHTML=`<div class="wtop"><div class="herocard"><div class="hcav">${HEROFACE()}</div><div class="hcinfo"><h2>${esc(S.name)}</h2><div class="ttl">Lv ${l} · <span class="zi" lang="zh-Hant">${M.zh}</span> ${M.en} · ${title(l)}</div>
+ $('v-map').innerHTML=`<div class="wtop"><div class="herocard"><div class="hcav">${HEROFACE()}</div><div class="hcinfo"><h2>${esc(S.name)}</h2><div class="ttl">${l}級 · <span class="zi" lang="zh-Hant">${M.zh}</span> ${M.en} · <span class="zi">${nmz(title(l))}</span> <small class="tten">${title(l)}</small></div>
   <div class="xpbar" aria-label="${li.into} of ${li.need} XP"><i style="width:${li.into/li.need*100}%"></i></div><div class="hstats"><span>${DUMP} ${S.dump}</span><span><span class="zi">字</span> ${learned().size}/${ALL.length}</span><span>${lanternMini('lit')} ${lit}/10</span></div>
   ${todo?`<div class="row todo">${todo}</div>`:''}</div><button class="btn go big" data-land="${cur}">${S.cleared.c0s0?'Continue':'Start'} <span class="zi" lang="zh-Hant">出發</span> ▶</button></div></div>
  <div class="wmap"><svg viewBox="0 0 1000 700" role="group" aria-label="World map">
@@ -110,7 +110,7 @@ function renderLand(){const c=SC.c,L=landLayout(c),w=W0(c),paint=paintLand(c,L.W
 function poiLabel(c,p){if(p.t==='post')return `Lantern: ${p.n.name}`;if(p.t==='tone')return 'Tone Temple';if(p.t==='boss')return `Boss gate: ${CH[c].boss.n}`;if(p.t==='npc')return `Talk to ${NPCN[p.id][2]}`;if(p.t==='scroll')return 'Something is hidden here';return CH[c].name}
 function startLand(c,L,hx){stopLand();const el=$('land');if(!el)return;
  LAND={c,L,x:hx,tx:hx,px:hx-90,face:1,el,k:1,cam:0,keys:{},raf:0,last:0,busy:false,near:-1,parts:[],t:0,walkT:0,wild:SC.wild};
- const fit=()=>{const port=innerWidth<760&&innerHeight>innerWidth;if(port){const w=el.clientWidth||innerWidth,want=Math.round(Math.min(540*w/440,innerHeight-150))+'px';if(el.style.height!==want)el.style.height=want}else if(el.style.height)el.style.height='';const r=el.getBoundingClientRect();LAND.vw=r.width;LAND.vh=r.height;LAND.k=port?r.width/440:Math.min(r.height/(600-VTOP),r.width/560);LAND.vt=600-r.height/LAND.k;el.style.setProperty('--k',LAND.k);el.style.setProperty('--vt',LAND.vt);
+ const fit=()=>{const r=el.getBoundingClientRect();LAND.vw=r.width;LAND.vh=r.height;LAND.k=Math.max(Math.min(r.height/(600-VTOP),r.width/560),r.height/800);LAND.vt=600-r.height/LAND.k;el.style.setProperty('--k',LAND.k);el.style.setProperty('--vt',LAND.vt);
   const cv=$('lfx');if(cv){cv.width=r.width;cv.height=r.height}};
  fit();LAND.ro=new ResizeObserver(fit);LAND.ro.observe(el);
  const toX=e=>{const r=el.getBoundingClientRect();return LAND.cam+(e.clientX-r.left)/LAND.k};

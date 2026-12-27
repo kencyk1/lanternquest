@@ -67,7 +67,7 @@ const PROFS=[
 const MODELS=PROFS.flatMap((P,pi)=>[0,1].map(g=>{const G=g?P.f:P.m;return{zh:P.zh,p:P.p,en:P.en,prof:pi,g,hair:G.hair,es:G.es,ms:G.ms,x:G.x||'',acc:P.acc,w:P.w,
  type:g?(P.ftype||P.type):(P.mtype||P.type),ear:'h',v:P.v.map(a=>({hc:a[g],oi:a[2]})),st:P.st,el:P.el}}));
 const RACES=[{id:'h',zh:'人類',p:'rén lèi',en:'Human'},{id:'elf',zh:'精靈',p:'jīng líng',en:'Elf'},{id:'cat',zh:'貓族',p:'māo zú',en:'Cat Folk'},{id:'bunny',zh:'兔族',p:'tù zú',en:'Bunny Folk'}];
-const EYES=['Round','Sharp','Gentle','Happy','Sparkle'],MOUTHS=['Smile','Grin','Cat','Oh','Smirk'];
+const ZE=(z,e)=>`<span class="zi" lang="zh-Hant">${z}</span> ${e}`,EYES=[ZE('圓圓','Round'),ZE('帥氣','Sharp'),ZE('溫柔','Gentle'),ZE('開心','Happy'),ZE('閃亮','Sparkle')],MOUTHS=[ZE('微笑','Smile'),ZE('大笑','Grin'),ZE('貓嘴','Cat'),ZE('驚訝','Oh'),ZE('壞笑','Smirk')];
 const STATS=[{id:'vit',zh:'體力',p:'tǐ lì',en:'Vitality',d:'+1 heart for every 3 points'},{id:'str',zh:'力量',p:'lì liàng',en:'Strength',d:'5% chance per point for a critical hit (+1)'},{id:'tgh',zh:'強度',p:'qiáng dù',en:'Toughness',d:'5% chance per point to block a boss attack'},{id:'spd',zh:'速度',p:'sù dù',en:'Speed',d:'+1 second on boss timers for every 2 points'},{id:'mag',zh:'魔法',p:'mó fǎ',en:'Magic',d:'1 Magic Hint per battle for every 4 points'}];
 const ELEM={e:{zh:'地',en:'Earth',c:'#4f9a45'},w:{zh:'水',en:'Water',c:'#2f7fd8'},f:{zh:'火',en:'Fire',c:'#e0402e'},a:{zh:'風',en:'Wind',c:'#d9a90f'}};
 const BEATS={e:'w',w:'f',f:'a',a:'e'};
@@ -99,17 +99,17 @@ HSTY.forEach(x=>{if(!LOOK[x.zh])LOOK[x.zh]={e:'',ex:'',c:x.zh,p:x.p,en:x.en+' ha
 const LANCOST=[0,15,15,15,20,20];
 const HATS=[{n:'No hat'},{n:'Flower clip'},{n:'Panda hat',lv:3},{n:'Bunny ears',cost:25},{n:'Dragon horns',cost:50},{n:'Crown',boss:9}];
 const SKILLS=[
- {n:'Lantern',zh:'燈',d:'Attack',items:[
+ {n:'Lantern',zh:'燈籠',d:'攻擊 Attack',items:[
   {id:'L1',zh:'快火花',n:'Quick Spark',max:1,d:()=>'Lantern Flash after 3 right in a row instead of 4.'},
   {id:'L2',zh:'大火光',n:'Blazing Flash',max:2,d:r=>`Lantern Flash hits for ${2+Math.max(1,r)} instead of 2.`},
   {id:'L3',zh:'破甲',n:'Armor Breaker',max:2,d:r=>`Normal hits chip away ${Math.max(1,r)} Ink Armor.`},
   {id:'L4',zh:'先手',n:'First Strike',max:1,d:()=>'Your first right answer in a battle hits for 3.'}]},
- {n:'Guardian',zh:'守',d:'Defense',items:[
+ {n:'Guardian',zh:'守護',d:'防禦 Defense',items:[
   {id:'G1',zh:'強心',n:'Tough Heart',max:3,d:()=>'+1 heart in every battle for each level.'},
   {id:'G2',zh:'包子點心',n:'Dumpling Snack',max:2,d:r=>`Get 1 heart back after ${r>=2?4:5} right in a row.`},
   {id:'G3',zh:'墨水盾',n:'Ink Shield',max:2,d:r=>`Blocks the first ${Math.max(1,r)} boss ink attack${r>=2?'s':''} each battle.`},
   {id:'G4',zh:'再起',n:'Second Wind',max:1,d:()=>'Once per battle, get back up with 2 hearts.'}]},
- {n:'Scholar',zh:'學',d:'Wisdom',items:[
+ {n:'Scholar',zh:'學者',d:'智慧 Wisdom',items:[
   {id:'S1',zh:'冷靜',n:'Calm Mind',max:3,d:()=>'+3 seconds on boss timers for each level.'},
   {id:'S2',zh:'明眼',n:'Clear Eyes',max:1,d:()=>'Ink Splash can’t hide your pinyin hints.'},
   {id:'S3',zh:'智慧',n:'Wise Owl',max:2,d:r=>`Remove 2 wrong answers, ${Math.max(1,r)} time${r>=2?'s':''} per battle.`},

@@ -458,3 +458,65 @@ img.backdrop{object-fit:cover;object-position:50% 100%}
 .scene.cardb .bstage{min-height:clamp(170px,24.5vh,250px)}.cardb .panel{padding-top:8px}.cardb .status{margin:0 0 4px}.cardb .chand{padding-top:2px}.cardb .cplay{margin-top:8px}
 @media (max-width:760px){.scene.cardb .bstage{min-height:190px}}
 @media (max-width:760px){.cardb .cslots{display:none}.cardb .cplay{grid-template-columns:1fr 1fr}.cardb .cplay .btn{justify-self:stretch;justify-content:center}}
+/* ================= full-screen play frame (iPad first) ================= */
+html:has(body.immersive){overflow:hidden}
+body.immersive{position:fixed;inset:0;overflow:hidden;padding:0!important}
+body.immersive header.sbar{display:none}
+body.immersive main{max-width:none;padding:0;margin:0}
+body.immersive #v-scene{position:fixed;inset:0;padding:8px;scroll-margin:0}
+body.immersive #v-scene>:is(.scene,.lesson,.gamewrap,.land){height:100%!important;min-height:0;margin:0;max-width:none;box-sizing:border-box}
+body.immersive :is(.scene,.lesson){display:flex;flex-direction:column;overflow:hidden;background:var(--paperbg),var(--paper);border:3px solid var(--edge);border-radius:22px;box-shadow:none}
+body.immersive :is(.scene,.lesson)>.bstage{flex:1 1 0;min-height:30%;border-radius:0;border-width:0 0 3px;box-shadow:none;padding:10px clamp(10px,3vw,40px) 6px;margin:0}
+body.immersive :is(.scene,.lesson)>:is(.panel,.lpanel){flex:0 0 auto;margin:0;border:0;border-radius:0;box-shadow:none;box-sizing:border-box;padding:10px clamp(12px,2.4vw,28px) 12px}
+body.immersive .scrolls{flex-shrink:1!important;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sgear{position:absolute;z-index:8;top:10px;right:12px;width:40px;height:40px;padding:7px;border-radius:50%;border:2.5px solid var(--edge);background:#fff6e2;color:var(--ink);cursor:pointer}.sgear svg{display:block;width:100%;height:100%}.bstage .exit~.sgear{right:66px}
+.lhud .sgear{position:static;flex:none}
+/* characters scale with the stage, not the window */
+.bstage[style*="--ch"] .hero svg{width:min(calc(var(--ch)*.66),24vw)}.bstage[style*="--ch"] .pet svg{width:min(calc(var(--ch)*.42),14vw)}.bstage[style*="--ch"] .bao svg{width:min(calc(var(--ch)*.32),10vw)}
+.bstage[style*="--ch"] .mon svg{width:min(calc(var(--ch)*.98),34vw)}.bstage[style*="--ch"] .mon.minion svg,.bstage[style*="--ch"] .mon.petfoe svg{width:min(calc(var(--ch)*.8),28vw)}
+.bstage.tiny .nm{display:none}
+/* battle panel */
+.btools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:8px}.btools:empty{display:none}.btools>*{margin:0!important}.btools .btn{min-height:42px;padding:4px 14px;font-size:16px}.btools .petbtn svg{width:30px;height:30px}
+.immersive .status{margin:0 0 4px}.immersive .cardb .cplay{margin-top:6px}.immersive .cardb .cturn,.immersive .cardb .cdodge{margin-bottom:6px}
+.immersive .brief{margin:4px 0}.immersive .navr{margin-top:10px}
+@media (min-width:900px){.immersive .brief{columns:2;column-gap:34px}.immersive .brief li{break-inside:avoid}.immersive .battle .opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* lesson, briefing, victory: picture on the left, reading on the right in landscape */
+.immersive .side{flex-direction:row!important}.immersive .side>.bstage{flex:0 0 27%!important;border-width:0 3px 0 0!important;grid-template-columns:1fr!important;align-content:end;padding-bottom:14px}
+.side .fs,.side.foeside .hs{display:none}.side.foeside .fs{display:grid}.side .bao{display:none!important}.side .bplace{right:58px;width:max-content;max-width:calc(100% - 76px)}
+.side>.bstage[style*="--ch"] .hero svg{width:min(17vw,calc(var(--ch)*.4))}.side>.bstage[style*="--ch"] .pet svg{width:9vw}.side>.bstage[style*="--ch"] .mon svg{width:23vw!important}
+.immersive .side>:is(.panel,.lpanel){flex:1 1 0!important;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+.immersive .side>.panel{justify-content:center;gap:4px}.immersive .side>.panel>.navr{margin-top:12px}
+.meas>:is(.panel,.lpanel){align-self:flex-start!important}.side>.bstage .exit{display:none}.side .sgear{right:10px!important}
+/* practice games */
+body.immersive .gamewrap{display:flex;flex-direction:column;padding:12px 18px;position:relative}.gamewrap .ghead{flex:none}
+body.immersive .mgrid{flex:1 1 0;min-height:0;width:100%;max-width:none;margin:8px 0 0;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px}
+body.immersive .mcard{aspect-ratio:auto!important;height:100%;min-height:0;width:100%}
+@media (orientation:portrait){body.immersive .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.immersive .csky{flex:1 1 0;height:auto;min-height:0}
+@media (max-width:760px){body.immersive #v-scene{padding:0}body.immersive #v-scene>*{border-radius:0!important;border-width:0!important}.sgear{width:34px;height:34px;padding:6px}.bstage .exit~.sgear{right:58px}.immersive .cardb .cturn{min-height:0}}
+/* ---- Chinese beside English ---- */
+.zhx{font-family:var(--zi)}.enx{font-size:.92em}.bi:not(.bl)>.enx{opacity:.86}
+.bl>.zhx{display:block;font-size:1.12em;line-height:1.45;margin-bottom:2px}.bl>.enx{display:block;opacity:.8;font-size:.88em;line-height:1.4}
+.zhf .enx{display:none}.zhf .bi.show>.enx{display:block;font-size:.8em;opacity:.75}.zhf .bi:not(button){cursor:pointer}
+#toast .tzh{display:block;font:600 1.12em/1.5 var(--zi)}#toast .ten{display:block;font-size:.86em;opacity:.85}
+.dmg small{display:block;font-size:.5em;line-height:1}
+.panel.center .subrow{justify-content:center;text-align:center}
+:is(h1,h2,h3).bi>.enx{display:block;font-size:.55em;font-weight:600;line-height:1.35}.zhf :is(h1,h2,h3).bi:not(.show)>.enx{display:none}
+.frame h3.bi>.enx,.setrow h3>.enx{display:inline;font-size:.86em}
+.immersive .panel :is(.lead,.brief,.tip,.line){max-width:none}
+.immersive .side .brief li{margin:3px 0}
+/* world map fits the screen */
+body.mapv{overflow-x:hidden;padding-bottom:0}body.mapv .foot{display:none}
+@media (min-width:900px) and (orientation:landscape){body.mapv main{padding-top:12px;padding-bottom:0}
+ body.mapv #v-map{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px 14px;height:calc(100dvh - 178px);min-height:330px}
+ body.mapv #v-map .wtop{grid-row:1/3}body.mapv .wtop .herocard{grid-template-columns:1fr;justify-items:center;text-align:center;margin:0;padding:12px 14px;gap:8px;max-height:100%;overflow:hidden}
+ body.mapv .wtop .hcinfo{width:100%}body.mapv .hstats,body.mapv .todo{justify-content:center;gap:6px 12px}body.mapv .wtop .btn.big{font-size:18px;padding:10px 14px}
+ body.mapv .tten{display:block}
+ body.mapv .wmap{min-height:0}body.mapv .wmap svg{height:100%;max-height:none;min-height:0}body.mapv .wtip{margin:0;font-size:14px}body.mapv .wtip .zhx{display:inline}body.mapv .wtip .enx{display:inline}.zhf body.mapv .wtip .enx,.zhf .mapv .wtip .enx{display:none}}
+@media (orientation:portrait){body.mapv .wmap svg{max-height:calc(100dvh - 380px)}}
+/* settings sheet: two columns on iPad, never taller than the screen */
+dialog#settings{max-height:calc(100dvh - 20px);overflow-y:auto;box-sizing:border-box}
+@media (min-width:760px){dialog#settings[open]{max-width:min(860px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;align-content:start}dialog#settings>:is(h2,.navr){grid-column:1/-1;margin:0}}
+.sw input[type=checkbox]{flex:none;width:20px;height:20px}.zhf .zhfb{white-space:nowrap;border-radius:99px;padding:4px 14px}
+@media (min-width:900px) and (orientation:landscape){.zhf body.mapv #v-map{height:calc(100dvh - 204px)}}
+.bstage .nm{position:relative;z-index:3}

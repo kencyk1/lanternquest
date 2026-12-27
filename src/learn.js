@@ -16,12 +16,12 @@ function hwMount(w,size){HW=hwMake($('hw'),w.c,size);if(HW){setTimeout(()=>{if(H
 function renderLesson(){const ctx=SC.ctx,ws=ctx.words,w=ws[SC.i],last=SC.i===ws.length-1,c=ctx.c,sp=w.ex?w.ex.indexOf(' '):-1;
  const beads=ws.map((x,i)=>`<span class="bead ${i===SC.i?'cur':''} ${S.traced[x.c]?'lit':''}" title="${x.c}">${lanternMini(S.traced[x.c]||i<SC.i?'lit':i===SC.i?'open':'locked')}</span>`).join('');
  $('v-scene').innerHTML=`<div class="lesson">${arena({...sceneOf(ctx),foe:blobOf(c),minion:1,foeName:'Ink Blobs',el:CH[c].el})}
- <div class="paper lpanel"><div class="lhead"><div class="who">Bao’s Word Scroll · <span class="zi" lang="zh-Hant">${STZH[ctx.node.name]||''}</span> ${esc(ctx.node.name)}</div><div class="beads" aria-label="Character ${SC.i+1} of ${ws.length}">${beads}</div></div>
+ <div class="paper lpanel"><div class="lhead"><div class="who">包包的字卷 · <span class="zi" lang="zh-Hant">${STZH[ctx.node.name]||''}</span> ${esc(ctx.node.name)}</div><div class="beads" aria-label="Character ${SC.i+1} of ${ws.length}">${beads}</div></div>
  <div class="lcard"><div class="lwrite"><div class="hwbox" id="hw" data-mode="watch"></div><div class="hwtip tag" id="hwtip"></div>${hwTools(w)}</div>
   <div class="linfo">${w.e?`<div class="pic" aria-hidden="true">${w.e}</div>`:''}<div class="en">${esc(w.en)}</div>${romRow(w,'cmn')}${S.mode!=='cmn'?romRow(w,'yue'):''}
    ${sp>0?`<div class="note"><span class="tag">Example 例子</span><button class="wchip" data-sayw="${esc(w.ex.slice(0,sp))}"><span class="zi" lang="zh-Hant">${esc(w.ex.slice(0,sp))}</span></button> <span class="exm">${esc(w.ex.slice(sp+1))}</span></div>`:''}</div></div>
  <div class="navr"><button class="btn alt" data-act="map">◀ <span class="zi" lang="zh-Hant">地圖</span></button>${SC.i?'<button class="btn alt" data-act="tback">Back</button>':''}<button class="btn go" data-act="${last?'practicegame':'tnext'}">${last?'Ready! Practice game ▶':'Got it! Next ▶'}</button></div></div></div>`;
- hwMount(w,Math.min(300,Math.max(200,Math.floor(innerWidth*.32))))}
+ {const L=innerWidth>innerHeight;hwMount(w,Math.round(L?Math.max(170,Math.min(innerHeight-270,innerWidth*.32,440)):Math.max(150,Math.min(innerWidth*.42,innerHeight*.3,400))))}}
 /* ---------- practice games ---------- */
 function startGame(ctx,kind){kind=kind||(Math.random()<.5?'match':'catch');SC={kind:'game',ctx,g:kind,score:0};render()}
 function renderGame(){const ctx=SC.ctx;$('v-scene').innerHTML=`<div class="gamewrap paper">${SC.g==='match'?matchHTML(ctx):catchHTML(ctx)}</div>`;if(SC.g==='match')matchStart();else catchStart()}

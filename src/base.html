@@ -458,7 +458,6 @@ if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 const norm=v=>v.lang.replace('_','-').toLowerCase();
 const pickV=l=>l==='yue'?voices.find(v=>/^(zh-hk|yue)/.test(norm(v)))||null:voices.find(v=>norm(v)==='zh-tw')||voices.find(v=>/^(zh-cn|cmn)/.test(norm(v)))||null;
 let warned=false,tt;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),6000)}
 function say(text,l,queue){if(!('speechSynthesis' in window)){toast('This browser has no speech voices.');return}
  try{if(!queue)speechSynthesis.cancel();loadV();const u=new SpeechSynthesisUtterance(text);u.lang=l==='yue'?'zh-HK':'zh-TW';u.rate=.8;
   const v=pickV(l);if(v)u.voice=v;else if(l==='yue'&&voices.length&&!warned){warned=true;toast('No Cantonese voice found. On iPad, add one in Settings → Accessibility → Spoken Content → Voices → Chinese (Hong Kong).')}

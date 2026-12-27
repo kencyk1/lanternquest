@@ -57,7 +57,7 @@ function dealBuild(){const d=()=>1+rnd(9),n=1+rnd(9),k=rnd(9);let show,sols,big=
  else if(k===4){const m=1+rnd(5);show=`<span class="cmed">🏅</span>${m}${['st','nd','rd','th','th'][m-1]}`;sols=[['第',NUMC[m]]]}
  else if(k===5){const m=2+rnd(4);show=`<span class="cmed">${'🥟'.repeat(m)}</span>`;sols=[[m===2?'兩':NUMC[m],'個']]}
  else if(k===6){show='<span class="cmed half">🥮</span><b>½</b>';sols=[['半','個']]}
- else if(k===7){const m=2+rnd(3);show=`<span class="cmed">${'🔔'.repeat(m)}</span><small>${m} times</small>`;sols=[[m===2?'兩':NUMC[m],'次']]}
+ else if(k===7){const m=2+rnd(3);show=`<span class="cmed">${'🔔'.repeat(m)}</span><small>響幾次？ How many?</small>`;sols=[[m===2?'兩':NUMC[m],'次']]}
  else{const m=3+rnd(7);show=`${m},${1+rnd(9)}00`;const a=NUMC[m],b=NUMC[+show.split(',')[1][0]];sols=[[a,'千',b,'百']]}
  if(sols[0][0]==='二'&&/[百千萬]/.test(sols[0][1]))sols[0][0]='兩';
  const need=sols[0],dup=need.filter((c,i)=>need.indexOf(c)!==i);if(dup.length)return dealBuild();

@@ -4,9 +4,9 @@ function arena(o){const ap=activePet(),foe=o.foe,c=o.c==null?5:o.c;
  <div class="bplace">${o.place||''}</div>
  <div class="bside hs"><div class="hud" id="heroHud">${o.hearts!=null?heartsHTML(o):''}</div><div class="bsp" id="heroSp"><div class="hero">${HERO()}</div>${ap?`<div class="pet">${PET(ap.def)}</div>`:''}<div class="bao">${BAO()}</div></div><div class="nm">${elemBadge(heroEl())}<b>${esc(S.name)}</b> · Lv ${level()}</div></div>
  <div class="bside fs">${foe?`<div class="hud" id="foeHud">${o.hp!=null?hpHTML(o):''}</div><div class="bsp mon ${o.minion?'minion':''} ${o.petFoe?'petfoe':''} ${o.enter?'enter':''}" id="monSp">${o.petFoe?PET(o.petFoe):MON(foe,o.mood||'mean')}</div><div class="nm">${o.el?elemBadge(o.el):''}<b>${o.foeName||foe.n}</b>${foe.zh&&!o.petFoe?` <span class="zi" lang="zh-Hant">${foe.zh}</span>`:''}</div>`:''}</div>
- <canvas class="bcv" id="bcv" aria-hidden="true"></canvas><div class="fx" id="fx" aria-live="polite"></div>${o.exit?'<button class="exit" data-act="map" aria-label="Leave the battle">✕</button>':''}</div>`}
+ <canvas class="bcv" id="bcv" aria-hidden="true"></canvas><div class="fx" id="fx" aria-live="polite"></div>${o.exit?'<button class="exit" data-act="map" aria-label="Leave the battle">✕</button>':''}${GEARB}</div>`}
 const BFX={parts:[],raf:0,delay:0,
- cv(){const c=$('bcv'),st=$('bstage');if(!c||!st)return null;const r=st.getBoundingClientRect();if(c.width!==Math.round(r.width)){c.width=Math.round(r.width);c.height=Math.round(r.height)}return c},
+ cv(){const c=$('bcv'),st=$('bstage');if(!c||!st)return null;const r=st.getBoundingClientRect();if(c.width!==Math.round(r.width)||c.height!==Math.round(r.height)){c.width=Math.round(r.width);c.height=Math.round(r.height)}return c},
  center(id){const e=$(id),st=$('bstage');if(!e||!st)return[0,0];const a=e.getBoundingClientRect(),b=st.getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height*.45]},
  loop(){const c=BFX.cv();if(!c){BFX.parts=[];BFX.raf=0;return}const x=c.getContext('2d'),now=performance.now(),dt=Math.min(.05,(now-(BFX.t||now))/1000);BFX.t=now;
   x.clearRect(0,0,c.width,c.height);
@@ -21,7 +21,7 @@ const BFX={parts:[],raf:0,delay:0,
  ring(x,y,col,o={}){BFX.parts.push({x,y,vx:0,vy:0,life:o.life||.5,max:o.life||.5,r:o.r||10,grow:o.grow||260,w:o.w||8,col,k:'ring'});BFX.go()},
  anim(id,frames,opt){const e=typeof id==='string'?$(id):id;if(e&&e.animate)return e.animate(frames,opt);return null},
  shake(n){const st=$('bstage');if(st&&st.animate)st.animate([{transform:'translate(0,0)'},{transform:`translate(${n}px,${-n/2}px)`},{transform:`translate(${-n}px,${n/2}px)`},{transform:`translate(${n/2}px,0)`},{transform:'translate(0,0)'}],{duration:320})},
- text(txt,side,cls){const f=$('fx');if(!f)return;const d=document.createElement('div');d.className='dmg '+(side||'')+' '+(cls||'');d.innerHTML=txt;f.appendChild(d);setTimeout(()=>d.remove(),1300)},
+ text(txt,side,cls){const f=$('fx');if(!f)return;const d=document.createElement('div');d.className='dmg '+(side||'')+' '+(cls||'');{const z=tr(txt);d.innerHTML=z?(S.zhf?z:`${z}<small>${txt}</small>`):txt}f.appendChild(d);setTimeout(()=>d.remove(),1300)},
  elc(){return ELEM[heroEl()].c},
  /* play a pose on a figure */
  act(sel,cls,ms){const e=typeof sel==='string'?document.querySelector(sel):sel;if(!e)return;e.classList.remove(cls);void e.getBoundingClientRect();e.classList.add(cls);clearTimeout(e['_'+cls]);if(ms)e['_'+cls]=setTimeout(()=>e.classList.remove(cls),ms)},
