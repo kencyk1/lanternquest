@@ -179,13 +179,12 @@ function renderScene(){const v=$('v-scene');
  if(SC.kind==='tonetrain'){v.innerHTML=`<div class="scene">${arena({...sc,foe:TONE.boss,el:TONE.el})}<div class="panel"><div class="who">Bao’s Word Scroll</div><p class="line" style="margin-bottom:6px">Tap each bell to hear its tone. Listen for the shape your voice makes.</p>${subLine('點一點每個鐘，聽聽它的聲調。')}<div class="tones" style="margin-top:10px">${toneCards()}</div>
    <div class="navr"><button class="btn alt" data-act="map">Map</button><button class="btn go" data-act="fight">I’m ready! Battle!</button></div></div></div>`;return}
  if(SC.kind==='brief'){const c=ctx.c,cf=BOSSCFG[c],m=CH[c].boss,el=CH[c].el,bt=beaterOf(el),pow=[[`Energy ${cf.hp}`,'Each right answer hits it. A Lantern Flash hits harder.']];
-  if(usesCards(ctx)){pow[0][1]='Play character cards to hit it. Combos and bigger numbers hit harder.';pow.push(['Uses every trick on the bridge','Numbers, sizes, directions and actions, all mixed up. You get 3 Peeks.']);pow.push(['Shouts words at you','Tap the word you hear to block it. A quick block hits back.']);pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.'])}
-  if(cf.t)pow.push([`Timer: ${cf.t+3*rk('S1')+Math.floor(sv('spd')/2)} seconds per question`,'Answer before the bar runs out. Counter: Calm Mind, 速度 Speed.']);
-  if(cf.atk)pow.push([`Ink attack every ${cf.atk} turns`,'Throws ink for −1 heart. Counter: Ink Shield, Tough Heart, 體力 Vitality, 強度 Toughness.']);
+  pow[0][1]='Play character cards to hit it. Longer words, combos and bigger numbers hit harder.';pow.push([c===9?'Uses tricks from every land':'Uses every trick in this land',c===0?'Numbers, sizes, directions and actions, all mixed up. You get 3 Peeks.':'All five stages, mixed up. You get 3 Peeks.']);pow.push(['Shouts words at you','Tap the word you hear to block it. A quick block hits back.']);
+  if(!cf.rage)pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.']);
   if(cf.ink)pow.push(['Ink Splash','Hides your pinyin hints. Counter: Clear Eyes.']);
   if(cf.heal)pow.push(['Heals on misses','Each wrong answer gives it 1 energy back. Counter: Seal the Ink, or your pet’s Guard.']);
-  if(cf.rage)pow.push(['Gets angry at half energy','Attacks more often and speeds up the timer. Counter: Seal the Ink.']);
-  if(cf.armor)pow.push([`Ink Armor (${cf.armor}) at half energy`,'Normal hits bounce off. Break it with a Lantern Flash, Armor Breaker or your pet’s attacks.']);
+  if(cf.rage)pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.']);
+  if(cf.armor)pow.push([`Ink Armor (${cf.armor}) at half energy`,'Hits must break the armor first. Big combos crack it fast, and a Lantern Flash smashes it.']);
   const low=level()<REC[c],chm=gearFx().charm[bt]||0,rw=!S.cleared[ctx.node.id]?BOSSDROP[c]:null;
   v.innerHTML=`<div class="scene">${arena({...sc,foe:m,el})}<div class="panel"><h2>Boss Briefing: ${m.n} <span class="zi" lang="zh-Hant">${m.zh}</span></h2>
    <p class="lead" style="margin-bottom:8px">Recommended level ${REC[c]} · You are level ${level()}${points()||statLeft()?` · <b style="color:var(--redt)">You have points to spend!</b>`:''}${low?'<br>This boss may be tough. Replay stages for more XP, or try anyway!':''}</p>
@@ -227,7 +226,7 @@ function startBattle(ctx){if(usesCards(ctx)&&!S.seen.cards){S.seen.cards=1;save(
   flashAt:rk('L1')?3:4,flashDmg:2+rk('L2')+GF.flash,owl:rk('S3')+Math.floor(sv('mag')/4),crit:Math.min(.5,sv('str')*.05),block:Math.min(.5,sv('tgh')*.05),elB:(elemPts(beaterOf(foeEl))+(GF.charm[beaterOf(foeEl)]||0))*.06,oil:0,itemUsed:false,
   sniff:ap&&!cap?Math.floor(pstat(ap,'mag')/4):0,guard:ap&&!cap?Math.floor(pstat(ap,'def')/4):0,petN:ap&&!cap?petEvery(ap):0,petCrit:ap?Math.min(.6,pstat(ap,'atk')*.05):0,petEl:ap&&BEATS[ap.def.el]===foeEl,
   cards:usesCards(ctx),peek:3,shieldAtk:rk('G3'),wind:rk('G4')>0,fs:rk('L4')>0,
-  tlim:cfg.t?cfg.t+3*rk('S1')+Math.floor(sv('spd')/2):0,atk:cfg.atk||0,armor:0,raged:false,armored:false,ink:!!cfg.ink&&!rk('S2'),heal:!!cfg.heal&&!rk('S4')};
+  tlim:0,atk:0,armor:0,raged:false,armored:false,ink:!!cfg.ink&&!rk('S2'),heal:!!cfg.heal&&!rk('S4')};
  SC={kind:'battle',ctx};newQ();const v=$('v-scene');if(v)v.scrollIntoView({block:'start'})}
 const curLimit=()=>Math.max(5,B.tlim-(B.raged&&!rk('S4')?3:0));
 function stopTimer(){if(tick){clearInterval(tick);tick=null}}
@@ -273,7 +272,7 @@ function hitFoe(dmg,flash,src){const f=B.foes[B.fi];let txt;
  f.hp-=dmg;txt=B.ctx.kind==='capture'?'Lantern net!':flash?`Lantern Flash! −${dmg}`:src==='pet'?`Pet attack! −${dmg}`:`−${dmg}`;
  fx(`${flash?'<div class="flash"></div>':''}<div class="dmg">${txt}</div>`,'hit','monSp');
  if(B.ctx.kind==='boss'&&f.hp>0&&f.hp<=f.max/2){
-  if(B.cfg.rage&&!B.raged){B.raged=true;if(B.atk)B.atk=Math.max(2,B.atk-1);toast(`${f.m.n} is angry! ${rk('S4')?'It attacks more often!':'Faster timer and more attacks!'}`)}
+  if(B.cfg.rage&&!B.raged){B.raged=true;if(B.atk)B.atk=Math.max(2,B.atk-1);toast(`${f.m.n} is angry! Its attacks come faster!`)}
   if(B.cfg.armor&&!B.armored){B.armored=true;B.armor=B.cfg.armor;toast(`${f.m.n} grew Ink Armor! Break it with a Lantern Flash.`)}}
  drawHud()}
 async function tryWind(){if(B.wind&&!B.windUsed){B.windUsed=1;B.hearts=2;drawHud();setFb('Second Wind! You get back up with 2 hearts!','再站起來！');await sleep(1500);return true}return false}
@@ -451,6 +450,7 @@ document.addEventListener('click',e=>{const lg=e.target.closest('g[data-land]');
   case'hear':hear();break;
   case'cgo':cardGo();break;
   case'peek':cardPeek();break;
+  case'gphear':if(B&&B.deck&&B.deck.full)say(B.deck.full,'cmn');break;
   case'dghear':if(B&&B.dg)say(B.dg.w.c,'cmn');break;
   case'map':backToLand();break;
   case'settings':openSettings();break;

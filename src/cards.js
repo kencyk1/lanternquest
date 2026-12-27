@@ -1,7 +1,7 @@
-/* ================= command-card battles (Number Bridge): the characters are the controls =================
+/* ================= command-card battles: the characters are the controls =================
    Your move: read the picture, play one or more character cards. More cards, or a bigger number card, hit harder.
    Its move: the monster shouts a word in Mandarin. Tap that character in time to block; a fast block hits back. */
-const usesCards=ctx=>ctx.c===0&&(ctx.kind==='minion'||ctx.kind==='boss');
+const usesCards=ctx=>(ctx.kind==='minion'||ctx.kind==='boss');
 const NUMV={一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10},NUMC='零一二三四五六七八九十';
 const CW=c=>LOOK[c],rnd=n=>Math.random()*n|0;
 const powOf=n=>n>=8?2:n>=4?1:0;
@@ -77,18 +77,19 @@ function dealDir(t){const all=B.ctx.kind==='minion'&&B.ctx.node.st.i===3?['東',
 function dealAct(){if(Math.random()<.34)return dealDir();const k=pick(Object.keys(ACT)),a=ACT[k],need=[k,...(a.two?[a.two]:[]),a.x[0]];
  return withPow({kind:'act',goal:a.one?PIC(a.one()):PIC(a.a())+ARW+PIC(a.b()),one:!!a.one,hand:handOf(need,[...'開關出入回北南'].filter(c=>!(a.no||'').includes(c)),4),keys:a.sol,sols:[a.two?[k,a.two]:[k]]})}
 const DEAL={num:dealNum,build:dealBuild,size:dealSize,aim:dealAim,act:dealAct};
-function newCards(){B.phase='card';let k;if(B.ctx.kind==='boss'){if(!B.kq||!B.kq.length)B.kq=shuf(CKIND.slice());k=B.kq.shift()}else k=CKIND[B.ctx.node.st.i];
+function newCards(){B.phase='card';if(B.ctx.c>0){let D,g=0;do D=nextDeck();while(D.goal===B.lastGoal&&g++<4);B.lastGoal=D.goal;D.sel=[];D.gone=[];D.nohint=!!(B.ink&&B.cfg.ink);B.deck=D;const id=B.id;render();foeShape('');if(D.full)setTimeout(()=>{if(cAlive(id)&&B.deck===D&&!B.lock)say(D.full,'cmn')},600);return}
+ let k;if(B.ctx.kind==='boss'){if(!B.kq||!B.kq.length)B.kq=shuf(CKIND.slice());k=B.kq.shift()}else k=CKIND[B.ctx.node.st.i];
  let D,g=0;do D=DEAL[k]();while(D.goal===B.lastGoal&&g++<6);B.lastGoal=D.goal;D.sel=[];D.gone=[];B.deck=D;render();foeShape(D.shape||'')}
 function foeShape(t){const s=document.querySelector('#monSp>svg');if(s){s.style.transition='transform .45s cubic-bezier(.3,1.5,.6,1)';s.style.transformOrigin='50% 95%';s.style.transform=t||''}}
 /* ---------- drawing ---------- */
 const cardHTML=(c,i,D)=>{const w=CW(c),h=S.hint&&!D.nohint;return `<button type="button" class="ccard nopy keepen ${NUMV[c]&&D.pow?'pw':''} ${D.gone.includes(i)?'gone':''}" data-card="${i}" style="--i:${i}" aria-label="Card ${c}, ${esc(w.p)}" ${D.gone.includes(i)?'disabled':''}><i class="ord"></i><span class="zi" lang="zh-Hant">${c}</span>${h?`<span class="r">${py(w.p)}</span>`:''}${D.peeked?`<span class="mean">${w.e?w.e+' ':''}${esc(w.en.split(/[;(]/)[0].trim()||w.en.replace(/[()]/g,''))}</span>`:''}</button>`};
-function cardBody(){const D=B.deck;if(B.phase==='dodge')return dodgeBody();const R=CRULE[D.kind];
+function cardBody(){const D=B.deck;if(B.phase==='dodge')return dodgeBody();const R=D.rule||CRULE[D.kind];
  return `<div class="cturn"><div class="cgoal ${D.goal.includes('carw')?'two':''}">${D.goal}</div><div class="crule"><div class="rtx"><p>${B.ctx.kind==='boss'?R[0].replace('the blob','it'):R[0]}</p>${cSub(R[1])}</div>${FBOX}</div></div>
  <div class="chand n${D.hand.length}">${D.hand.map((c,i)=>cardHTML(c,i,D)).join('')}</div>
  <div class="cplay"><button type="button" class="btn alt" data-act="peek" ${B.peek<1||D.peeked?'disabled':''}><span class="zi" lang="zh-Hant">看意思</span> Peek · ${B.peek}</button><div class="cslots nopy" id="cslots" aria-live="polite"></div><button type="button" class="btn go" id="cgo" data-act="cgo" disabled><span class="zi" lang="zh-Hant">攻擊</span> Attack!</button></div>`}
 function cardPaint(){const D=B.deck;document.querySelectorAll('.ccard').forEach(b=>{const i=+b.dataset.card,k=D.sel.indexOf(i);b.classList.toggle('sel',k>=0);b.setAttribute('aria-pressed',k>=0);const o=b.querySelector('.ord');if(o)o.textContent=k>=0?k+1:''});
- const s=$('cslots'),g=$('cgo');if(s)s.innerHTML=D.sel.length?D.sel.map(i=>`<span class="zi" lang="zh-Hant">${D.hand[i]}</span>`).join('<i>+</i>'):'<em></em>';if(g){g.disabled=!D.sel.length;g.classList.toggle('ready',!!D.sel.length)}}
-function cardTap(i){if(!B||B.lock||B.phase!=='card')return;const D=B.deck,k=D.sel.indexOf(i);if(k>=0)D.sel.splice(k,1);else{if(D.sel.length>=4){toast('Four cards is the most you can play.');return}D.sel.push(i);say(D.hand[i],'cmn')}cardPaint()}
+ const s=$('cslots'),g=$('cgo');if(s)s.innerHTML=D.sel.length?D.sel.map(i=>`<span class="zi" lang="zh-Hant">${D.hand[i]}</span>`).join(D.kind==='ch'?'<i>→</i>':D.kind==='num'||D.pow||D.kind==='pt'||D.kind==='color'?'<i>+</i>':''):'<em></em>';if(g){g.disabled=!D.sel.length;g.classList.toggle('ready',!!D.sel.length)}}
+function cardTap(i){if(!B||B.lock||B.phase!=='card')return;const D=B.deck,k=D.sel.indexOf(i);if(k>=0)D.sel.splice(k,1);else{D.sel.push(i);say(D.hand[i],'cmn')}cardPaint()}
 function cardPeek(){if(!B||B.lock||B.peek<1||B.deck.peeked)return;const D=B.deck,s=D.sel.slice();B.peek--;D.peeked=true;renderBattle();D.sel=s;cardPaint()}
 function cardHint(){const D=B.deck,keep=new Set(D.sols[0]);const bad=shuf(D.hand.map((c,i)=>i).filter(i=>!keep.has(D.hand[i])&&!D.gone.includes(i))).slice(0,2);D.gone.push(...bad);D.sel=D.sel.filter(i=>!bad.includes(i));bad.forEach(i=>{const e=document.querySelector(`[data-card="${i}"]`);if(e){e.classList.add('gone');e.disabled=true}});cardPaint()}
 /* cards fly from the hero into the monster */
@@ -104,17 +105,17 @@ async function cardGo(){if(!B||B.lock||B.phase!=='card'||!B.deck.sel.length)retu
   if(flash)dmg+=B.flashDmg-1;if(B.fs&&!B.fsUsed){dmg+=2;B.fsUsed=1;en+='First Strike! ';zh+='先手！'}if(Math.random()<B.crit){dmg++;en+='Critical! ';zh+='爆擊！'}
   if(Math.random()<B.elB){dmg++;en+=`${ELEM[bt].zh} beats ${ELEM[B.foeEl].zh}! `;zh+=`${ELEM[bt].zh}剋${ELEM[B.foeEl].zh}！`}
   B.xp+=(flash?12:8)+4*r.words;B.dump++;say(r.say,'cmn');await throwCards(q);if(!cAlive(id))return;
-  BFX.strike(flash,dmg>=3);if(D.after)setTimeout(()=>{if(cAlive(id))foeShape(D.after)},420);hitFoe(dmg,flash,'hero');if(flash)B.combo=B.combo>=B.flashAt?0:B.combo;
+  BFX.strike(flash,dmg>=3);if(D.after)setTimeout(()=>{if(cAlive(id))foeShape(D.after)},420);{const a0=B.armor;if(a0>0&&!flash){B.armor=Math.max(0,a0-dmg);BFX.impact(`<div class="dmg">${B.armor?`Armor −${a0-B.armor}`:'Armor broken!'}</div>`)}else hitFoe(dmg,flash,'hero')}if(flash)B.combo=B.combo>=B.flashAt?0:B.combo;
   let extra='';const sn=rk('G2')>=2?4:5;if(rk('G2')&&B.correct%sn===0&&B.hearts<B.maxHearts){B.hearts++;extra=' Dumpling Snack: +1 heart!'}
   const lead=r.words>1?['Combo! ','連擊！']:pick(CHEER).map(x=>x+' ');cFb(`${en}${lead[0]}${r.txt}${extra}`,`${zh}${lead[1].trim()}${r.txt.replace(/ × /,'，')}`);
   if(B.petN&&B.correct%B.petN===0&&f.hp>0){await sleep(900);if(!cAlive(id))return;BFX.petShot();hitFoe(1+(Math.random()<B.petCrit?1:0)+(B.petEl?1:0),false,'pet')}
   if(B.ctx.kind==='boss'&&f.hp>0&&f.hp<=f.max/2&&!B.raged){B.raged=true;toast(`${f.m.n} is angry! Its attacks come faster!`)}
   drawHud();await sleep(1500);if(!cAlive(id))return;if(f.hp<=0)return foeDown();return dodge()}
  /* a wrong play: the monster gets a free hit */
- document.querySelectorAll('.ccard.sel').forEach(e=>e.classList.add('no'));B.combo=0;B.lost++;missed(D.sols[0]);if(D.kind==='size'&&r.bad)foeShape((SHAPE[r.bad]||'scale(1.2)'));
+ document.querySelectorAll('.ccard.sel').forEach(e=>e.classList.add('no'));B.combo=0;B.lost++;missed(D.sols[0]);let healed=0;if(B.ctx.kind==='boss'&&B.heal&&B.guard<1&&f.hp<f.max){f.hp++;healed=1}if(D.kind==='size'&&r.bad)foeShape((SHAPE[r.bad]||'scale(1.2)'));
  BFX.hurt();await sleep(260);if(!cAlive(id))return;const g=await loseHeart();drawHud();
  D.hand.forEach((c,i)=>{if(D.sols[0].includes(c)){const e=document.querySelector(`[data-card="${i}"]`);if(e)e.classList.add('show')}});
- const sol=D.sols[0].join(D.kind==='num'?'＋':'');cFb(`${g==='pet'?`Your ${B.pet.def.en} guarded you! `:'Ouch! '}${r.txt}. Try ${sol} next time.`,`${g==='pet'?'寵物保護了你！':''}${r.zh}可以用「${sol}」。`);say(D.sols[0].join(''),'cmn');
+ const sol=D.sols[0].join(D.kind==='num'||D.kind==='pt'?'＋':D.kind==='ch'?' → ':D.kind==='st'?'、':'');cFb(`${g==='pet'?`Your ${B.pet.def.en} guarded you! `:'Ouch! '}${r.txt}. Try ${sol} next time.${healed?` ${f.m.n} healed 1 energy.`:''}`,`${g==='pet'?'寵物保護了你！':''}${r.zh}可以用「${sol}」。`);say(D.full||D.sols[0].join(/st|ch/.test(D.kind)?'，':''),'cmn');
  await sleep(3400);if(!cAlive(id))return;if(B.hearts<=0&&!(await tryWind()))return ko();if(cAlive(id))newQ()}
 /* ---------- its move: listen and block ---------- */
 function dodge(){const boss=B.ctx.kind==='boss';if(!B.dq||!B.dq.length)B.dq=shuf(B.words.flatMap(w=>Array(1+Math.min(2,S.miss[w.c]||0)).fill(w)));const w=B.dq.shift(),snd=x=>x.p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'');

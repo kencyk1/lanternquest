@@ -874,6 +874,15 @@ img.backdrop{object-fit:cover;object-position:50% 100%}
 .crule .csub{margin-top:4px}.crule .fb{margin:0;min-height:0;font-size:18px;text-align:left}.crule:has(.fb:not(:empty)) .rtx,.crule:has(.fb:not(:empty)) .say{display:none}.crule{max-width:440px}
 @media (max-width:760px){.scene.cardb .bstage{min-height:200px}.cardb .cturn{min-height:158px;align-content:center}.cardb .cpic{width:118px}.cardb .two .cpic{width:108px}.cardb .cnum{min-height:70px;padding:4px 14px}.crule .fb,.cdodge .crule{text-align:center;font-size:16px}.cardb .ccard{min-height:84px;padding:4px}.cardb .ccard .zi{font-size:38px;line-height:1.05}.cardb .chand{gap:8px;padding-top:4px}.cardb .cplay{margin-top:8px}.cardb .cplay .btn{font-size:16px;min-height:46px}.cslots{min-height:44px}}
 .chand.n5{grid-template-columns:repeat(5,minmax(0,112px))}@media (max-width:760px){.chand.n5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* clues for lands 2-10 */
+.cemo{font-size:66px!important;line-height:1.15!important}.cemo.sm{font-size:36px!important;max-width:240px;flex-wrap:wrap;text-align:center}.cemo b{font-size:40px}.cword{flex-direction:column;gap:0!important}.cword .zi{font-size:66px;line-height:1.1;font-weight:400}.cword small{font-size:20px}
+.cgap{display:flex;align-items:center;gap:14px;background:#eef4dc;border:3px solid var(--edge);border-radius:18px;padding:10px 18px;min-height:110px}.cgap .play{flex:none}.cgpic{display:block;font-size:34px;line-height:1.2}.cline{font-size:34px;line-height:1.5;color:var(--ink)}.cline u{display:inline-block;width:38px;height:38px;margin:0 3px;vertical-align:-6px;text-decoration:none;background:#fffaf0;border:2.5px dashed #c8302e;border-radius:9px}
+.cclk{width:122px;display:block}.ccal{min-width:150px;min-height:104px;display:grid;place-items:center;border:3px solid var(--edge);border-top:26px solid #c8302e;border-radius:14px;background:#fffaf0}.ccal b{font:800 40px var(--hd);color:var(--ink)}.cprice{font-size:42px!important}.cswatch i{width:120px;height:78px;border-radius:44% 56% 52% 48%/58% 46% 54% 42%;border:3px solid var(--edge)}
+.crule .uk{color:var(--soft);font-size:.92em}
+@media (max-width:760px){.cemo{font-size:50px!important}.cemo.sm{font-size:27px!important}.cgap{padding:6px 12px;min-height:78px;gap:10px}.cgpic{font-size:24px;display:inline;margin-right:6px}.cline{font-size:27px}.cline u{width:30px;height:30px}.cclk{width:92px}.ccal{min-height:72px;min-width:116px;border-top-width:18px}.ccal b{font-size:30px}.cword .zi{font-size:46px}.cswatch i{width:84px;height:54px}}
+.scene.cardb .bstage{min-height:clamp(170px,24.5vh,250px)}.cardb .panel{padding-top:8px}.cardb .status{margin:0 0 4px}.cardb .chand{padding-top:2px}.cardb .cplay{margin-top:8px}
+@media (max-width:760px){.scene.cardb .bstage{min-height:190px}}
+@media (max-width:760px){.cardb .cslots{display:none}.cardb .cplay{grid-template-columns:1fr 1fr}.cardb .cplay .btn{justify-self:stretch;justify-content:center}}
 </style>
 </head>
 <body>
@@ -1013,7 +1022,7 @@ const WILD=[{id:'stone',c:'石寶',p:'shí bǎo',en:'Stone Baby',el:'e',col:'#a3
 const ZBS={hint:{atk:2,def:2,agi:2,mag:4},shield:{atk:2,def:4,agi:2,mag:2},flash:{atk:4,def:2,agi:3,mag:1},heart:{atk:2,def:3,agi:3,mag:2}};
 const ZEL={rat:'w',ox:'e',tiger:'a',rabbit:'e',dragon:'w',snake:'f',horse:'f',goat:'e',monkey:'a',rooster:'a',dog:'e',pig:'w'};
 const PROMPTZH={mean:'這個字是什麼意思？',char:'哪一個字是這個意思？',lis:'你聽到哪一個字？',py:'這個字怎麼念？',tone:'你聽到第幾聲？'};
-const BOSSCFG=[{hp:20},{hp:10,t:16},{hp:12,t:15,atk:5},{hp:14,t:14,atk:5,ink:1},{hp:16,t:13,atk:4,ink:1,heal:1},{hp:18,t:12,atk:4,ink:1,heal:1,rage:1},{hp:20,t:12,atk:4,ink:1,heal:1,rage:1,armor:3},{hp:22,t:11,atk:3,ink:1,heal:1,rage:1,armor:3},{hp:24,t:10,atk:3,ink:1,heal:1,rage:1,armor:4},{hp:28,t:10,atk:3,ink:1,heal:1,rage:1,armor:5}];
+const BOSSCFG=[{hp:20},{hp:20},{hp:21},{hp:22,ink:1},{hp:23,ink:1,heal:1},{hp:24,ink:1,heal:1,rage:1},{hp:24,ink:1,heal:1,rage:1,armor:3},{hp:25,ink:1,heal:1,rage:1,armor:3},{hp:26,ink:1,heal:1,rage:1,armor:4},{hp:30,ink:1,heal:1,rage:1,armor:5}];
 const REC=[2,4,6,8,10,11,13,14,16,18];
 const CH=META.map((m,c)=>({...m,c,stages:RAW[c].map((s,i)=>({id:`c${c}s${i}`,c,i,name:s[0],w:s[1].map(a=>({c:a[0],p:a[1],en:a[2],e:a[3]||'',ex:a[4]||''}))}))}));
 const ALL=CH.flatMap(ch=>ch.stages.flatMap(s=>s.w));
@@ -2112,10 +2121,10 @@ function openSettings(){const d=$('settings');if(!d)return;d.innerHTML=`<h2>設�
  <div class="navr"><button class="btn go" data-act="closesettings">Done</button></div>`;if(!d.open)d.showModal()}
 document.addEventListener('change',e=>{if(e.target.id==='calmx'){S.calm=e.target.checked;save()}if(e.target.id==='zhfx'){S.zhf=e.target.checked;save();location.reload()}});
 
-/* ================= command-card battles (Number Bridge): the characters are the controls =================
+/* ================= command-card battles: the characters are the controls =================
    Your move: read the picture, play one or more character cards. More cards, or a bigger number card, hit harder.
    Its move: the monster shouts a word in Mandarin. Tap that character in time to block; a fast block hits back. */
-const usesCards=ctx=>ctx.c===0&&(ctx.kind==='minion'||ctx.kind==='boss');
+const usesCards=ctx=>(ctx.kind==='minion'||ctx.kind==='boss');
 const NUMV={一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10},NUMC='零一二三四五六七八九十';
 const CW=c=>LOOK[c],rnd=n=>Math.random()*n|0;
 const powOf=n=>n>=8?2:n>=4?1:0;
@@ -2191,18 +2200,19 @@ function dealDir(t){const all=B.ctx.kind==='minion'&&B.ctx.node.st.i===3?['東',
 function dealAct(){if(Math.random()<.34)return dealDir();const k=pick(Object.keys(ACT)),a=ACT[k],need=[k,...(a.two?[a.two]:[]),a.x[0]];
  return withPow({kind:'act',goal:a.one?PIC(a.one()):PIC(a.a())+ARW+PIC(a.b()),one:!!a.one,hand:handOf(need,[...'開關出入回北南'].filter(c=>!(a.no||'').includes(c)),4),keys:a.sol,sols:[a.two?[k,a.two]:[k]]})}
 const DEAL={num:dealNum,build:dealBuild,size:dealSize,aim:dealAim,act:dealAct};
-function newCards(){B.phase='card';let k;if(B.ctx.kind==='boss'){if(!B.kq||!B.kq.length)B.kq=shuf(CKIND.slice());k=B.kq.shift()}else k=CKIND[B.ctx.node.st.i];
+function newCards(){B.phase='card';if(B.ctx.c>0){let D,g=0;do D=nextDeck();while(D.goal===B.lastGoal&&g++<4);B.lastGoal=D.goal;D.sel=[];D.gone=[];D.nohint=!!(B.ink&&B.cfg.ink);B.deck=D;const id=B.id;render();foeShape('');if(D.full)setTimeout(()=>{if(cAlive(id)&&B.deck===D&&!B.lock)say(D.full,'cmn')},600);return}
+ let k;if(B.ctx.kind==='boss'){if(!B.kq||!B.kq.length)B.kq=shuf(CKIND.slice());k=B.kq.shift()}else k=CKIND[B.ctx.node.st.i];
  let D,g=0;do D=DEAL[k]();while(D.goal===B.lastGoal&&g++<6);B.lastGoal=D.goal;D.sel=[];D.gone=[];B.deck=D;render();foeShape(D.shape||'')}
 function foeShape(t){const s=document.querySelector('#monSp>svg');if(s){s.style.transition='transform .45s cubic-bezier(.3,1.5,.6,1)';s.style.transformOrigin='50% 95%';s.style.transform=t||''}}
 /* ---------- drawing ---------- */
 const cardHTML=(c,i,D)=>{const w=CW(c),h=S.hint&&!D.nohint;return `<button type="button" class="ccard nopy keepen ${NUMV[c]&&D.pow?'pw':''} ${D.gone.includes(i)?'gone':''}" data-card="${i}" style="--i:${i}" aria-label="Card ${c}, ${esc(w.p)}" ${D.gone.includes(i)?'disabled':''}><i class="ord"></i><span class="zi" lang="zh-Hant">${c}</span>${h?`<span class="r">${py(w.p)}</span>`:''}${D.peeked?`<span class="mean">${w.e?w.e+' ':''}${esc(w.en.split(/[;(]/)[0].trim()||w.en.replace(/[()]/g,''))}</span>`:''}</button>`};
-function cardBody(){const D=B.deck;if(B.phase==='dodge')return dodgeBody();const R=CRULE[D.kind];
+function cardBody(){const D=B.deck;if(B.phase==='dodge')return dodgeBody();const R=D.rule||CRULE[D.kind];
  return `<div class="cturn"><div class="cgoal ${D.goal.includes('carw')?'two':''}">${D.goal}</div><div class="crule"><div class="rtx"><p>${B.ctx.kind==='boss'?R[0].replace('the blob','it'):R[0]}</p>${cSub(R[1])}</div>${FBOX}</div></div>
  <div class="chand n${D.hand.length}">${D.hand.map((c,i)=>cardHTML(c,i,D)).join('')}</div>
  <div class="cplay"><button type="button" class="btn alt" data-act="peek" ${B.peek<1||D.peeked?'disabled':''}><span class="zi" lang="zh-Hant">看意思</span> Peek · ${B.peek}</button><div class="cslots nopy" id="cslots" aria-live="polite"></div><button type="button" class="btn go" id="cgo" data-act="cgo" disabled><span class="zi" lang="zh-Hant">攻擊</span> Attack!</button></div>`}
 function cardPaint(){const D=B.deck;document.querySelectorAll('.ccard').forEach(b=>{const i=+b.dataset.card,k=D.sel.indexOf(i);b.classList.toggle('sel',k>=0);b.setAttribute('aria-pressed',k>=0);const o=b.querySelector('.ord');if(o)o.textContent=k>=0?k+1:''});
- const s=$('cslots'),g=$('cgo');if(s)s.innerHTML=D.sel.length?D.sel.map(i=>`<span class="zi" lang="zh-Hant">${D.hand[i]}</span>`).join('<i>+</i>'):'<em></em>';if(g){g.disabled=!D.sel.length;g.classList.toggle('ready',!!D.sel.length)}}
-function cardTap(i){if(!B||B.lock||B.phase!=='card')return;const D=B.deck,k=D.sel.indexOf(i);if(k>=0)D.sel.splice(k,1);else{if(D.sel.length>=4){toast('Four cards is the most you can play.');return}D.sel.push(i);say(D.hand[i],'cmn')}cardPaint()}
+ const s=$('cslots'),g=$('cgo');if(s)s.innerHTML=D.sel.length?D.sel.map(i=>`<span class="zi" lang="zh-Hant">${D.hand[i]}</span>`).join(D.kind==='ch'?'<i>→</i>':D.kind==='num'||D.pow||D.kind==='pt'||D.kind==='color'?'<i>+</i>':''):'<em></em>';if(g){g.disabled=!D.sel.length;g.classList.toggle('ready',!!D.sel.length)}}
+function cardTap(i){if(!B||B.lock||B.phase!=='card')return;const D=B.deck,k=D.sel.indexOf(i);if(k>=0)D.sel.splice(k,1);else{D.sel.push(i);say(D.hand[i],'cmn')}cardPaint()}
 function cardPeek(){if(!B||B.lock||B.peek<1||B.deck.peeked)return;const D=B.deck,s=D.sel.slice();B.peek--;D.peeked=true;renderBattle();D.sel=s;cardPaint()}
 function cardHint(){const D=B.deck,keep=new Set(D.sols[0]);const bad=shuf(D.hand.map((c,i)=>i).filter(i=>!keep.has(D.hand[i])&&!D.gone.includes(i))).slice(0,2);D.gone.push(...bad);D.sel=D.sel.filter(i=>!bad.includes(i));bad.forEach(i=>{const e=document.querySelector(`[data-card="${i}"]`);if(e){e.classList.add('gone');e.disabled=true}});cardPaint()}
 /* cards fly from the hero into the monster */
@@ -2218,17 +2228,17 @@ async function cardGo(){if(!B||B.lock||B.phase!=='card'||!B.deck.sel.length)retu
   if(flash)dmg+=B.flashDmg-1;if(B.fs&&!B.fsUsed){dmg+=2;B.fsUsed=1;en+='First Strike! ';zh+='先手！'}if(Math.random()<B.crit){dmg++;en+='Critical! ';zh+='爆擊！'}
   if(Math.random()<B.elB){dmg++;en+=`${ELEM[bt].zh} beats ${ELEM[B.foeEl].zh}! `;zh+=`${ELEM[bt].zh}剋${ELEM[B.foeEl].zh}！`}
   B.xp+=(flash?12:8)+4*r.words;B.dump++;say(r.say,'cmn');await throwCards(q);if(!cAlive(id))return;
-  BFX.strike(flash,dmg>=3);if(D.after)setTimeout(()=>{if(cAlive(id))foeShape(D.after)},420);hitFoe(dmg,flash,'hero');if(flash)B.combo=B.combo>=B.flashAt?0:B.combo;
+  BFX.strike(flash,dmg>=3);if(D.after)setTimeout(()=>{if(cAlive(id))foeShape(D.after)},420);{const a0=B.armor;if(a0>0&&!flash){B.armor=Math.max(0,a0-dmg);BFX.impact(`<div class="dmg">${B.armor?`Armor −${a0-B.armor}`:'Armor broken!'}</div>`)}else hitFoe(dmg,flash,'hero')}if(flash)B.combo=B.combo>=B.flashAt?0:B.combo;
   let extra='';const sn=rk('G2')>=2?4:5;if(rk('G2')&&B.correct%sn===0&&B.hearts<B.maxHearts){B.hearts++;extra=' Dumpling Snack: +1 heart!'}
   const lead=r.words>1?['Combo! ','連擊！']:pick(CHEER).map(x=>x+' ');cFb(`${en}${lead[0]}${r.txt}${extra}`,`${zh}${lead[1].trim()}${r.txt.replace(/ × /,'，')}`);
   if(B.petN&&B.correct%B.petN===0&&f.hp>0){await sleep(900);if(!cAlive(id))return;BFX.petShot();hitFoe(1+(Math.random()<B.petCrit?1:0)+(B.petEl?1:0),false,'pet')}
   if(B.ctx.kind==='boss'&&f.hp>0&&f.hp<=f.max/2&&!B.raged){B.raged=true;toast(`${f.m.n} is angry! Its attacks come faster!`)}
   drawHud();await sleep(1500);if(!cAlive(id))return;if(f.hp<=0)return foeDown();return dodge()}
  /* a wrong play: the monster gets a free hit */
- document.querySelectorAll('.ccard.sel').forEach(e=>e.classList.add('no'));B.combo=0;B.lost++;missed(D.sols[0]);if(D.kind==='size'&&r.bad)foeShape((SHAPE[r.bad]||'scale(1.2)'));
+ document.querySelectorAll('.ccard.sel').forEach(e=>e.classList.add('no'));B.combo=0;B.lost++;missed(D.sols[0]);let healed=0;if(B.ctx.kind==='boss'&&B.heal&&B.guard<1&&f.hp<f.max){f.hp++;healed=1}if(D.kind==='size'&&r.bad)foeShape((SHAPE[r.bad]||'scale(1.2)'));
  BFX.hurt();await sleep(260);if(!cAlive(id))return;const g=await loseHeart();drawHud();
  D.hand.forEach((c,i)=>{if(D.sols[0].includes(c)){const e=document.querySelector(`[data-card="${i}"]`);if(e)e.classList.add('show')}});
- const sol=D.sols[0].join(D.kind==='num'?'＋':'');cFb(`${g==='pet'?`Your ${B.pet.def.en} guarded you! `:'Ouch! '}${r.txt}. Try ${sol} next time.`,`${g==='pet'?'寵物保護了你！':''}${r.zh}可以用「${sol}」。`);say(D.sols[0].join(''),'cmn');
+ const sol=D.sols[0].join(D.kind==='num'||D.kind==='pt'?'＋':D.kind==='ch'?' → ':D.kind==='st'?'、':'');cFb(`${g==='pet'?`Your ${B.pet.def.en} guarded you! `:'Ouch! '}${r.txt}. Try ${sol} next time.${healed?` ${f.m.n} healed 1 energy.`:''}`,`${g==='pet'?'寵物保護了你！':''}${r.zh}可以用「${sol}」。`);say(D.full||D.sols[0].join(/st|ch/.test(D.kind)?'，':''),'cmn');
  await sleep(3400);if(!cAlive(id))return;if(B.hearts<=0&&!(await tryWind()))return ko();if(cAlive(id))newQ()}
 /* ---------- its move: listen and block ---------- */
 function dodge(){const boss=B.ctx.kind==='boss';if(!B.dq||!B.dq.length)B.dq=shuf(B.words.flatMap(w=>Array(1+Math.min(2,S.miss[w.c]||0)).fill(w)));const w=B.dq.shift(),snd=x=>x.p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'');
@@ -2251,6 +2261,122 @@ const CARDTUT=[['bao','These battles are different, @! Your characters are your 
  ['bao','One card works, but clever combos hit harder. If you forget a card, tap Peek to see what it means.','一張卡也可以，不過好幾張一起用更厲害。忘記了就點「看意思」。'],
  ['mon','Blub blub! Then it’s MY turn. I’ll shout a word at you!','咕嚕咕嚕！然後就換我了。我會對你大叫一個字！'],
  ['bao','Listen and tap that word to block. Block fast and you’ll hit back!','聽清楚，點那個字就能擋住。擋得快還可以反擊！']];
+
+/* ================= card decks for lands 2-10 =================
+   mk: spell the picture        'picture|answer/answer|cards to leave out'
+   st: tap every card that fits (yes list, no list)
+   ch: put in order, groups split by |   (cards of the same group are ties)
+   op: answer the monster's word         'ab' = pair both ways, 'a>b,c' = one way
+   gp: finish the sentence you hear      'sentence with [blanks]|English|picture'
+   tm: made-up-on-the-spot clues: count, cup, price, date, clock, age, floor
+   pt: split a character into its parts (PARTS below)
+   Only characters already taught may appear on cards or in sentences. */
+const mk=(...l)=>({t:'mk',l:l.join(' ').split(' ')}),st=(en,zh,pic,yes,no)=>({t:'st',en,zh,pic,yes,no}),ch=(en,zh,pic,g)=>({t:'ch',en,zh,pic,g:g.split('|')}),
+ op=(en,zh,l)=>({t:'op',en,zh,l:l.split(' ')}),gp=(...l)=>({t:'gp',l}),tm=k=>({t:'tm',k}),pt={t:'pt'};
+const OPPO=l=>op('Beat it with the opposite word!','用相反的字打它！',l),SMALL='從小排到大！排越長越厲害。',TIMEL='從早排到晚！排越長越厲害。';
+const PARTS='天一大 星日生 王一土 果田木 森木林 男田力 聞門耳 媽女馬 百一白 問門口 好女子 告牛口 明日月 早日十 分八刀 信人言 夫二人 她女也 他人也 嗎口馬 因口大 如女口 哪口那 只口八 全人王'.split(' ');
+const FARM='貓狗羊豬雞鴨兔';
+const DECKS={
+1:[
+ [op('Find who goes with this person!','誰跟他是一對？','爸媽 哥姐 弟妹 爺奶'),ch('Tap from youngest to oldest! Longer lines hit harder.','從年紀小排到大！排越長越厲害。','👶 ➜ 👴','弟妹|哥姐|爸媽|爺奶'),st('Tap all the girls and women!','點出所有女生！','👧👩👵','媽姐妹奶','爸哥弟爺'),st('Tap all the boys and men!','點出所有男生！','👦👨👴','爸哥弟爺','媽姐妹奶'),
+  mk('🧑🧑🧑|三個人/三人 🧑🧑|兩個人/兩人 🏠|家','🧑🧑🧑🧑🧑|五個人/五人 🧑🧑🧑🧑|四個人/四人')],
+ [mk('🙋|我|你自己 👉👦|他|她它自己 👉👧|她|他它自己 👉🐱|它|他她自己 👉👦👦👦|他們|她它 👉👧👧👧|她們|他它 🙋🙋🙋|我們|你 👉🐱🐱🐱|它們|他她 ❓🧑|誰|名'),gp('[我們]回家|We go home|🏠','你[自己]去|You go by yourself|🚶','我[自己]來|I’ll do it myself|💪','[誰]來？|Who is coming?|❓','[我們]一家人|We are one family|👪','[你們]出去|You all go out|👉','[你們]三個人|You three people|🧑🧑🧑')],
+ [mk('👦|男孩子/男孩/孩子|兒生 👧|女孩子/女孩/孩子|兒生 👩‍🏫|女老師/老師 👨‍🏫|男老師/老師 👨|男人/人|老生子 👩|女人/人|老生子 👴|老人/男人/老男人'),gp('[朋友]來我家|A friend comes to my home|🏠','我去[老師]家|I go to the teacher’s home|👩‍🏫','他[兒子]回來|His son comes back|👦','[老師]來|The teacher is coming|👩‍🏫','三個[朋友]|Three friends|🧑🧑🧑'),st('Tap every word for a boy or man!','點出所有男生的字！','👦👨👴','男爸哥弟爺他','女媽姐妹奶她'),st('Tap every word for a girl or woman!','點出所有女生的字！','👧👩👵','女媽姐妹奶她','男爸哥弟爺他')],
+ [op('Find who goes with this person!','誰跟他是一對？','公婆 叔姨 主客 爺奶 爸媽'),mk('👸|公主|王客婆 🤴|王子|主公 👶|寶貝|客'),st('Tap everyone in your family!','點出你的家人！','👪','公婆叔姨爺奶爸媽','王客民師友'),gp('[客人]來我家|A guest comes to my home|🏠','[公主]出去|The princess goes out|👸','[王子]回來|The prince returns|🤴','我們去[外婆]家|We go to Grandma’s home|👵','[主人]回家|The owner comes home|🔑')],
+ [mk('🚪|大門/門|房屋 🪟|窗子/窗|門 🛏️|大床/床 🪑|椅子/椅|桌 🏠|大房子/房子/屋子/家/房/屋|住 💡|燈 🧱|牆'),gp('開[門]|Open the door|🚪','關[窗]|Close the window|🪟','開[燈]|Turn on the light|💡','關[燈]|Turn off the light|🌃','客人[住]我家|A guest stays at my home|🏠','我們[住]大[房子]|We live in a big house|🏠','我家[門]前|In front of my door|🚪'),st('Tap everything you find in a house!','點出家裡的東西！','🏠','門窗床桌椅燈牆','王師友客民女')]],
+2:[
+ [mk('🌙|月光/月 ⭐|星 ☁️|雲|天 🌧️|下大雨/下雨/大雨/雨|電風 🌨️|下大雪/下雪/大雪/雪|風 ⚡|電|光 🌬️|大風/風'),st('Tap all the weather!','點出天氣！','🌦️','雲風雨雪電','門床桌椅窗牆'),st('What can you see in the sky?','天上有什麼？','🌌','日月星雲','床桌椅門牆燈'),pt],
+ [mk('🌋|火山/山|石地土 ⛰️|大山/山|石地土 🔥|大火/火 💧|水|河海湖 🌊|大海/海水/海|河湖 🏔️|雪山/山|石地土 🪨|大石/石|山土地'),st('Tap everything that is full of water!','點出有水的地方！','💦','河海湖水','火土石山'),op('What puts out a fire?','什麼可以滅火？','火>水,雨,雨水'),pt],
+ [ch('Tap from few trees to many trees!','從一棵樹排到很多樹！','🌳 ➜ 🌲🌲🌲','木|林|森'),mk('🌳|大樹/樹|木林森 🌸|花 🌿|小草/草|葉 🍃|樹葉/葉|草 🍎|水果/果子/果 🌲🌲🌲|森林/樹林/林|木'),st('Tap all the plants!','點出花草樹木！','🌿','樹花草葉果林','火石雲電海王'),gp('我們[種樹]|We plant trees|🌳','爺爺[種花]|Grandpa plants flowers|🌷','大樹[根]|A big tree’s root|🌳','[花]開|The flower opens|🌸'),pt],
+ [ch('Tap the seasons in order! Start with spring.','從春天開始，照順序點！','🌱 ➜ ❄️','春|夏|秋|冬'),OPPO('冷熱 夏冬 晴陰 火冰'),mk('☃️|冬天/冬|冷冰氣 🌸|春天/春|晴氣 🏖️|夏天/夏|晴熱氣 🍁|秋天/秋|氣 🧊|冰|冷冬 ☀️|晴天/晴|熱夏氣 ☁️|陰天/陰|氣'),st('Tap everything cold!','點出冷冷的東西！','🥶','冷冰雪冬','熱火夏日'),st('Tap everything hot!','點出熱熱的東西！','🥵','熱火夏','冷冰雪冬')],
+ [mk('🏝️|小島/海島/島|沙岸江 🕳️|大洞/洞 🏜️|沙地/沙|野空 🌼|野花/花 🌈☁️|彩雲/雲|空 ⛰️🕳️|山洞/洞|谷'),gp('[天空]下雨|Rain falls from the sky|🌧️','我們去[山谷]|We go to the valley|⛰️','河[岸]上|On the riverbank|🏞️','去[野]外|Go out into the wild|🏕️','大[江]|A great big river|🌊','[泥土]地|Muddy ground|🟤'),st('Tap everything that is full of water!','點出有水的地方！','💦','江河海湖','火山洞沙泥石'),pt]],
+3:[
+ [mk('👁️|眼 👂|耳 👃|鼻子/鼻 🦷|牙 👅|舌頭/舌|口嘴 👄|嘴/口|牙舌'),st('Tap everything on your head!','點出頭上有的！','🙂','臉眼耳鼻口牙舌毛','山河門樹火雲'),st('What is inside your mouth?','嘴裡有什麼？','👄','牙舌','耳鼻眼毛臉'),gp('大[頭]|A big head|🙂','兩個[眼]|Two eyes|👀','大[嘴]|A big mouth|👄','小[鼻子]|A little nose|👃'),pt],
+ [ch('Tap from the top of the body to the bottom!','從頭排到腳！排越長越厲害。','🙂 ➜ 🦶','頭臉|心|肚|腿|腳足'),mk('✋|手|指 🦶|腳/足 ❤️|心 🦵|腿|腳足 👆|手指/指 💪|大力/力|手'),st('Tap all the body parts!','點出身體！','🧍','手腳心肚背腿','山門燈河樹雲'),pt],
+ [op('What does this body part do?','它會做什麼？','眼>看見,看,見 耳>聽見,聽 鼻>聞 口>說話,說,叫 嘴>說話,說,叫 心>想'),gp('我[看見]你|I see you|👀','我[知道]|I know|💡','老師[說話]|The teacher speaks|🗣️','我[想]家|I miss home|🏠','媽媽[叫]我|Mom calls me|📣','你[聽]！|Listen!|👂','[聽見]風|Hear the wind|🌬️'),pt],
+ [ch('Tap from slowest to fastest!','從慢排到快！排越長越厲害。','🐢 ➜ 🐇','爬|走|跑|飛'),mk('🚶|走|動跑','🏃|跑|走動跳 🧗|爬山/爬|動 🏊|游水/游|動 ✈️|飛|動 🧍|站立/站/立 🦘|跳|動跑'),st('Tap every way to move around!','點出會動來動去的！','🏃','走跑跳爬游飛','坐站立'),gp('我們[坐下]|We sit down|🪑','我們[跑]回家|We run home|🏃','你[走]上去|You walk up|⬆️','她[跳]下來|She jumps down|🤸','他[站]門口|He stands at the doorway|🧍','[爬]上樹|Climb up the tree|🌳')],
+ [mk('😢|哭 😂|大笑/笑|玩 😴|睡 🥤|喝水/喝 🧼|洗手/洗 🎮|玩|打 🥁|打|玩'),op('What do you do with this?','用它做什麼？','水>喝,洗 床>睡 果>吃 手>洗,拿,打 臉>洗'),OPPO('哭笑 坐站 來去 開關 出入'),gp('[吃]水果|Eat fruit|🍎','我想[喝]水|I want to drink water|🥤','[洗]臉|Wash your face|🧼','我們出去[玩]|We go out to play|⚽','[打]開門|Open the door|🚪','[拿]回家|Take it home|🏠','弟弟想[睡]|Little brother wants to sleep|😴','[穿]上|Put it on|👕'),pt]],
+4:[
+ [mk('🐱|小貓/貓 🐶|小狗/狗 🐮|大牛/牛 🐑|小羊/羊 🐷|小豬/豬 🐔|雞 🦆|鴨子/鴨|鵝雞 🐴|大馬/馬 🐰|小兔子/兔子/兔'),st('Who has four legs?','誰有四隻腳？','🐾','貓狗牛羊豬馬兔','雞鴨鵝'),st('Who has two legs and feathers?','誰有兩隻腳？','🪶','雞鴨鵝','貓狗牛羊豬馬'),ch('Tap from smallest to biggest!',SMALL,'🐔 ➜ 🐮','雞鴨兔|羊豬|牛馬'),pt],
+ [mk('🐯|大老虎/老虎/虎|獅 🐻|大熊/熊 🐘|大象/象 🐵|小猴子/猴子/猴 🦌|小鹿/鹿 🐺|狼|狐狗 🦁|大獅子/獅子/獅|虎 🦊|狐|狼 🐭|小老鼠/老鼠/鼠 🐍|大蛇/蛇'),st('Tap the wild animals!','點出野外的動物！','🌳','虎熊象猴鹿狼獅','貓狗牛羊豬雞鴨'),ch('Tap from smallest to biggest!',SMALL,'🐭 ➜ 🐘','鼠|猴狐|獅虎|象'),pt],
+ [mk('🐦|小鳥/鳥|鷹 🐟|小魚/魚|鯨 🐉|大龍/龍 🐛|小蟲子/蟲子/小蟲/蟲 🐸|蛙 🐢|海龜/龜 🦐|小蝦/蝦 🦀|大蟹/蟹 🐳|大鯨魚/鯨魚/鯨 🦅|老鷹/鷹|鳥'),st('Who lives in the sea?','誰住海裡？','🌊','魚蝦蟹鯨','鳥鷹猴虎羊馬'),st('Who can fly?','誰會飛？','☁️','鳥鷹','魚蝦蟹鯨龜蛇'),ch('Tap from smallest to biggest!',SMALL,'🐛 ➜ 🐳','蟲蝦|鳥|虎熊|鯨')],
+ [tm('count'),st('Who can fly?','誰會飛？','☁️','蜂蝶蚊鳥鷹','蟻蛛蛇龜魚鼠'),op('What does this animal have?','牠身上有什麼？','牛>角,尾,皮 鳥>羽,尾 鹿>角,尾,皮 羊>角,尾,皮'),mk('🐝|蜂 🦋|蝶 🐜|蟻 🕷️|蛛 🦟|蚊子/蚊 🪶|羽 🦌|小鹿/鹿')],
+ [tm('count'),mk('🥚|雞蛋/蛋 🐦🏠|鳥巢/巢'),gp('我[養]一隻貓|I have a pet cat|🐱','[餵]小狗|Feed the puppy|🐶','貓[抓]老鼠|The cat catches a mouse|🐭','狗[咬]人|The dog bites a person|🐕','一[群]羊|A flock of sheep|🐑🐑🐑','[牧]羊人|A shepherd|🐑','小鳥回[巢]|The bird returns to its nest|🐦','老虎[爪]子|A tiger’s claw|🐯','大狗[吠]|The big dog barks|🐕'),ch('Tap in order of growing up!','從小排到大！','🥚 ➜ 🐔','蛋|雞'),pt]],
+5:[
+ [tm('color'),op('What color is this usually?','它是什麼色？','草>綠 雪>白 海>藍 火>紅 牙>白'),OPPO('黑白'),pt],
+ [mk('🍚|白飯/飯|米 🥬|白菜/菜 🥩|牛肉/肉 🍜|牛肉麵/湯麵/麵|菜 🍲|菜湯/湯|肉麵茶 🍬|糖果/糖 🍵|綠茶/茶|湯 🍞|麵包/包|餅 🥮|月餅/餅|包糖 🐔🍲|雞湯/湯 🐟🍲|魚湯/湯 🐷🥩|豬肉/肉'),st('Which can you drink?','什麼可以喝？','🥤','湯茶水','飯肉餅麵糖菜'),st('Tap all the food!','點出好吃的！','😋','飯菜肉麵餅糖','門石燈床桌牆'),gp('我們[吃飯]|We eat a meal|🍚','爸爸[喝茶]|Dad drinks tea|🍵','我想吃[糖]|I want to eat candy|🍬','媽媽洗[米]|Mom washes the rice|🍚')],
+ [mk('🍋|酸|甜辣鹹 🍬|甜|酸辣鹹 🌶️|辣|甜酸鹹 🧂|白鹽/鹽|鹹 🔪|小刀/刀 🥣|大碗/碗|盤杯 🍽️|大盤子/盤子/盤|碗杯刀'),tm('cup'),st('Tap all the tastes!','點出味道！','👅','甜酸鹹辣','杯碗盤刀油'),st('Tap everything you wash after dinner!','吃完飯要洗什麼？','🧽','杯碗盤刀','甜酸鹹辣'),op('How does this taste?','它是什麼味道？','糖>甜 鹽>鹹')],
+ [mk('📖|書|紙筆 ✏️|筆 📄|白紙/紙|書 👕|衣服/衣 👟|鞋子/鞋 👒|帽子/帽 ⚽|球 ☂️|雨傘/傘 📦|紙箱/箱子/箱 🎩|黑帽子/黑帽/帽子/帽 🔴⚽|紅球/球 🔵⚽|藍球/球'),st('Which can you wear?','什麼可以穿戴？','👕','衣鞋帽','書筆紙球傘箱'),st('What do you need to write or read?','讀書寫字要什麼？','🏫','書筆紙','衣鞋帽球傘'),op('What do you do with this?','用它做什麼？','衣>穿,洗 球>打,玩 書>看 鞋>穿,洗')],
+ [tm('price'),mk('📖🏪|書店/店 👟🏪|鞋店/店 🌸🏪|花店/店 🍜🏪|麵店/店 🍵🏪|茶店/店 🍬🏪|糖果店/店 👕🏪|衣服店/店'),OPPO('買賣 多少 大小 黑白 冷熱'),gp('我去[買]書|I go buy a book|📖','他[賣]水果|He sells fruit|🍎','我想[買]新鞋|I want to buy new shoes|👟','三[塊]錢|Three dollars|💰','[新]衣服|New clothes|👕','去[市場]買菜|Go to the market for vegetables|🥬','去大[市場]|Go to the big market|🏪')]],
+6:[
+ [gp('[對不起]！|I’m sorry!|🙇','[再見]！|Goodbye!|👋','我[愛]你|I love you|❤️','你[好]！|Hello!|🙂','[請]坐|Please sit|🪑','[請]喝茶|Please have some tea|🍵','我來[幫忙]|I’ll come help|🤝','[不]對|Not right|❌','我[愛]爸媽|I love Mom and Dad|👪','媽媽好[忙]|Mom is so busy|🧹','我[再]吃一個|I’ll eat one more|🍪'),OPPO('來去 買賣 大小 高矮 哭笑'),mk('❤️|愛 🙇|對不起|謝請 👋|再見|起請'),pt],
+ [mk('😄|快樂/樂|喜歡興安 😨|怕 😫|累|痛餓 🤤|餓 🤕|頭痛/痛'),st('Tap the good feelings!','點出開心的感覺！','😄','喜歡快樂興安','怕累餓痛哭'),st('Tap the feelings that are not so good!','點出不舒服的感覺！','😣','怕累餓痛','喜歡快樂笑'),gp('我[喜歡]你|I like you|😍','我肚子[餓]|I’m hungry|🤤','他[頭痛]|He has a headache|🤕','我不[怕]蛇|I’m not afraid of snakes|🐍','生日[快樂]|Happy birthday|🎂','[快]來！|Come quickly!|🏃','爸爸好[累]|Dad is so tired|😫','高[興]|Happy|😄'),pt],
+ [mk('🏫|學校/校 📖|讀書/看書/讀|寫課字 ✍️|寫字/寫|讀習 ❓|問|答考'),OPPO('問答 上下 開關'),st('What do you do at school?','在學校做什麼？','🏫','讀寫學問答考','睡洗爬游哭'),gp('我去[學校]|I go to school|🏫','我們[上課]|We have class|📚','老師[問]，我[答]|The teacher asks, I answer|🙋','我喜歡[讀書]|I like to read|📖','你[寫字]好看|Your writing is pretty|✍️','我想[學習]|I want to study|📘','我們[考]三課|We are tested on three lessons|📝'),pt],
+ [mk('🎤|唱歌/唱/歌|語言 🎵|歌|唱 🎨|畫'),op('What do you do with this?','用它做什麼？','歌>唱,聽 話>說,聽 字>寫,讀,看 書>讀,看'),st('Which ones use your mouth?','哪些要用嘴巴？','👄','說唱笑吃喝問','看聽畫寫走跑'),gp('我們[唱歌]|We sing|🎤','老師說[故事]|The teacher tells a story|📚','請[告訴]我|Please tell me|🗣️','我[畫]一隻貓|I draw a cat|🐱','我說中[文]|I speak Chinese|💬','我學[語言]|I learn a language|📘','我想聽[故事]|I want to hear a story|👂'),pt],
+ [mk('🔍|找|用等 👨‍🍳|做飯/做菜/做 ⏳|等 🧑‍🏭|工人/人/工作|做'),op('What do you use this for?','它可以用來做什麼？','筆>寫,畫 杯>喝 床>睡 球>玩,打 書>讀,看'),gp('[送給]你一個球|A ball for you|🎁','請[等]我|Please wait for me|⏳','我[找]朋友|I look for a friend|🔍','[用]筆寫字|Write with a pen|✏️','媽媽[做飯]|Mom cooks|👩‍🍳','爸爸去[工作]|Dad goes to work|💼','你[真]好|You are really nice|😊','[讓]我看看|Let me see|👀','請[給]我水|Please give me water|💧'),pt]],
+7:[
+ [ch('Tap from early to late!',TIMEL,'🌅 ➜ 🌃','早|午|晚夜'),ch('Yesterday, today, tomorrow: tap in order!','昨天、今天、明天，照順序點！','⬅️ ➜ ➡️','昨|今|明'),mk('🌅|早上/早 🌃|晚上/夜晚/晚/夜 🌞|中午/午|早'),tm('date'),OPPO('早晚 問答 買賣'),gp('[明天]見|See you tomorrow|👋','[昨天]下雨|It rained yesterday|🌧️','[今天]好熱|Today is so hot|🥵','[早]安|Good morning|🌅','[晚]安|Good night|🌙','吃[午]飯|Eat lunch|🍱','[小時候]|When I was little|👶'),pt],
+ [tm('clock'),tm('clock'),ch('Tap from shortest time to longest!','從短的時間排到長的！','⏱️ ➜ 📅','秒|分|時|日天|週|月|年'),gp('[每天]讀書|Read every day|📖','[先]洗手，再吃飯|Wash hands first, then eat|🧼','我[常]看書|I often read books|📖','今天星[期]三|Today is Wednesday|📅','十[分鐘]|Ten minutes|⏱️','三點一[刻]|A quarter past three|🕒'),pt],
+ [gp('他[剛]回家|He just got home|🏠','他[又]來|Here he comes again|👉','我[還]想吃|I still want to eat|😋','好[久]不見|Long time no see|👋','[已經]十點|It’s already ten o’clock|🕙','我們[開始]吃|We start eating|🍽️','你[才]來|You only just came|⏰','我[就]來|I’m coming right away|🏃','[正]好三點|Exactly three o’clock|🕒'),tm('clock'),ch('Tap from shortest time to longest!','從短的時間排到長的！','⏱️ ➜ 📅','秒|分|時|日天|週|月|年'),pt],
+ [mk('🎁|禮物|節 🎂|過生日/生日|歲 🧧🧨|過年/年'),tm('age'),OPPO('新舊 早晚 大小 問答 買賣'),gp('我送你[禮物]|I give you a present|🎁','我們[過年]|We celebrate New Year|🧧','寫[完]字|Finish writing|✍️','週[末]去玩|Play on the weekend|⚽','今天[過節]|Today is a festival|🎉','[舊]衣服|Old clothes|👕','[假]日去玩|Go out on the holiday|🏖️','大家[慶]生|Everyone celebrates a birthday|🎂'),pt],
+ [OPPO('快慢 晨昏 早晚 新舊 冷熱 忘記'),mk('🐢|慢 ☀️|太陽/日|晨季 ⏰|鬧鐘/鐘 📅|日曆/曆 🌅|早晨/晨/早 🌇|黃昏/昏'),ch('Tap from early to late!',TIMEL,'🌅 ➜ 🌃','晨早|午|昏|晚夜'),gp('我[忘記]買傘|I forgot to buy an umbrella|☂️','天氣[太]熱|The weather is too hot|🥵','一年四[季]|Four seasons in a year|🍁','走[太慢]|Walking too slowly|🐢','[太陽]出來|The sun comes out|☀️','好[鬧]！|So noisy!|📢'),pt]],
+8:[
+ [mk('🚗|車|機 🚂|火車/車|鐵機 ✈️|飛機/機 🚢|大船/船 🚇|地鐵/車 🌉|大橋/橋 🛣️|馬路/道路/大路/路|街橋 🎫|車票/票 🏇|騎馬/騎 🛑|停 🚌|公車/車|機'),st('Which can you ride in?','什麼可以坐？','🧳','車船機','路橋街票'),ch('Tap from slowest to fastest!','從慢排到快！排越長越厲害。','🐢 ➜ 🚗','爬|走|跑|車'),gp('我[騎]馬|I ride a horse|🏇','過[橋]|Cross the bridge|🌉','車[停]下來|The car stops|🛑','過[馬路]|Cross the road|🚦','我去買[票]|I go buy a ticket|🎫','坐[火車]去玩|Take the train to go play|🚂','上[街]買菜|Go to the street to buy vegetables|🥬'),pt],
+ [mk('🏥|醫院/院|館 👨‍⚕️|醫生/醫 🐼🐯🐘|動物園/園 🏙️|大城市/城市/城|鎮國樓'),ch('Tap from smallest to biggest!',SMALL,'🛏️ ➜ 🌏','床|房|樓|城|國'),tm('floor'),gp('我們去[公園]|We go to the park|🌳','我去看[醫生]|I go see the doctor|👨‍⚕️','中[國]|China|🌏','[客廳]好大|The living room is so big|🛋️','小[鎮]上|In a small town|🏘️','去飯[館]吃飯|Eat at a restaurant|🍽️','好[處]|A benefit, something good|👍'),pt],
+ [OPPO('近遠 左右 上下 前後 裡外 快慢'),mk('⬅️🚗|往左轉/左轉/左|右直邊 🚗➡️|往右轉/右轉/右|左直邊 ⬆️🚶|往前走/直走/往前/走|轉面到'),gp('[從]家[到]學校|From home to school|🏫','[往]前走|Go forward|⬆️','[左轉]|Turn left|⬅️','[直]走|Go straight|⬆️','學校[旁邊]|Beside the school|🏫','[外面]下雨|It’s raining outside|🌧️','家[對面]|Across from home|🏠','我家好[遠]|My home is so far|🏠','我家好[近]|My home is so near|🏠'),pt],
+ [mk('👮|警察/警|員官兵 👨‍🌾|農夫/農民/農人/農|兵 👨‍🍳|廚師/廚 💂|兵|警官員 👨‍🏫|老師/師|員 👨‍⚕️|醫生/醫|員 🚕🧑|司機|員'),op('Who works here?','誰在這裡工作？','田>農夫,農民,農 店>店員,商人,員,商 校>老師,師'),st('Tap the people’s jobs!','點出工作的人！','🧑‍🏭','警農廚兵官商','城路橋車園樓'),gp('[警察]來幫忙|The police come to help|👮','[農夫]種菜|The farmer grows vegetables|🥬','[廚師]做飯|The chef cooks|👨‍🍳','[司機]開車|The driver drives|🚕','[店員]賣鞋|The shop worker sells shoes|👟','[商人]買賣|The merchant buys and sells|💰'),pt],
+ [mk('📺|電視/視|腦網 💻|電腦/腦|視網 ✉️|信|寄片 📷|照相機/相機|片 🖼️|相片/照片|視 📮|寄信/寄'),gp('[帶]雨傘|Bring an umbrella|☂️','我去[寄信]|I go mail a letter|📮','我們[搬]家|We move house|📦','看[電視]|Watch TV|📺','用[電腦]寫字|Type on the computer|💻','[上網]找書|Go online to find a book|🌐','我們[照相]|We take a photo|📷'),op('What do you do with this?','用它做什麼？','信>寄,讀,寫,看 箱>搬 傘>帶 書>讀,看,帶 歌>唱,聽'),pt]],
+9:[
+ [gp('我[是]學生|I am a student|🧑‍🎓','我[的]書|My book|📖','我吃完[了]|I finished eating|🍽️','爸爸[在]家|Dad is at home|🏠','我[有]一隻狗|I have a dog|🐶','他[沒有]錢|He has no money|💸','貓[和]狗|Cats and dogs|🐱🐶','我[也]想去|I want to go too|🙋','我們[都是]朋友|We are all friends|🧑‍🤝‍🧑','今天[很]熱|Today is very hot|🥵','下雨[了]|It’s raining now|🌧️','我[的]狗[很]大|My dog is very big|🐕'),OPPO('有沒 近遠 快慢 新舊'),pt],
+ [gp('我[要]喝水|I want to drink water|🥤','我[會]唱歌|I can sing|🎤','你[可以]出去玩|You may go out to play|⚽','我們[應該]幫忙|We should help|🤝','你[能]幫我|You can help me|🙏','記[得]帶傘|Remember to bring an umbrella|☂️','你不[必]怕|You don’t need to be afraid|😌','我的心[願]|My wish|🌠','不[要]怕|Don’t be afraid|💪','我不[會]騎馬|I can’t ride a horse|🏇','他[要]去，我[也]去|He wants to go, I’ll go too|🚶'),OPPO('有沒 哭笑 冷熱 問答'),pt],
+ [gp('你叫[什麼]名字|What is your name?|❓','你去[哪]裡|Where are you going?|🗺️','[這]是[什麼]|What is this?|❓','你好[嗎]|How are you?|🙂','我們走[吧]|Let’s go|🚶','我很好，你[呢]|I’m well, and you?|🙂','今天星期[幾]|What day of the week is it?|📅','[為什麼]哭|Why cry?|😢','[怎麼]去學校|How do we get to school?|🏫','[這]是我的|This is mine|👇'),st('Tap all the question words!','點出問問題的字！','❓','誰哪怎幾嗎什','是在有和的很'),pt],
+ [gp('[因為]下雨，[所以]不去|Because it’s raining, we won’t go|🌧️','我[跟]你去|I’ll go with you|🧑‍🤝‍🧑','[如果]下雨|If it rains|☂️','我很累，[但是]很快樂|I’m tired but happy|😄','[把]門關上|Close the door|🚪','魚[被]貓吃了|The fish was eaten by the cat|🐱','馬[比]狗大|A horse is bigger than a dog|🐴','今天[更]冷|Today is even colder|🥶','[那]是我的書|That is my book|📖'),OPPO('這那 有沒 買賣 遠近'),pt],
+ [gp('我[最]愛你|I love you most|❤️','我[只有]一個|I only have one|☝️','[這些]書都是我的|These books are all mine|📚','我們[一樣]高|We are the same height|🧑‍🤝‍🧑','他是我[同學]|He is my classmate|🧑‍🎓','我們[全]家去玩|Our whole family goes out to play|👪','我想[當]老師|I want to be a teacher|👩‍🏫','這是好[方法]|This is a good way|💡','[非]常好|Very good|💯','這是什麼[地方]|What place is this?|🗺️'),OPPO('有沒 新舊 先後'),pt]]};
+/* ---------- turn a deck into a playable hand ---------- */
+const CUPS=[['🍵','杯','茶'],['🍚','碗','飯'],['🍜','碗','麵']],CNT=[['🐱','貓'],['🐶','狗'],['🐑','羊'],['🐷','豬'],['🐔','雞'],['🦆','鴨'],['🐰','兔'],['🐯','虎'],['🐵','猴'],['🐦','鳥'],['🐝','蜂']];
+const SWATCH={紅:'#e0302e',藍:'#2f6fd8',黃:'#f6c21a',白:'#ffffff',黑:'#2a2630',綠:'#3c9f4c',紫:'#8a48c8',灰:'#9a9aa2',金:'#d9a520'};
+const cn=n=>n<=10?NUMC[n]:n<20?'十'+NUMC[n-10]:NUMC[n/10|0]+'十'+(n%10?NUMC[n%10]:'');
+const uniq=s=>new Set(s).size===[...s].length,snd=c=>LOOK[c]?LOOK[c].p:'';
+const emo=(p,s)=>`<div class="cnum cemo ${s||''}">${p}</div>`;
+const PRULE={mk:['What is this? Tap the cards in order. Longer words hit harder.','這是什麼？照順序點，字越多越厲害。'],mk1:['What is this? A big number card hits harder.','這是什麼？加數字卡更厲害。'],
+ gp:['Listen, then tap the missing words in order.','聽一聽，照順序點出不見的字。'],pt:['Break this word apart! Tap the parts inside it.','把這個字拆開！裡面有哪些字？'],
+ count:['How many? Say it in full to hit hardest.','有幾隻？說得越清楚越厲害。'],cup:['How many cups or bowls? Say it in full to hit hardest.','有幾杯、幾碗？說清楚更厲害。'],price:['How much is it? Tap the price in order.','多少錢？照順序點。'],date:['What date is it? Tap it in order.','幾月幾日？照順序點。'],clock:['What time is it? Tap it in order.','現在幾點？照順序點。'],age:['How old? Tap the cards in order.','幾歲？照順序點。'],floor:['Which floor? Tap the cards in order.','幾樓？照順序點。'],color:['Match the color! Mixing two colors hits harder.','變出這個色！兩個混在一起更厲害。']};
+/* one or more right answers, longest first */
+function dealWord(kind,goal,sols,pool,rule,out){sols=sols.slice().sort((a,b)=>b.length-a.length);const need=new Set(sols[0]);sols.forEach(s=>{const t=new Set([...need,...s]);if(t.size<=5)t.forEach(c=>need.add(c))});
+ const bad=new Set([...(out||'')]),ok=[...pool].filter(c=>!bad.has(c)&&!sols.some(s=>s.includes(c)&&!need.has(c))),one=sols[0].length===1,hand=handOf([...need],ok,one?4:6);
+ const D={kind,goal,hand,sols:sols.filter(s=>[...s].every(c=>hand.includes(c))).map(s=>[...s]),keys:sols,rule};if(one)return withPow(D);
+ D.check=q=>{const s=q.join('');return sols.includes(s)?{ok:1,words:q.length,dmg:Math.min(4,q.length),txt:s,say:s}:{txt:`“${s}” doesn’t fit`,zh:`「${s}」不對。`}};return D}
+function dealDeck(d,c,i){const here=CH[c].stages[i].w.map(w=>w.c),near=CH[c].stages.slice(0,i+1).flatMap(s=>s.w.map(w=>w.c)),R=d.en?[d.en,d.zh]:PRULE[d.t];
+ if(d.t==='mk'){const[p,a,x]=pick(d.l).split('|'),s=a.split('/'),one=s.every(k=>k.length===1);return dealWord('mk',emo(p,p.length>7?'sm':''),s,here,one?PRULE.mk1:R,x)}
+ if(d.t==='op'){const l=[];d.l.forEach(e=>{if(e.includes('>')){const[k,v]=e.split('>');l.push([k,v.split(',')])}else l.push([e[0],[e[1]]],[e[1],[e[0]]])});const[k,v]=pick(l),all=new Set(l.flatMap(([a,b])=>[...(d.l[0].includes('>')?[]:a),...b.join('')])),w=LOOK[k];
+  const D=dealWord('op',`<div class="cnum cword nopy keepen"><span class="zi" lang="zh-Hant">${k}</span>${S.hint&&!(B&&B.ink&&B.cfg.ink)?`<small>${py(w.p)}</small>`:''}</div>`,v,[...all].filter(x=>x!==k).concat(all.size<6?here.filter(x=>x!==k&&!all.has(x)):[]),R,k+(v.join('')));D.clue=k;return D}
+ if(d.t==='st'){const n=Math.min(d.yes.length,2+rnd(3)),y=shuf([...d.yes]).slice(0,n),no=shuf([...d.no]).slice(0,6-n),hand=shuf([...y,...no]);
+  return{kind:'st',goal:emo(d.pic,d.pic.length>5?'sm':''),hand,sols:[y],rule:[`${d.en} The more you find, the harder you hit.`,d.zh+'找越多越厲害。'],check(q){const w=q.filter(x=>!d.yes.includes(x));return w.length?{txt:`“${w.join('')}” doesn’t belong`,zh:`「${w.join('')}」不是。`}:{ok:1,words:q.length,dmg:Math.min(4,q.length+(q.length===n&&n>2?1:0)),txt:q.join('、'),say:q.join('，'),all:q.length===n}}}}
+ if(d.t==='ch'){const g=d.g,at=shuf(g.map((_,k)=>k)).slice(0,Math.min(4,g.length)).sort((a,b)=>a-b),line=at.map(k=>pick([...g[k]])),rank=x=>g.findIndex(s=>s.includes(x)),hand=handOf(line,here.concat(near).filter(x=>rank(x)<0),line.length>3?6:5);
+  return{kind:'ch',goal:emo(d.pic,'sm'),hand,sols:[line],rule:R,check(q){const r=q.map(rank),bad=q.filter(x=>rank(x)<0);if(bad.length)return{txt:`“${bad.join('')}” doesn’t belong in this line`,zh:`「${bad.join('')}」不能排。`};if(q.length<2)return{txt:'You need at least two cards in a line',zh:'最少要排兩張。'};
+   return r.every((v,k)=>!k||v>r[k-1])?{ok:1,words:q.length,dmg:Math.min(4,q.length),txt:q.join(' → '),say:q.join('，')}:{txt:'That order isn’t right',zh:'順序不對。'}}}}
+ if(d.t==='gp'){const[s,en,p]=pick(d.l).split('|'),ans=[...s.matchAll(/\[(.+?)\]/g)].map(m=>m[1]).join(''),full=s.replace(/[\[\]]/g,''),so=new Set([...ans].map(snd));let k=0;
+  const line=s.replace(/\[(.+?)\]/g,(_,x)=>[...x].map(()=>'<u></u>').join('')),D=dealWord('gp',`<div class="cgap"><button class="play" data-act="gphear" aria-label="Hear the sentence">${SPK}</button><div><span class="cgpic">${p}</span><span class="zi cline" lang="zh-Hant">${line}</span></div></div>`,[ans],here.concat(near).filter(x=>!so.has(snd(x))&&!full.includes(x)),[`${R[0]} <span class="uk">(${en})</span>`,R[1]],'');
+  D.pow=0;D.hand=handOf([...ans],here.concat(near).filter(x=>!so.has(snd(x))&&!full.includes(x)),ans.length>2?6:5);D.full=full;D.sols=[[...ans]];D.check=q=>{const a=q.join('');return a===ans?{ok:1,words:q.length,dmg:Math.min(4,1+ans.length),txt:full,say:full}:{txt:`“${a}” doesn’t fit`,zh:`「${a}」不對。`}};return D}
+ if(d.t==='pt'){const kn=known(c,i),l=PARTS.filter(p=>[...p].every(x=>kn.has(x))),near5=l.slice(-6),p=pick(near5),w=LOOK[p[0]],a=[p.slice(1),[...p.slice(1)].reverse().join('')];
+  const D=dealWord('pt',`<div class="cnum cword nopy keepen"><span class="zi" lang="zh-Hant">${p[0]}</span>${S.hint&&!(B&&B.ink&&B.cfg.ink)?`<small>${py(w.p)}</small>`:''}</div>`,a,[...'人口日月木火土女子田門心手大山水'].filter(x=>kn.has(x)&&x!==p[0]),R,p[0]);D.check=(f=>q=>{const r=f(q);if(r.ok){r.dmg=3;r.txt=`${q.join('＋')}＝${p[0]}`;r.say=p[0]}return r})(D.check);return D}
+ return dealTm(d.k,here)}
+function dealTm(k,here){const R=PRULE[k];let pic,sols,pool=[...'三四五六七八九'];
+ if(k==='count'){const[e,a]=pick(CNT),n=2+rnd(4);pic=emo(e.repeat(n),'sm');const N=n===2?'兩':NUMC[n];sols=[`${N}隻${a}`,`${N}隻`,a];pool=[...FARM,...'二三四五六'].filter(x=>x!=='二')}
+ else if(k==='cup'){const[e,u,a]=pick(CUPS),n=2+rnd(3),N=n===2?'兩':NUMC[n];pic=emo(e.repeat(n),'sm');sols=[`${N}${u}${a}`,`${N}${u}`];pool=[...'杯碗茶飯麵湯三四五']}
+ else if(k==='price'){let n;do n=Math.random()<.5?3+rnd(8):11+rnd(40);while(!uniq(cn(n)));pic=`<div class="cnum cprice">💰 $${n}</div>`;sols=[cn(n)+'塊錢',cn(n)+'塊',cn(n)+'元'];pool=[...'三四五六七八九十元']}
+ else if(k==='date'){let m,d;do{m=1+rnd(10);d=1+rnd(10)}while(m===d);pic=`<div class="ccal"><b>${m} / ${d}</b></div>`;sols=[`${NUMC[m]}月${NUMC[d]}日`];pool=[...'三四五六七八九年']}
+ else if(k==='clock'){let h,m,s;do{h=1+rnd(12);m=pick([0,0,30,30,10,5]);const H=h===2?'兩':cn(h);s=m===0?[H+'點']:m===30?[H+'點半',H+'點三十分']:[H+'點'+cn(m)+'分']}while(!s.every(uniq));pic=clockPic(h,m);sols=s;pool=[...'三四五六七八九十半分']}
+ else if(k==='age'){let n;do n=3+rnd(12);while(!uniq(cn(n)));pic=emo(`🎂<b>${n}</b>`);sols=[cn(n)+'歲'];pool=[...'三四五六七八九十年節']}
+ else if(k==='floor'){let n;do n=2+rnd(18);while(!uniq(cn(n)));pic=emo(`🏢<b>${n}F</b>`);sols=[cn(n)+'樓'];pool=[...'三四五六七八九十房']}
+ else{const w=pick([...'紅藍黃白黑綠綠紫紫灰灰金']),mix={綠:'藍黃',紫:'紅藍',灰:'黑白'}[w];pic=`<div class="cnum cswatch"><i style="background:${SWATCH[w]}"></i></div>`;sols=[w+'色',w,...(mix?[mix,[...mix].reverse().join('')]:[])];pool=[...'紅白黑黃藍綠紫金灰']}
+ const D=dealWord(k,pic,sols,pool,k==='color'&&sols.length<3?['What color is this? Two cards hit harder than one.','這是什麼色？用兩張卡更厲害。']:R,sols.join(''));if(k==='color'){const c0=D.check;D.sols=[...D.sols].sort((a,b)=>(/色/.test(a.join(''))?1:0)-(/色/.test(b.join(''))?1:0));D.check=q=>{const r=c0(q),s=q.join('');if(r.ok){if(q.length===2&&!s.includes('色')){r.dmg=3;r.say=s;r.txt=`${q.join('＋')}＝${sols[1]}`}}return r}}
+ if(k==='date')D.check=(f=>q=>{const r=f(q);if(r.ok)r.dmg=3;return r})(D.check);if(/age|floor/.test(k))D.check=(f=>q=>{const r=f(q);if(r.ok)r.dmg=3;return r})(D.check);return D}
+const clockPic=(h,m)=>{const a=(h%12+m/60)*30,b=m*6;return `<svg class="cclk" viewBox="0 0 120 120" role="img" aria-label="Clock"><circle cx="60" cy="60" r="54" fill="#fffaf0" stroke="#6b4a30" stroke-width="6"/>${[...Array(12)].map((_,k)=>{const t=(k+1)*Math.PI/6;return `<text x="${n1(60+Math.sin(t)*42)}" y="${n1(65-Math.cos(t)*42)}" text-anchor="middle" font-size="14" font-weight="800" fill="#4a2618">${k+1}</text>`}).join('')}<path d="M60 60V34" stroke="#c8302e" stroke-width="7" stroke-linecap="round" transform="rotate(${a} 60 60)"/><path d="M60 60V22" stroke="#2a4a7a" stroke-width="4.4" stroke-linecap="round" transform="rotate(${b} 60 60)"/><circle cx="60" cy="60" r="5" fill="#4a2618"/></svg>`};
+const known=(c,i)=>new Set([...CH.slice(0,c).flatMap(x=>x.stages.flatMap(s=>s.w)),...CH[c].stages.slice(0,i+1).flatMap(s=>s.w)].map(w=>w.c));
+/* the next clue for this fight: cycle through the stage's decks; the last boss borrows from every land */
+function nextDeck(){const c=B.ctx.c;if(!B.dk||!B.dk.length){let l=[];if(B.ctx.kind==='boss'){(c===9?[1,2,3,4,5,6,7,8,9,9,9]:[c]).forEach(k=>{const all=DECKS[k].flatMap((s,i)=>s.map(d=>[d,k,i]));l.push(...(c===9?shuf(all).slice(0,2):all))})}else l=DECKS[c][B.ctx.node.st.i].map(d=>[d,c,B.ctx.node.st.i]);
+  l=l.filter(([d,k,i])=>d.t!=='pt'||PARTS.filter(p=>[...p].every(x=>known(k,i).has(x))).length>2);B.dk=shuf(l)}const[d,k,i]=B.dk.shift();return dealDeck(d,k,i)}
 
 /* ---------- speech helpers ---------- */
 const sayText=(t,l)=>{l=l||S.mode;if(l==='both'){say(t,'cmn');say(t,'yue',true)}else say(t,l)};
@@ -2433,13 +2559,12 @@ function renderScene(){const v=$('v-scene');
  if(SC.kind==='tonetrain'){v.innerHTML=`<div class="scene">${arena({...sc,foe:TONE.boss,el:TONE.el})}<div class="panel"><div class="who">Bao’s Word Scroll</div><p class="line" style="margin-bottom:6px">Tap each bell to hear its tone. Listen for the shape your voice makes.</p>${subLine('點一點每個鐘，聽聽它的聲調。')}<div class="tones" style="margin-top:10px">${toneCards()}</div>
    <div class="navr"><button class="btn alt" data-act="map">Map</button><button class="btn go" data-act="fight">I’m ready! Battle!</button></div></div></div>`;return}
  if(SC.kind==='brief'){const c=ctx.c,cf=BOSSCFG[c],m=CH[c].boss,el=CH[c].el,bt=beaterOf(el),pow=[[`Energy ${cf.hp}`,'Each right answer hits it. A Lantern Flash hits harder.']];
-  if(usesCards(ctx)){pow[0][1]='Play character cards to hit it. Combos and bigger numbers hit harder.';pow.push(['Uses every trick on the bridge','Numbers, sizes, directions and actions, all mixed up. You get 3 Peeks.']);pow.push(['Shouts words at you','Tap the word you hear to block it. A quick block hits back.']);pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.'])}
-  if(cf.t)pow.push([`Timer: ${cf.t+3*rk('S1')+Math.floor(sv('spd')/2)} seconds per question`,'Answer before the bar runs out. Counter: Calm Mind, 速度 Speed.']);
-  if(cf.atk)pow.push([`Ink attack every ${cf.atk} turns`,'Throws ink for −1 heart. Counter: Ink Shield, Tough Heart, 體力 Vitality, 強度 Toughness.']);
+  pow[0][1]='Play character cards to hit it. Longer words, combos and bigger numbers hit harder.';pow.push([c===9?'Uses tricks from every land':'Uses every trick in this land',c===0?'Numbers, sizes, directions and actions, all mixed up. You get 3 Peeks.':'All five stages, mixed up. You get 3 Peeks.']);pow.push(['Shouts words at you','Tap the word you hear to block it. A quick block hits back.']);
+  if(!cf.rage)pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.']);
   if(cf.ink)pow.push(['Ink Splash','Hides your pinyin hints. Counter: Clear Eyes.']);
   if(cf.heal)pow.push(['Heals on misses','Each wrong answer gives it 1 energy back. Counter: Seal the Ink, or your pet’s Guard.']);
-  if(cf.rage)pow.push(['Gets angry at half energy','Attacks more often and speeds up the timer. Counter: Seal the Ink.']);
-  if(cf.armor)pow.push([`Ink Armor (${cf.armor}) at half energy`,'Normal hits bounce off. Break it with a Lantern Flash, Armor Breaker or your pet’s attacks.']);
+  if(cf.rage)pow.push(['Gets angry at half energy','Its attacks come faster. Counter: Calm Mind, 速度 Speed. You can turn the block timer off in Settings.']);
+  if(cf.armor)pow.push([`Ink Armor (${cf.armor}) at half energy`,'Hits must break the armor first. Big combos crack it fast, and a Lantern Flash smashes it.']);
   const low=level()<REC[c],chm=gearFx().charm[bt]||0,rw=!S.cleared[ctx.node.id]?BOSSDROP[c]:null;
   v.innerHTML=`<div class="scene">${arena({...sc,foe:m,el})}<div class="panel"><h2>Boss Briefing: ${m.n} <span class="zi" lang="zh-Hant">${m.zh}</span></h2>
    <p class="lead" style="margin-bottom:8px">Recommended level ${REC[c]} · You are level ${level()}${points()||statLeft()?` · <b style="color:var(--redt)">You have points to spend!</b>`:''}${low?'<br>This boss may be tough. Replay stages for more XP, or try anyway!':''}</p>
@@ -2481,7 +2606,7 @@ function startBattle(ctx){if(usesCards(ctx)&&!S.seen.cards){S.seen.cards=1;save(
   flashAt:rk('L1')?3:4,flashDmg:2+rk('L2')+GF.flash,owl:rk('S3')+Math.floor(sv('mag')/4),crit:Math.min(.5,sv('str')*.05),block:Math.min(.5,sv('tgh')*.05),elB:(elemPts(beaterOf(foeEl))+(GF.charm[beaterOf(foeEl)]||0))*.06,oil:0,itemUsed:false,
   sniff:ap&&!cap?Math.floor(pstat(ap,'mag')/4):0,guard:ap&&!cap?Math.floor(pstat(ap,'def')/4):0,petN:ap&&!cap?petEvery(ap):0,petCrit:ap?Math.min(.6,pstat(ap,'atk')*.05):0,petEl:ap&&BEATS[ap.def.el]===foeEl,
   cards:usesCards(ctx),peek:3,shieldAtk:rk('G3'),wind:rk('G4')>0,fs:rk('L4')>0,
-  tlim:cfg.t?cfg.t+3*rk('S1')+Math.floor(sv('spd')/2):0,atk:cfg.atk||0,armor:0,raged:false,armored:false,ink:!!cfg.ink&&!rk('S2'),heal:!!cfg.heal&&!rk('S4')};
+  tlim:0,atk:0,armor:0,raged:false,armored:false,ink:!!cfg.ink&&!rk('S2'),heal:!!cfg.heal&&!rk('S4')};
  SC={kind:'battle',ctx};newQ();const v=$('v-scene');if(v)v.scrollIntoView({block:'start'})}
 const curLimit=()=>Math.max(5,B.tlim-(B.raged&&!rk('S4')?3:0));
 function stopTimer(){if(tick){clearInterval(tick);tick=null}}
@@ -2527,7 +2652,7 @@ function hitFoe(dmg,flash,src){const f=B.foes[B.fi];let txt;
  f.hp-=dmg;txt=B.ctx.kind==='capture'?'Lantern net!':flash?`Lantern Flash! −${dmg}`:src==='pet'?`Pet attack! −${dmg}`:`−${dmg}`;
  fx(`${flash?'<div class="flash"></div>':''}<div class="dmg">${txt}</div>`,'hit','monSp');
  if(B.ctx.kind==='boss'&&f.hp>0&&f.hp<=f.max/2){
-  if(B.cfg.rage&&!B.raged){B.raged=true;if(B.atk)B.atk=Math.max(2,B.atk-1);toast(`${f.m.n} is angry! ${rk('S4')?'It attacks more often!':'Faster timer and more attacks!'}`)}
+  if(B.cfg.rage&&!B.raged){B.raged=true;if(B.atk)B.atk=Math.max(2,B.atk-1);toast(`${f.m.n} is angry! Its attacks come faster!`)}
   if(B.cfg.armor&&!B.armored){B.armored=true;B.armor=B.cfg.armor;toast(`${f.m.n} grew Ink Armor! Break it with a Lantern Flash.`)}}
  drawHud()}
 async function tryWind(){if(B.wind&&!B.windUsed){B.windUsed=1;B.hearts=2;drawHud();setFb('Second Wind! You get back up with 2 hearts!','再站起來！');await sleep(1500);return true}return false}
@@ -2705,6 +2830,7 @@ document.addEventListener('click',e=>{const lg=e.target.closest('g[data-land]');
   case'hear':hear();break;
   case'cgo':cardGo();break;
   case'peek':cardPeek();break;
+  case'gphear':if(B&&B.deck&&B.deck.full)say(B.deck.full,'cmn');break;
   case'dghear':if(B&&B.dg)say(B.dg.w.c,'cmn');break;
   case'map':backToLand();break;
   case'settings':openSettings();break;
