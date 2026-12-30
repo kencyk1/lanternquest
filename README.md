@@ -5,6 +5,12 @@ Relight the lanterns of 10 lands by learning words, practice on Ink Blob minions
 
 **Play:** https://kencyk1.github.io/lanternquest/
 
+## Side quest: Pinyin Island 拼音島
+
+Eight bells teach pinyin: tones, vowels, initials, curled and flat tongue sounds, vowel pairs and nose sounds, then a final mix. Players draw tones with a finger, pick the sound they hear, build syllables from tiles and read pinyin to find a picture. Ringing all eight bells wins the parrot 波波 as a pet. The code is in `src/pin.js`.
+
+Building needs `pip install pypinyin jieba`.
+
 ## Put it on an iPad home screen
 
 1. Open the link above in **Safari**.

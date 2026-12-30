@@ -145,8 +145,9 @@ const title=l=>TITLES[Math.min(Math.floor((l-1)/2),TITLES.length-1)];
 const rk=id=>S.skills[id]||0;
 const spent=()=>Object.values(S.skills).reduce((a,b)=>a+b,0);
 const points=()=>Math.max(0,level()-1-spent());
+const QPET={id:'parrot',c:'波波',p:'bō bo',en:'Bobo',el:'a',col:'#4fae6a',kind:'quest',bs:{atk:2,def:2,agi:4,mag:3}};
 function petDef(id){const gold=id.endsWith('_g'),base=id.replace(/_g$/,'');const z=PETS.find(x=>x.id===base);
- if(z)return{...z,el:ZEL[z.id],bs:ZBS[z.perk],kind:'zodiac'};const w=WILD.find(x=>x.id===base);if(!w)return null;
+ if(z)return{...z,el:ZEL[z.id],bs:ZBS[z.perk],kind:'zodiac'};if(id===QPET.id)return{...QPET};const w=WILD.find(x=>x.id===base);if(!w)return null;
  return gold?{...w,id,c:'金'+w.c,p:'jīn '+w.p,en:'Golden '+w.en,col:'#f2c14e',bs:Object.fromEntries(Object.entries(w.bs).map(([k,v])=>[k,v+2])),kind:'wild',gold:1}:{...w,kind:'wild'}}
 const activePet=()=>{const st=S.pets[S.activePet],def=st&&petDef(S.activePet);return def?{def,lv:st.lv,st}:null};
 const pstat=(a,k)=>a?(a.def.bs[k]||0)+(a.st.pts[k]||0):0;
@@ -162,7 +163,7 @@ function canAddEl(x){if(elemTotal()>=10)return false;const nz=['e','w','f','a'].
 const hsOf=()=>S.look.hs!=null&&HSTY[S.look.hs]?S.look.hs:MODELS[S.look.model].hair,hcOf=()=>S.look.hcol!=null&&HAIRC[S.look.hcol]?S.look.hcol:MODELS[S.look.model].v[S.look.variant].hc;
 const esOf=()=>S.look.es!=null?S.look.es:MODELS[S.look.model].es,msOf=()=>S.look.ms!=null?S.look.ms:MODELS[S.look.model].ms;
 const beaterOf=el=>Object.keys(BEATS).find(k=>BEATS[k]===el);
-const ALLPETS=()=>[...PETS.map(x=>x.id),...WILD.flatMap(w=>[w.id,w.id+'_g'])];
+const ALLPETS=()=>[...PETS.map(x=>x.id),...WILD.flatMap(w=>[w.id,w.id+'_g']),QPET.id];
 const chOpen=c=>c===0||!!S.cleared[`c${c-1}b`];
 function nodes(c){const ch=CH[c],n=ch.stages.map(s=>({type:'learn',id:s.id,st:s,name:s.name}));if(c===0)n.splice(1,0,{type:'tone',id:'tone',name:'Tone Temple'});n.push({type:'boss',id:`c${c}b`,name:ch.boss.n});return n}
 const nodeOpen=(c,k)=>chOpen(c)&&(k===0||!!S.cleared[nodes(c)[k-1].id]);

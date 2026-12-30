@@ -32,7 +32,7 @@ css=open('extra.css').read()+'\n'+open('story.css').read()
 body=open('body.html').read()
 g1=open('game.js').read(); g2=open('game2.js').read()
 from pymap import build as pybuild
-_pm,_ch=pybuild([g1,g2,open('items.js').read(),open('chars.py').read(),body,open('world.js').read(),open('learn.js').read(),open('bfx.js').read(),open('cards.js').read(),open('ui.js').read()],[(w[0],w[1]) for ch in data for st in ch for w in st[1]])
+_pm,_ch=pybuild([g1,g2,open('items.js').read(),open('chars.py').read(),body,open('world.js').read(),open('learn.js').read(),open('bfx.js').read(),open('cards.js').read(),open('ui.js').read(),open('decks.js').read(),open('i18n.js').read(),open('frame.js').read(),open('pin.js').read()],[(w[0],w[1]) for ch in data for st in ch for w in st[1]])
 # stroke-order data (Make Me a Hanzi / hanzi-writer-data, Arphic Public License) for the 500 characters
 SJ=os.path.join(HERE,'vendor','strokes.json')
 if os.path.exists(SJ):
@@ -49,7 +49,7 @@ else:
                         j=json.load(open(f));strokes[c]={'strokes':j['strokes'],'medians':j['medians']}
     json.dump(strokes,open(SJ,'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True)
 hwlib=open(os.path.join(HERE,'vendor','hanzi-writer.min.js')).read()
-html=head+css+'</style>\n</head>\n'+body+'<script>'+hwlib+'</script>\n<script>\n{\nconst STROKES='+json.dumps(strokes,separators=(',',':'))+';\nconst RAW='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\nconst PYMAP='+json.dumps(_pm,ensure_ascii=False,separators=(',',':'))+',CHPY='+json.dumps(_ch,ensure_ascii=False,separators=(',',':'))+';\n'+g1+'\n'+sprites+'\n'+open('items.js').read()+'\n'+speech+'\n'+open('paint.js').read()+'\ndocument.querySelector("svg defs").insertAdjacentHTML("beforeend",PAINT_DEFS+SKYDEFS()+FIGDEFS);\n'+open('world.js').read()+'\n'+open('learn.js').read()+'\n'+open('bfx.js').read()+'\n'+open('ui.js').read()+'\n'+open('i18n.js').read()+'\n'+open('frame.js').read()+'\n'+open('cards.js').read()+'\n'+open('decks.js').read()+'\n'+g2+'\n}\n</script>\n</body>\n</html>\n'
+html=head+css+'</style>\n</head>\n'+body+'<script>'+hwlib+'</script>\n<script>\n{\nconst STROKES='+json.dumps(strokes,separators=(',',':'))+';\nconst RAW='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\nconst PYMAP='+json.dumps(_pm,ensure_ascii=False,separators=(',',':'))+',CHPY='+json.dumps(_ch,ensure_ascii=False,separators=(',',':'))+';\n'+g1+'\n'+sprites+'\n'+open('items.js').read()+'\n'+speech+'\n'+open('paint.js').read()+'\ndocument.querySelector("svg defs").insertAdjacentHTML("beforeend",PAINT_DEFS+SKYDEFS()+FIGDEFS);\n'+open('world.js').read()+'\n'+open('learn.js').read()+'\n'+open('bfx.js').read()+'\n'+open('ui.js').read()+'\n'+open('i18n.js').read()+'\n'+open('frame.js').read()+'\n'+open('cards.js').read()+'\n'+open('pin.js').read()+'\n'+open('decks.js').read()+'\n'+g2+'\n}\n</script>\n</body>\n</html>\n'
 # web app (home screen) extras
 pwa='''<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">

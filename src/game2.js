@@ -118,12 +118,13 @@ function renderPets(){const ap=activePet(),ownedZ=PETS.filter(x=>S.pets[x.id]),c
   ${PSTATS.map(s=>{const v=pstat(ap,s.id);return `<div class="strow"><button class="stl" data-sayw="${s.zh}"><span class="zi" lang="zh-Hant">${s.zh}</span><small>${s.en}</small></button><div class="stbar"><i style="width:${Math.min(100,v/16*100)}%"></i></div><b class="stv">${v}</b><button class="mini" data-pstat="${s.id}" data-d="-1" ${st.pts[s.id]>0?'':'disabled'} aria-label="Less ${s.en}">−</button><button class="mini" data-pstat="${s.id}" data-d="1" ${pp>0?'':'disabled'} aria-label="More ${s.en}">+</button><small class="std">${s.d}</small></div>`}).join('')}
   <p class="tag" style="margin:8px 0 0">In battle: attacks every ${petEvery(ap)} right answers · ${Math.floor(pstat(ap,'def')/4)} Guard · ${Math.floor(pstat(ap,'mag')/4)} Sniff</p></div>`}
  else if(!HATCH)pz+=`<p class="lead">No pets yet. Hatch a Lantern Egg to meet your first one!</p>`;
- const slot=id=>{const o=S.pets[id],def=petDef(id);return o?`<button class="slot ${S.activePet===id?'on':''}" data-pet="${id}" aria-label="${def.en}">${PET(def)}<span class="zi" lang="zh-Hant">${def.c}</span><small>${elemBadge(def.el)} ${S.activePet===id?'冒險中':o.lv+'級'}</small></button>`:`<div class="slot lock" aria-label="Not found yet">${def.kind==='wild'?'<span class="q">?</span>':`<span class="egg">${EGG}</span>`}<small>${def.kind==='wild'?elemBadge(def.el):'?'}</small></div>`};
+ const slot=id=>{const o=S.pets[id],def=petDef(id);return o?`<button class="slot ${S.activePet===id?'on':''}" data-pet="${id}" aria-label="${def.en}">${PET(def)}<span class="zi" lang="zh-Hant">${def.c}</span><small>${elemBadge(def.el)} ${S.activePet===id?'冒險中':o.lv+'級'}</small></button>`:`<div class="slot lock" aria-label="Not found yet">${def.kind!=='zodiac'?'<span class="q">?</span>':`<span class="egg">${EGG}</span>`}<small>${def.kind!=='zodiac'?elemBadge(def.el):'?'}</small></div>`};
  $('v-pets').innerHTML=`<div class="bookhead"><div><h2>Pets <span class="zi" lang="zh-Hant">寵物</span></h2><p class="lead" style="margin:0">Every pet has an element and stats. Your pet on quest fights beside you.</p></div><button class="btn go" data-act="map">To the Quest Map</button></div>${pz}
  <div class="eggs">${S.eggs?`<span class="egg">${EGG}</span>`:''}<div style="margin-right:auto"><b>${S.eggs} Lantern Egg${S.eggs===1?'':'s'}</b><br><small>Eggs hatch zodiac pets. Find them in stage 3 of every land and from every boss.</small></div>
   <button class="btn go" data-act="hatch" ${canHatch?'':'disabled'}>Hatch an egg</button><button class="btn alt" data-act="buyegg" ${ownedZ.length+S.eggs<PETS.length?'':'disabled'}>Buy an egg · 40 ${DUMP}</button></div>
  <p class="grp">Zodiac pets <span class="zi" lang="zh-Hant">生肖</span><small>${ownedZ.length} / 12 · from eggs</small></p><div class="petgrid">${PETS.map(x=>slot(x.id)).join('')}</div>
- <p class="grp" style="margin-top:22px">Wild pets <span class="zi" lang="zh-Hant">野生寵物</span><small>${WILD.flatMap(w=>[w.id,w.id+'_g']).filter(id=>S.pets[id]).length} / 8 · capture them after lantern stages</small></p><div class="petgrid">${WILD.flatMap(w=>[w.id,w.id+'_g']).map(slot).join('')}</div>`}
+ <p class="grp" style="margin-top:22px">Wild pets <span class="zi" lang="zh-Hant">野生寵物</span><small>${WILD.flatMap(w=>[w.id,w.id+'_g']).filter(id=>S.pets[id]).length} / 8 · capture them after lantern stages</small></p><div class="petgrid">${WILD.flatMap(w=>[w.id,w.id+'_g']).map(slot).join('')}</div>
+ <p class="grp" style="margin-top:22px"><span class="bi">${zE('拼音島的朋友','Friend from Pinyin Island')}</span><small class="bi">${S.pets.parrot?'1 / 1':zE('敲響八個鐘就會跟你走','ring all eight bells')}</small></p><div class="petgrid">${slot('parrot')}</div>`}
 const petEvery=a=>Math.max(2,6-Math.floor(pstat(a,'agi')/3));
 function petFx(){const f=$('petfx');if(f){for(let i=0;i<3;i++)f.insertAdjacentHTML('beforeend',`<span class="heartfx" style="--x:${30+Math.random()*40}%;animation-delay:${i*.15}s">♥</span>`);setTimeout(()=>{if(f)f.innerHTML=''},1500)}
  const p=$('petbig');if(p){p.classList.remove('happy');void p.offsetWidth;p.classList.add('happy')}BFX.act('#petbig svg','a-joy',1300);}
@@ -139,7 +140,7 @@ function renderBook(){const have=learned();if(!S.bookSel||!have.has(S.bookSel))S
   return `<p class="grp">Land ${ch.c+1}: ${ch.name} <span class="zi" lang="zh-Hant">${ch.zh}</span><small>${n} / ${ws.length}</small></p>${n?`<div class="shelf">${ws.map(w=>have.has(w.c)?`<button data-book="${w.c}" aria-current="${w.c===S.bookSel}" lang="zh-Hant" aria-label="${esc(w.en)}">${w.c}</button>`:`<button class="lock" disabled aria-label="Not learned yet">?</button>`).join('')}</div>`:`<p class="lead">Not discovered yet.</p>`}`}).join('')}`;if(sel)hwMount(sel,Math.min(280,Math.max(190,Math.floor(innerWidth*.3))))}
 const toneCards=()=>MT.map((t,i)=>`<button class="tone t${i+1}" data-say="${t.c}" data-sl="cmn">${contour(t.k)}<span class="bg"><span class="zi" lang="zh-Hant">${t.c}</span><b class="keepen">${t.p}</b></span>${S.zhf?`<small class="zi" lang="zh-Hant">${['一聲：高高平平','二聲：往上揚','三聲：先降再升','四聲：很快往下','輕聲：短短輕輕'][i]}</small>`:`<span style="color:var(--ink)">${t.e}</span><small>${t.d}</small>`}</button>`).join('');
 function renderSounds(){
- $('v-sounds').innerHTML=`<div class="blk"><h2>Mandarin has 4 tones, plus a light one</h2>
+ $('v-sounds').innerHTML=`<button class="pinban" data-pin="island"><span class="pbimg">${PARROT()}</span><span class="pbtx"><b class="bi">${zE('拼音島','Pinyin Island')}</b><small class="bi">${zE('支線任務：敲響八個鐘，學會拼音！','Side quest: ring eight bells and learn pinyin!')}</small></span><span class="pcount">🔔 ${pDone()}/8</span></button><div class="blk"><h2>Mandarin has 4 tones, plus a light one</h2>
  <p class="lead">Pinyin is the ABCs of Mandarin. The little mark over the vowel tells your voice where to go. Same sound, different tone, different word. Tap each card to hear it.</p>
  <div class="tones">${toneCards()}</div>
  <div class="tip"><p><b>Where does the mark go?</b> On <b>a</b> or <b>e</b> if there is one. In <b>ou</b>, it goes on the <b>o</b>. Otherwise, on the last vowel: <span class="t3">shuǐ</span>, <span class="t4">liù</span>.</p>
@@ -167,6 +168,7 @@ function renderCreate(){const st=SC.step,M=MODELS[S.look.model];
 function renderScene(){const v=$('v-scene');
  if(SC.kind==='land'){renderLand();return}
  if(SC.kind==='game'){renderGame();return}
+ if(SC.kind==='pin'){renderPin();return}
  if(SC.kind==='create'){renderCreate();return}
  if(SC.kind==='story'){const[who,text,zh]=SC.lines[SC.i],last=SC.i===SC.lines.length-1,sc=SC.sc,foe=sc.foe;
   const name=who==='bao'?'Bao 包包':who==='hero'?esc(S.name):who==='mon'?`${foe.n} <span class="zi" lang="zh-Hant">${foe.zh||''}</span>`:'故事 Story';
@@ -494,6 +496,6 @@ document.addEventListener('submit',e=>{if(e.target.id!=='nameform')return;e.prev
 document.addEventListener('change',e=>{if(e.target.id==='hint'){S.hint=e.target.checked;save()}if(e.target.id==='subt'){S.sub=e.target.checked;save()}});
 document.addEventListener('keydown',e=>{if(!SC||e.target.closest('input'))return;if(SC.kind==='train'){if(e.key==='ArrowRight'&&SC.i<SC.ctx.words.length-1){SC.i++;render();sayWord(SC.ctx.words[SC.i])}if(e.key==='ArrowLeft'&&SC.i>0){SC.i--;render()}}});
 window.addEventListener('hashchange',route);
-document.addEventListener('keydown',e=>{const lg=e.target.closest&&e.target.closest('g[data-land]');if(lg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!lg.classList.contains('locked'))enterLand(+lg.dataset.land)}});
+document.addEventListener('keydown',e=>{const lg=e.target.closest&&e.target.closest('g[data-land]');if(lg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!lg.classList.contains('locked'))enterLand(+lg.dataset.land)}const pg=e.target.closest&&e.target.closest('g[data-pin]');if(pg&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pinGo()}});
 zhStart();
 begin();
